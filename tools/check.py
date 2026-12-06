@@ -1,0 +1,335 @@
+#!/usr/bin/env python3
+"""Renders the watch face in the Connect IQ simulator for a matrix of option sets and watch
+sizes, and measures every frame: how close content comes to the arcs and to the screen edge,
+the luminance of always-on frames, and the memory in use.
+
+usage: tools/check.py OUT_DIR [--devices 47,42,51] [--only NAME[,NAME*]] [--compare DIR] [--where]
+
+Each case is built with monkey.demo.jungle (fixed data, see source/Demo.mc), so two runs of the
+same code give identical pictures; --compare DIR counts differing pixels against an earlier run.
+--where adds the picture coordinates of the point that is closest to an arc.
+The simulator runs inside the 'garmin' toolbox on a hidden display; stop it with:
+    pkill -x simulator; pkill -x openbox; pkill -x Xvfb
+"""
+import argparse
+import json
+import math
+import os
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CIQ = os.path.expanduser('~/.Garmin/ConnectIQ')
+SDK = open(os.path.join(CIQ, 'current-sdk.cfg')).read().strip().rstrip('/')
+KEY = os.path.join(CIQ, 'developer_key.der')
+TMP = os.path.join(ROOT, 'build', 'check')          # under $HOME, so the toolbox sees it too
+DEVICES = {'42': 'epix2pro42mm', '47': 'epix2pro47mm', '51': 'epix2pro51mm'}
+ALL = ['47', '42', '51']
+LANGS = {'eng': 4, 'rus': 15, 'ukr': 36}             # position in the simulator's language menu
+
+# name, option overrides (property key -> value; everything else is the default),
+# aod = force the always-on frame, worst = longest plausible values everywhere,
+# nice = a believable day (the pictures of the documentation; see DOCS below),
+# devices = sizes the case runs on (default: 47 only), lang = watch language (default: eng).
+# Cases in another language go last: each language switch restarts the simulator.
+CASES = [
+    {'name': 'default', 'config': {}, 'devices': ALL},
+    {'name': 'health', 'config': {'theme': 3, 'topArc': 2, 'bottomArc': 2, 'chart': 1,
+                                  'slot4': 8, 'slot5': 7, 'slot6': 5}},
+    {'name': 'large', 'config': {'theme': 2, 'layout': 1, 'slot1': 3, 'slot2': 4, 'slot3': 5,
+                                 'slot4': 6, 'slot5': 8, 'slot6': 9}, 'devices': ALL},
+    {'name': 'minimal', 'config': {'theme': 1, 'icons': 1, 'layout': 2, 'seconds': 0, 'topArc': 1,
+                                   'slot1': 0, 'slot2': 3, 'slot3': 13}, 'devices': ALL},
+    {'name': 'misc', 'config': {'theme': 4, 'topArc': 3, 'bottomArc': 4, 'chart': 3, 'slot1': 10,
+                                'slot2': 11, 'slot3': 12, 'slot4': 13, 'slot5': 9, 'slot6': 6}},
+    {'name': 'two-charts', 'config': {'layout': 3}, 'devices': ALL},
+    {'name': 'big-chart', 'config': {'layout': 4, 'chartStyle': 2, 'chartColor': 1}, 'devices': ALL},
+    {'name': 'chart-line', 'config': {'chart': 2, 'chartStyle': 1, 'chartColor': 1, 'chartLabels': 1}},
+    {'name': 'chart-forecast', 'config': {'layout': 4, 'chart': 12, 'chartLabels': 1}},
+    {'name': 'chart-daily', 'config': {'layout': 3, 'chart': 3, 'chart2': 10, 'chartColor': 1, 'chartStyle': 1}},
+    {'name': 'chart-zones', 'config': {'layout': 3, 'chart': 1, 'chart2': 7, 'chartColor': 1, 'chartLabels': 1,
+                                       'chartStyle': 2}},
+    {'name': 'chart-plain', 'config': {'chart': 6, 'chartLabels': 2, 'chartColor': 2, 'theme': 1}},
+    {'name': 'chart-rotate', 'config': {'chartRotate': 2, 'chartPos': 1}},   # lands on the third favourite
+    {'name': 'worst-chart', 'config': {'chart': 5}, 'worst': True, 'devices': ALL},
+    {'name': 'worst-two-charts', 'config': {'layout': 3, 'chart': 4, 'chart2': 5}, 'worst': True, 'devices': ALL},
+    {'name': 'worst-big-chart', 'config': {'layout': 4, 'chart': 4, 'chartLabels': 1}, 'worst': True,
+     'devices': ALL},
+    {'name': 'three-rows', 'config': {'layout': 5}, 'devices': ALL},
+    {'name': 'fields-a', 'config': {'layout': 5, 'slot1': 14, 'slot2': 15, 'slot3': 16, 'slot4': 17, 'slot5': 18,
+                                    'slot6': 19, 'slot7': 20, 'slot8': 21, 'slot9': 22}},
+    {'name': 'fields-b', 'config': {'layout': 5, 'slot1': 23, 'slot2': 24, 'slot3': 25, 'slot4': 26, 'slot5': 27,
+                                    'slot6': 28, 'slot7': 29, 'slot8': 30, 'slot9': 31, 'tzOffset': 7}},
+    {'name': 'fields-state', 'config': {'stateColor': 1, 'showUnits': 0, 'slot4': 15, 'slot5': 32, 'slot6': 13}},
+    {'name': 'worst-three-rows', 'config': {'layout': 5, 'slot1': 3, 'slot2': 4, 'slot3': 5, 'slot4': 7, 'slot5': 8,
+                                            'slot6': 9, 'slot7': 18, 'slot8': 25, 'slot9': 19},
+     'worst': True, 'devices': ALL},
+    {'name': 'worst-fields', 'config': {'layout': 5, 'slot1': 20, 'slot2': 25, 'slot3': 30, 'slot4': 26, 'slot5': 28,
+                                        'slot6': 22, 'slot7': 19, 'slot8': 23, 'slot9': 18},
+     'worst': True, 'devices': ALL},
+    {'name': 'look-a', 'config': {'theme': 12, 'customColor': '#33DDAA', 'timeFont': 1, 'minuteColor': 1,
+                                  'dateFormat': 2, 'arcStyle': 1, 'topRow': 1, 'weatherExtra': 1, 'topArc': 4,
+                                  'bottomArc': 5}},
+    {'name': 'look-b', 'config': {'theme': 7, 'timeFont': 2, 'timeSize': 1, 'minuteColor': 3, 'leadingZero': 0,
+                                  'dateFormat': 1, 'arcWidth': 2, 'topRow': 2, 'weatherExtra': 2, 'tzOffset': 20,
+                                  'topArc': 5, 'bottomArc': 6}},
+    {'name': 'look-c', 'config': {'theme': 9, 'timeFont': 3, 'timeSize': 2, 'minuteColor': 2, 'dateFormat': 3,
+                                  'arcWidth': 1, 'arcStyle': 1, 'topRow': 3, 'weatherExtra': 3, 'bottomArc': 7}},
+    {'name': 'look-d', 'config': {'theme': 5, 'topRow': 4, 'weatherExtra': 4, 'timeSize': 2, 'layout': 1}},
+    {'name': 'worst-look', 'config': {'timeFont': 2, 'timeSize': 2, 'dateFormat': 3, 'arcWidth': 2, 'arcStyle': 1,
+                                      'topRow': 1, 'weatherExtra': 2, 'minuteColor': 2},
+     'worst': True, 'devices': ALL},
+    {'name': 'worst-look-b', 'config': {'timeFont': 1, 'timeSize': 2, 'dateFormat': 3, 'arcWidth': 2, 'topRow': 2,
+                                        'weatherExtra': 3, 'tzOffset': 0, 'layout': 5}, 'worst': True, 'devices': ALL},
+    {'name': 'saver', 'config': {'saver': 1, 'battery': 12.0}},              # no seconds, low battery icon
+    {'name': 'aod-time', 'config': {}, 'aod': True},
+    {'name': 'aod-fields', 'config': {'aod': 1}, 'aod': True},
+    {'name': 'aod-time-only', 'config': {'aod': 2, 'theme': 2}, 'aod': True},
+    {'name': 'aod-full', 'config': {'aod': 3}, 'aod': True},
+    {'name': 'aod-full-low', 'config': {'aod': 3, 'aodLevel': 0, 'layout': 3}, 'aod': True},
+    {'name': 'aod-off', 'config': {'aod': 4}, 'aod': True},
+    {'name': 'worst', 'config': {'slot1': 0, 'slot2': 3, 'slot3': 4, 'slot4': 5, 'slot5': 7, 'slot6': 9},
+     'worst': True, 'devices': ALL},
+    {'name': 'worst-large', 'config': {'layout': 1, 'slot1': 3, 'slot2': 4, 'slot3': 5, 'slot4': 7, 'slot5': 8,
+                                       'slot6': 9}, 'worst': True, 'devices': ALL},
+    {'name': 'worst-minimal', 'config': {'layout': 2, 'slot1': 3, 'slot2': 7, 'slot3': 4}, 'worst': True,
+     'devices': ALL},
+    {'name': 'worst-aod', 'config': {'aod': 1, 'slot1': 3, 'slot2': 7, 'slot3': 4}, 'worst': True, 'aod': True},
+    {'name': 'worst-aod-full', 'config': {'aod': 3, 'slot1': 0, 'slot2': 3, 'slot3': 4, 'slot4': 5, 'slot5': 7,
+                                          'slot6': 9}, 'worst': True, 'aod': True, 'devices': ALL},
+    {'name': 'worst-aod-pair', 'config': {'aod': 3, 'layout': 3, 'chart': 4, 'chart2': 5}, 'worst': True,
+     'aod': True, 'devices': ALL},
+    {'name': 'worst-aod-big', 'config': {'aod': 3, 'layout': 4, 'chartStyle': 2}, 'worst': True, 'aod': True,
+     'devices': ALL},
+    {'name': 'worst-aod-large', 'config': {'aod': 3, 'layout': 1, 'slot1': 3, 'slot2': 4, 'slot3': 5, 'slot4': 7,
+                                           'slot5': 8, 'slot6': 9}, 'worst': True, 'aod': True},
+    {'name': 'worst-night', 'config': {'night': 1}, 'worst': True},           # 20:08 is after sunset
+    {'name': 'worst-night-aod', 'config': {'night': 3, 'aod': 3}, 'worst': True, 'aod': True},
+    {'name': 'worst-status', 'config': {'stMove': 1, 'stPhone': 0, 'holdFields': 0}, 'worst': True},
+    {'name': 'worst-no-status', 'config': {'stPhone': 0, 'stDnd': 0, 'stSleep': 0, 'stAlarm': 0}, 'worst': True},
+    {'name': 'worst-rus', 'config': {'layout': 1, 'slot1': 7, 'slot2': 4, 'slot3': 8, 'slot4': 10, 'slot5': 9,
+                                     'slot6': 3}, 'worst': True, 'lang': 'rus'},
+    {'name': 'worst-ukr', 'config': {'layout': 1, 'slot1': 7, 'slot2': 4, 'slot3': 8, 'slot4': 10, 'slot5': 9,
+                                     'slot6': 3}, 'worst': True, 'lang': 'ukr'},
+]
+
+
+# The pictures of the documentation (tools/docs.py crops them into docs/img). They run only
+# when asked for: tools/check.py OUT --only 'doc-*'
+DOCS = [
+    ('default', {}),
+    ('two-charts', {'layout': 3, 'theme': 1}),
+    ('big-chart', {'layout': 4, 'theme': 2, 'chartStyle': 2, 'chartColor': 1}),
+    ('three-rows', {'layout': 5, 'theme': 3, 'slot4': 4, 'slot5': 3, 'slot6': 5, 'slot7': 14, 'slot8': 15, 'slot9': 9}),
+    ('large', {'layout': 1, 'theme': 5}),
+    ('minimal', {'layout': 2, 'theme': 8, 'seconds': 0, 'slot2': 3, 'slot3': 13, 'topArc': 1}),
+    ('forecast', {'layout': 4, 'chart': 12, 'chartLabels': 1}),
+    ('zones', {'chart': 2, 'chartStyle': 1, 'chartColor': 1, 'chartLabels': 1}),
+    ('daily', {'layout': 3, 'chart': 3, 'chart2': 10, 'chartColor': 1}),
+    ('fields', {'layout': 5, 'slot1': 22, 'slot2': 23, 'slot3': 24, 'slot4': 25, 'slot5': 26, 'slot6': 27,
+                'slot7': 28, 'slot8': 30, 'slot9': 31, 'tzOffset': 7}),
+    ('state', {'stateColor': 1, 'slot4': 15, 'slot6': 13}),
+    ('look-custom', {'theme': 12, 'customColor': '#33DDAA', 'timeFont': 1, 'minuteColor': 1, 'dateFormat': 2,
+                     'arcStyle': 1, 'topRow': 1, 'weatherExtra': 1, 'topArc': 4, 'bottomArc': 5}),
+    ('look-purple', {'theme': 7, 'timeFont': 2, 'minuteColor': 3, 'leadingZero': 0, 'dateFormat': 1, 'arcWidth': 2,
+                     'topRow': 2, 'weatherExtra': 2, 'tzOffset': 20, 'topArc': 5, 'bottomArc': 6}),
+    ('look-mint', {'theme': 9, 'timeFont': 3, 'timeSize': 2, 'minuteColor': 2, 'dateFormat': 3, 'arcWidth': 1,
+                   'arcStyle': 1, 'topRow': 3, 'weatherExtra': 3}),
+    ('status', {'status': 1, 'theme': 2}),
+    ('saver', {'saver': 2, 'battery': 14.0}),
+    ('night', {'night': 1, 'hour': 22}),
+    ('aod-time', {'aod': 0}, True),
+    ('aod-fields', {'aod': 1}, True),
+    ('aod-full', {'aod': 3}, True),
+    ('aod-full-two-charts', {'aod': 3, 'layout': 3, 'theme': 1}, True),
+]
+CASES += [{'name': 'doc-' + d[0], 'config': d[1], 'nice': True, 'aod': len(d) > 2} for d in DOCS]
+
+
+def selected(name, only):
+    """A case runs when named (a trailing * matches a prefix); unnamed, all but the doc pictures."""
+    if not only:
+        return not name.startswith('doc-')
+    return any(name == o or (o.endswith('*') and name.startswith(o[:-1])) for o in only)
+
+
+def toolbox(cmd):
+    return subprocess.run(['toolbox', 'run', '-c', 'garmin', 'bash', '-c', cmd],
+                          capture_output=True, text=True)
+
+
+def stop_simulator():
+    for name in ('simulator', 'openbox', 'Xvfb'):
+        subprocess.run(['pkill', '-x', name])
+    time.sleep(3)
+
+
+def ensure_simulator(lang='eng'):
+    """Starts the simulator if it is not running; restarts it when the language has to change."""
+    ini = os.path.join(CIQ, 'simulator.ini')
+    lines = open(ini).read().splitlines() if os.path.exists(ini) else []
+    want = f'Language={LANGS[lang]}'
+    if want not in lines:
+        stop_simulator()
+        with open(ini, 'w') as f:
+            f.write('\n'.join([l for l in lines if not l.startswith('Language=')] + [want]) + '\n')
+    if subprocess.run(['pgrep', '-x', 'simulator'], capture_output=True).returncode == 0:
+        return
+    # openbox: without a window manager the simulator's menus and dialogs do not paint
+    subprocess.Popen(['toolbox', 'run', '-c', 'garmin', 'bash', '-c',
+                      'Xvfb :99 -screen 0 1500x1400x24 -nolisten tcp & sleep 1; DISPLAY=:99 openbox & '
+                      f"env -u WAYLAND_DISPLAY DISPLAY=:99 GDK_BACKEND=x11 '{SDK}/bin/simulator'"],
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    time.sleep(8)
+
+
+def write_preset(case_id, case):
+    os.makedirs(os.path.join(ROOT, 'demo'), exist_ok=True)
+    pairs = ', '.join(f'"{k}" => ' + (f'"{v}"' if isinstance(v, str) else str(v)) for k, v in case['config'].items())
+    with open(os.path.join(ROOT, 'demo', 'DemoPreset.mc'), 'w') as f:
+        f.write('import Toybox.Lang;\n\n'
+                '// Written by tools/check.py for one test case. Not part of the watch build.\n'
+                'module DemoPreset {\n'
+                f'    const ID = "{case_id}";\n'
+                f'    const WORST = {"true" if case.get("worst") else "false"};\n'
+                f'    const NICE = {"true" if case.get("nice") else "false"};\n'
+                f'    const AOD = {"true" if case.get("aod") else "false"};\n'
+                f'    const CONFIG = {{{pairs}}} as Dictionary;\n'
+                '}\n')
+
+
+def run_case(case, dev, out_dir, retry=True):
+    case_id = f"{case['name']}-{dev}"
+    device = DEVICES[dev]
+    ensure_simulator(case.get('lang', 'eng'))
+    write_preset(case_id, case)
+    prg = os.path.join(TMP, 'demo.prg')
+    build = subprocess.run([f'{SDK}/bin/monkeyc', '-f', 'monkey.demo.jungle', '-d', device, '-o', prg,
+                            '-y', KEY, '-w'], cwd=ROOT, capture_output=True, text=True)
+    if 'BUILD SUCCESSFUL' not in build.stdout + build.stderr:
+        sys.exit(f'{case_id}: build failed\n' + '\n'.join(
+            l for l in (build.stdout + build.stderr).splitlines() if 'ERROR' in l))
+
+    subprocess.run(['pkill', '-f', 'monkeydodeux.MonkeyDoDeux'])
+    log_path = os.path.join(TMP, 'run.log')
+    with open(log_path, 'w') as log:
+        subprocess.Popen([f'{SDK}/bin/monkeydo', prg, device], stdout=log, stderr=subprocess.STDOUT,
+                         start_new_session=True)
+    marker = f'DOBA-DEMO {case_id} '
+    line = None
+    for _ in range(240):                      # the simulator can take a while to switch devices
+        time.sleep(0.5)
+        text = open(log_path).read()
+        if 'Error:' in text or 'Exception' in text:
+            sys.exit(f'{case_id}: the app crashed\n{text}')
+        hit = [l for l in text.splitlines() if l.startswith(marker)]
+        if hit:
+            line = hit[0]
+            break
+    if line is None:
+        if retry:                              # the simulator sometimes hangs on a device switch
+            stop_simulator()
+            return run_case(case, dev, out_dir, retry=False)
+        sys.exit(f'{case_id}: the app never reported ready\n{open(log_path).read()}')
+    time.sleep(1.5)
+
+    xwd = os.path.join(TMP, 'shot.xwd')
+    toolbox("export DISPLAY=:99; xdotool windowmove $(xdotool search --name 'CIQ Simulator' | tail -1) 2 40; "
+            f"sleep 0.7; xwd -root -silent -out '{xwd}'")
+    loc = json.load(open(os.path.join(CIQ, 'Devices', device, 'simulator.json')))['display']['location']
+    size = loc['width']
+    # with the window parked at (2,40) the screen starts at the device image offset + (4,86)
+    png = os.path.join(out_dir, f'{case_id}.png')
+    subprocess.run(['magick', f'xwd:{xwd}', '-crop',
+                    f"{size + 24}x{size + 24}+{loc['x'] + 4 - 12}+{loc['y'] + 86 - 12}", '+repage', png],
+                   check=True)
+    used, total = line.split('mem=')[1].split('/')
+    arc, edge, luma, at = measure(png, size, [1.0, 0.6, 1.5][case['config'].get('arcWidth', 0)])
+    return {'id': case_id, 'png': png, 'mem': int(used) / 1024, 'arc': arc, 'edge': edge, 'luma': luma,
+            'at': at, 'aod': bool(case.get('aod'))}
+
+
+def measure(png, size, arc_scale=1.0):
+    """Smallest distance (px) from content to an arc and to the screen edge, the mean luminance
+    inside the screen as a percentage (what the always-on budget limits), and where the point
+    closest to an arc is."""
+    raw = subprocess.run(['magick', png, '-depth', '8', 'rgb:-'], capture_output=True, check=True).stdout
+    side = size + 24
+    c = 12 + size / 2
+    radius = size / 2
+    pen = size * 0.02 * arc_scale
+    arc_r = radius - pen / 2 - 1
+    inner = arc_r - pen / 2
+    ends = [(arc_r * math.cos(math.radians(a)), -arc_r * math.sin(math.radians(a))) for a in (45, 135, 225, 315)]
+    min_arc = min_edge = 999.0
+    luma = 0.0
+    at = None
+    for y in range(side):
+        dy = y - c
+        for x in range(side):
+            i = (y * side + x) * 3
+            r, g, b = raw[i], raw[i + 1], raw[i + 2]
+            dx = x - c
+            rad = math.hypot(dx, dy)
+            if rad > radius - 6:
+                continue                       # bezel artwork of the simulator
+            luma += (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
+            if max(r, g, b) < 40:
+                continue
+            ang = math.degrees(math.atan2(-dy, dx)) % 360
+            in_sector = 44 <= ang <= 136 or 224 <= ang <= 316
+            if in_sector and rad >= inner - 3:
+                continue                       # the arc itself
+            if in_sector and rad >= inner - 9 and abs(r - g) < 25 and abs(g - b) < 25 and 44 < ang < 136:
+                continue                       # the time marker that rides on the top arc
+            d = inner - rad if in_sector else min(math.hypot(dx - ex, dy - ey) for ex, ey in ends) - pen / 2
+            if d < min_arc:
+                min_arc, at = d, (x, y)
+            min_edge = min(min_edge, radius - rad)
+    return min_arc, min_edge, 100 * luma / (math.pi * (radius - 6) ** 2), at
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('out_dir')
+    ap.add_argument('--devices', default='47,42,51')
+    ap.add_argument('--only', default='')
+    ap.add_argument('--compare', default='')
+    ap.add_argument('--where', action='store_true')
+    args = ap.parse_args()
+    out_dir = os.path.abspath(args.out_dir)
+    os.makedirs(out_dir, exist_ok=True)
+    os.makedirs(TMP, exist_ok=True)
+    only = [n for n in args.only.split(',') if n]
+
+    failed = False
+    for dev in args.devices.split(','):       # grouped by size: switching devices is slow
+        for case in CASES:
+            if dev not in case.get('devices', ['47']) or not selected(case['name'], only):
+                continue
+            res = run_case(case, dev, out_dir)
+            notes = []
+            if res['aod']:
+                notes.append(f"luma {res['luma']:.1f}%")
+                failed |= res['luma'] > 8.0
+            else:
+                notes.append(f"arc {res['arc']:.0f}px edge {res['edge']:.0f}px" +
+                             (f" at {res['at']}" if args.where else ''))
+                # 18 px and 12 px on the 416 px screen, the same share of the others
+                size = {'42': 390, '47': 416, '51': 454}[dev]
+                failed |= res['arc'] < round(18 * size / 416) or res['edge'] < round(12 * size / 416)
+            if args.compare:
+                old = os.path.join(args.compare, os.path.basename(res['png']))
+                if os.path.exists(old):
+                    diff = subprocess.run(['magick', 'compare', '-metric', 'AE', old, res['png'], 'null:'],
+                                          capture_output=True, text=True).stderr.split()[0]
+                    notes.append(f'{diff} px differ')
+                    failed |= float(diff) > 0
+            print(f"{res['id']:<18} mem {res['mem']:5.1f}k  " + '  '.join(notes), flush=True)
+    subprocess.run(['pkill', '-f', 'monkeydodeux.MonkeyDoDeux'])
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == '__main__':
+    main()

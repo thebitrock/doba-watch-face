@@ -1,0 +1,3 @@
+project.manifest = manifest.xml
+# The watch build leaves out the test hooks (see source/Demo.mc).
+base.excludeAnnotations = demo

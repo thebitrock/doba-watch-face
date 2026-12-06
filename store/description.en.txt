@@ -1,0 +1,32 @@
+Doba shows your whole day on one screen, and lets you decide what "whole" means. Time, date, weather, daylight, up to nine data fields, history charts and the battery: nearly every part can be changed, in the Connect IQ app or right on the watch.
+
+Doba (доба) is Ukrainian for a full day and night. The top arc draws it, with daylight between sunrise and sunset and a dot for now.
+
+WHAT YOU GET
+• 6 layouts: Full, Large fields, Minimal, Two charts, Big chart, Three rows
+• 33 data fields: heart rate, Body Battery, stress, respiration, SpO2, recovery, VO2 max, steps, distance, calories, floors, intensity minutes, climb, weekly running and cycling, wind, chance of rain, feels like, humidity, UV, high and low, pressure, temperature, altitude, next sunrise or sunset, moon phase, second time zone, week number, alarms, notifications, battery
+• 13 chart metrics: heart rate, Body Battery, stress, altitude, pressure, temperature, SpO2, a week of steps, floors, calories, distance and intensity minutes, and the weather forecast
+• Three favourite charts: press and hold a chart to switch, or let them rotate
+• Charts as bars, a line or a filled line, coloured by heart rate zone or stress level
+• 12 themes plus your own colour, 4 time typefaces, 4 date formats, solid or segmented arcs
+• 5 always-on modes, from the time alone to the whole face dimmed
+• Night mode in red: from sunset to sunrise, during sleep, or with Do Not Disturb
+• Status icons only when something needs attention, a battery saver, presets
+• Press and hold a field to open its widget
+
+MADE WITH CARE
+• Laid out to the pixel: nothing touches the arcs, the edge or a neighbour, whatever the values, on all three watch sizes
+• Always-on stays within the AMOLED brightness limit and shifts every minute against burn-in
+• Settings in English, Russian and Ukrainian; units follow your watch
+• No internet access: nothing leaves your watch
+• Open source (MIT): github.com/thebitrock/doba-watch-face
+
+SETTINGS
+On the phone: Connect IQ app → your watch → My Watch Faces → Doba → Settings.
+On the watch: hold MENU → Watch Face → Doba → Customize.
+Start with Presets → Apply preset, then change what you like. The full guide with pictures is on GitHub.
+
+PERMISSIONS
+Sensor history: charts, Body Battery, stress, SpO2, pressure, altitude. User profile: heart rate zones, sleep time, VO2 max. Complications: sun times, weekly distance, opening widgets.
+
+Questions and ideas are welcome in the GitHub issues.

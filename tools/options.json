@@ -1,0 +1,365 @@
+{
+  "_": [
+    "The single description of every user option. tools/gen.py turns it into the app properties,",
+    "the phone settings, the strings (en, ru, uk) and source/Opt.mc (keys, defaults, menu tree).",
+    "Texts are [English, Russian, Ukrainian]. An option's stored value is the index of the chosen",
+    "entry of 'values' (or a boolean for type bool). Property keys must never be renamed: stored",
+    "settings of installed copies are matched by key, and values are only ever appended to a list.",
+    "'hidden' are stored values with no entry in the settings (state the face keeps for itself).",
+    "'order' lists an option's values in the order to show them, when that is not their stored order;",
+    "'orders' does the same for every option that takes its values from a shared list.",
+    "'presets' are what each value of the 'preset' option sets (by key); 'defaults' = everything back",
+    "to its default. Picking one applies it and returns the option to its first value.",
+    "type 'text' is a string typed on the phone; it has no entry in the watch menu."
+  ],
+  "strings": {
+    "AppName": ["Doba", "Doba", "Doba"],
+    "U_km": ["km", "км", "км"],
+    "U_mi": ["mi", "ми", "ми"],
+    "U_min": ["min", "мин", "хв"],
+    "U_h": ["h", "ч", "год"],
+    "U_m": ["m", "м", "м"],
+    "U_ft": ["ft", "фт", "фт"],
+    "U_ms": ["m/s", "м/с", "м/с"],
+    "U_mph": ["mph", "mph", "mph"],
+    "U_d": ["d", "д", "д"],
+    "U_k": ["k", "к", "к"],
+    "U_hpa": ["hPa", "гПа", "гПа"]
+  },
+  "orders": {
+    "fields": [0, 1, 2, 14, 15, 8, 16, 17,
+               3, 4, 5, 6, 7, 30, 18, 19,
+               10, 11, 22, 23, 24, 25, 20, 21, 9, 26,
+               27, 28, 31, 29, 12, 13, 32]
+  },
+  "lists": {
+    "fields": [
+      ["Heart rate", "Пульс", "Пульс"],
+      ["Body Battery", "Body Battery", "Body Battery"],
+      ["Stress", "Стресс", "Стрес"],
+      ["Steps", "Шаги", "Кроки"],
+      ["Distance", "Дистанция", "Дистанція"],
+      ["Calories", "Калории", "Калорії"],
+      ["Floors", "Этажи", "Поверхи"],
+      ["Intensity minutes", "Минуты интенсивности", "Хвилини інтенсивності"],
+      ["Recovery", "Восстановление", "Відновлення"],
+      ["Altitude", "Высота", "Висота"],
+      ["Wind", "Ветер", "Вітер"],
+      ["Chance of rain", "Осадки", "Опади"],
+      ["Notifications", "Уведомления", "Сповіщення"],
+      ["Battery", "Батарея", "Батарея"],
+      ["Respiration", "Дыхание", "Дихання"],
+      ["SpO2", "SpO2", "SpO2"],
+      ["VO2 max, running", "VO2 max, бег", "VO2 max, біг"],
+      ["VO2 max, cycling", "VO2 max, вело", "VO2 max, вело"],
+      ["Running this week", "Бег за неделю", "Біг за тиждень"],
+      ["Cycling this week", "Вело за неделю", "Вело за тиждень"],
+      ["Pressure", "Давление", "Тиск"],
+      ["Sensor temperature", "Температура датчика", "Температура датчика"],
+      ["Feels like", "Ощущается как", "Відчувається як"],
+      ["Humidity", "Влажность", "Вологість"],
+      ["UV index", "УФ-индекс", "УФ-індекс"],
+      ["High and low today", "Макс и мин за день", "Макс і мін за день"],
+      ["Next sunrise or sunset", "Ближайший восход или закат", "Найближчий схід або захід"],
+      ["Moon phase", "Фаза Луны", "Фаза Місяця"],
+      ["Second time zone", "Второй часовой пояс", "Другий часовий пояс"],
+      ["Alarms", "Будильники", "Будильники"],
+      ["Climbed today", "Набор высоты за день", "Набір висоти за день"],
+      ["Week number", "Номер недели", "Номер тижня"],
+      ["Empty", "Пусто", "Порожньо"]
+    ],
+    "utc": [
+      ["UTC−12", "UTC−12", "UTC−12"],
+      ["UTC−11", "UTC−11", "UTC−11"],
+      ["UTC−10", "UTC−10", "UTC−10"],
+      ["UTC−9", "UTC−9", "UTC−9"],
+      ["UTC−8", "UTC−8", "UTC−8"],
+      ["UTC−7", "UTC−7", "UTC−7"],
+      ["UTC−6", "UTC−6", "UTC−6"],
+      ["UTC−5", "UTC−5", "UTC−5"],
+      ["UTC−4", "UTC−4", "UTC−4"],
+      ["UTC−3", "UTC−3", "UTC−3"],
+      ["UTC−2", "UTC−2", "UTC−2"],
+      ["UTC−1", "UTC−1", "UTC−1"],
+      ["UTC", "UTC", "UTC"],
+      ["UTC+1", "UTC+1", "UTC+1"],
+      ["UTC+2", "UTC+2", "UTC+2"],
+      ["UTC+3", "UTC+3", "UTC+3"],
+      ["UTC+4", "UTC+4", "UTC+4"],
+      ["UTC+5", "UTC+5", "UTC+5"],
+      ["UTC+6", "UTC+6", "UTC+6"],
+      ["UTC+7", "UTC+7", "UTC+7"],
+      ["UTC+8", "UTC+8", "UTC+8"],
+      ["UTC+9", "UTC+9", "UTC+9"],
+      ["UTC+10", "UTC+10", "UTC+10"],
+      ["UTC+11", "UTC+11", "UTC+11"],
+      ["UTC+12", "UTC+12", "UTC+12"],
+      ["UTC+13", "UTC+13", "UTC+13"],
+      ["UTC+14", "UTC+14", "UTC+14"]
+    ],
+    "charts": [
+      ["Heart rate", "Пульс", "Пульс"],
+      ["Body Battery", "Body Battery", "Body Battery"],
+      ["Stress", "Стресс", "Стрес"],
+      ["Steps per day", "Шаги по дням", "Кроки по днях"],
+      ["Altitude", "Высота", "Висота"],
+      ["Pressure", "Давление", "Тиск"],
+      ["Sensor temperature", "Температура датчика", "Температура датчика"],
+      ["SpO2", "SpO2", "SpO2"],
+      ["Floors per day", "Этажи по дням", "Поверхи по днях"],
+      ["Calories per day", "Калории по дням", "Калорії по днях"],
+      ["Distance per day", "Дистанция по дням", "Дистанція по днях"],
+      ["Intensity minutes per day", "Минуты интенсивности по дням", "Хвилини інтенсивності по днях"],
+      ["Weather forecast", "Прогноз погоды", "Прогноз погоди"],
+      ["None", "Нет", "Немає"]
+    ]
+  },
+  "groups": [
+    {
+      "id": "look",
+      "title": ["Look", "Вид", "Вигляд"],
+      "options": [
+        {"key": "theme", "title": ["Theme", "Тема", "Тема"], "default": 0, "values": [
+          ["White", "Белый", "Білий"],
+          ["Cyan", "Циан", "Ціан"],
+          ["Amber", "Янтарь", "Бурштин"],
+          ["Green", "Зелёный", "Зелений"],
+          ["Red", "Красный", "Червоний"],
+          ["Orange", "Оранжевый", "Помаранчевий"],
+          ["Pink", "Розовый", "Рожевий"],
+          ["Purple", "Фиолетовый", "Фіолетовий"],
+          ["Blue", "Синий", "Синій"],
+          ["Mint", "Мятный", "М'ятний"],
+          ["Yellow", "Жёлтый", "Жовтий"],
+          ["Silver", "Серебристый", "Сріблястий"],
+          ["Custom colour", "Свой цвет", "Свій колір"]
+        ]},
+        {"key": "customColor", "type": "text", "default": "FF8800",
+         "title": ["Custom colour (hex, e.g. FF8800)", "Свой цвет (hex, например FF8800)", "Свій колір (hex, наприклад FF8800)"]},
+        {"key": "icons", "title": ["Icons", "Иконки", "Значки"], "default": 0, "values": [
+          ["Coloured", "Цветные", "Кольорові"],
+          ["Theme colour", "В цвет темы", "У колір теми"]
+        ]},
+        {"key": "layout", "title": ["Layout", "Раскладка", "Розкладка"], "default": 0, "values": [
+          ["Full", "Полная", "Повна"],
+          ["Large fields", "Крупные поля", "Великі поля"],
+          ["Minimal", "Минимал", "Мінімал"],
+          ["Two charts", "Два графика", "Два графіки"],
+          ["Big chart", "Большой график", "Великий графік"],
+          ["Three rows", "Три строки", "Три рядки"]
+        ]},
+        {"key": "topRow", "title": ["Top row", "Верхняя строка", "Верхній рядок"], "default": 0, "values": [
+          ["Sunrise and sunset", "Восход и закат", "Схід і захід"],
+          ["Next sun event and day length", "Ближайшее событие и длина дня", "Найближча подія і тривалість дня"],
+          ["Second time zone", "Второй часовой пояс", "Другий часовий пояс"],
+          ["Moon phase", "Фаза Луны", "Фаза Місяця"],
+          ["Nothing", "Ничего", "Нічого"]
+        ]},
+        {"key": "weatherExtra", "title": ["Next to the temperature", "Рядом с температурой", "Поруч із температурою"], "default": 0, "values": [
+          ["Chance of rain", "Вероятность осадков", "Ймовірність опадів"],
+          ["Feels like", "Ощущается как", "Відчувається як"],
+          ["High and low", "Макс и мин", "Макс і мін"],
+          ["Wind", "Ветер", "Вітер"],
+          ["Nothing", "Ничего", "Нічого"]
+        ]}
+      ]
+    },
+    {
+      "id": "time",
+      "title": ["Time and date", "Время и дата", "Час і дата"],
+      "options": [
+        {"key": "seconds", "title": ["Seconds", "Секунды", "Секунди"], "type": "bool", "default": true},
+        {"key": "timeFont", "title": ["Time font", "Шрифт времени", "Шрифт часу"], "default": 0, "values": [
+          ["Bionic Bold", "Bionic Bold", "Bionic Bold"],
+          ["Roboto Condensed Bold", "Roboto Condensed Bold", "Roboto Condensed Bold"],
+          ["Swiss 721 Bold", "Swiss 721 Bold", "Swiss 721 Bold"],
+          ["Roboto Condensed", "Roboto Condensed", "Roboto Condensed"]
+        ]},
+        {"key": "timeSize", "title": ["Time size", "Размер времени", "Розмір часу"], "default": 0, "order": [1, 0, 2], "values": [
+          ["Normal", "Обычный", "Звичайний"],
+          ["Smaller", "Меньше", "Менший"],
+          ["Larger", "Крупнее", "Більший"]
+        ]},
+        {"key": "minuteColor", "title": ["Minutes colour", "Цвет минут", "Колір хвилин"], "default": 0, "values": [
+          ["Theme colour", "Цвет темы", "Колір теми"],
+          ["White", "Белый", "Білий"],
+          ["Grey", "Серый", "Сірий"],
+          ["Theme colour, dimmed", "Цвет темы, приглушённый", "Колір теми, приглушений"]
+        ]},
+        {"key": "leadingZero", "title": ["Leading zero in hours", "Ведущий ноль в часах", "Нуль на початку годин"], "type": "bool", "default": true},
+        {"key": "dateFormat", "title": ["Date", "Дата", "Дата"], "default": 0, "values": [
+          ["Weekday, day, month", "День недели, число, месяц", "День тижня, число, місяць"],
+          ["Day.month", "Число.месяц", "Число.місяць"],
+          ["Weekday, day.month", "День недели, число.месяц", "День тижня, число.місяць"],
+          ["Weekday, day, month, week", "День недели, число, месяц, неделя", "День тижня, число, місяць, тиждень"]
+        ]}
+      ]
+    },
+    {
+      "id": "slots",
+      "title": ["Data fields", "Поля данных", "Поля даних"],
+      "options": [
+        {"key": "slot1", "title": ["Slot 1", "Слот 1", "Слот 1"], "default": 0, "values": "fields"},
+        {"key": "slot2", "title": ["Slot 2", "Слот 2", "Слот 2"], "default": 1, "values": "fields"},
+        {"key": "slot3", "title": ["Slot 3", "Слот 3", "Слот 3"], "default": 2, "values": "fields"},
+        {"key": "slot4", "title": ["Slot 4", "Слот 4", "Слот 4"], "default": 4, "values": "fields"},
+        {"key": "slot5", "title": ["Slot 5", "Слот 5", "Слот 5"], "default": 3, "values": "fields"},
+        {"key": "slot6", "title": ["Slot 6", "Слот 6", "Слот 6"], "default": 5, "values": "fields"},
+        {"key": "slot7", "title": ["Slot 7", "Слот 7", "Слот 7"], "default": 6, "values": "fields"},
+        {"key": "slot8", "title": ["Slot 8", "Слот 8", "Слот 8"], "default": 7, "values": "fields"},
+        {"key": "slot9", "title": ["Slot 9", "Слот 9", "Слот 9"], "default": 9, "values": "fields"},
+        {"key": "showUnits", "title": ["Units", "Единицы измерения", "Одиниці виміру"], "type": "bool", "default": true},
+        {"key": "stateColor", "title": ["Colour values by state", "Цвет значения по состоянию", "Колір значення за станом"], "type": "bool", "default": false},
+        {"key": "tzOffset", "title": ["Second time zone", "Второй часовой пояс", "Другий часовий пояс"], "default": 12, "values": "utc"}
+      ]
+    },
+    {
+      "id": "arcs",
+      "title": ["Arcs", "Дуги", "Дуги"],
+      "options": [
+        {"key": "topArc", "title": ["Top arc", "Верхняя дуга", "Верхня дуга"], "default": 0, "order": [0, 1, 2, 4, 5, 6, 3], "values": [
+          ["Daylight", "Световой день", "Світловий день"],
+          ["Battery", "Батарея", "Батарея"],
+          ["Body Battery", "Body Battery", "Body Battery"],
+          ["None", "Нет", "Немає"],
+          ["Stress", "Стресс", "Стрес"],
+          ["Steps", "Шаги", "Кроки"],
+          ["Intensity minutes", "Минуты интенсивности", "Хвилини інтенсивності"]
+        ]},
+        {"key": "bottomArc", "title": ["Bottom arc", "Нижняя дуга", "Нижня дуга"], "default": 0, "order": [0, 1, 2, 3, 5, 6, 7, 4], "values": [
+          ["Steps", "Шаги", "Кроки"],
+          ["Floors", "Этажи", "Поверхи"],
+          ["Intensity minutes", "Минуты интенсивности", "Хвилини інтенсивності"],
+          ["Battery", "Батарея", "Батарея"],
+          ["None", "Нет", "Немає"],
+          ["Body Battery", "Body Battery", "Body Battery"],
+          ["Stress", "Стресс", "Стрес"],
+          ["Time to move", "Пора размяться", "Час порухатися"]
+        ]},
+        {"key": "arcStyle", "title": ["Arc style", "Стиль дуг", "Стиль дуг"], "default": 0, "values": [
+          ["Solid", "Сплошные", "Суцільні"],
+          ["Segments", "Сегменты", "Сегменти"]
+        ]},
+        {"key": "arcWidth", "title": ["Arc width", "Толщина дуг", "Товщина дуг"], "default": 0, "order": [1, 0, 2], "values": [
+          ["Normal", "Обычная", "Звичайна"],
+          ["Thin", "Тонкая", "Тонка"],
+          ["Thick", "Толстая", "Товста"]
+        ]}
+      ]
+    },
+    {
+      "id": "charts",
+      "title": ["Charts", "Графики", "Графіки"],
+      "options": [
+        {"key": "chart", "title": ["Chart 1", "График 1", "Графік 1"], "default": 0, "values": "charts"},
+        {"key": "chart2", "title": ["Chart 2", "График 2", "Графік 2"], "default": 1, "values": "charts"},
+        {"key": "chart3", "title": ["Chart 3", "График 3", "Графік 3"], "default": 3, "values": "charts"},
+        {"key": "chartSpan", "title": ["Period", "Период", "Період"], "default": 1, "values": [
+          ["2 hours", "2 часа", "2 години"],
+          ["4 hours", "4 часа", "4 години"],
+          ["8 hours", "8 часов", "8 годин"],
+          ["24 hours", "24 часа", "24 години"]
+        ]},
+        {"key": "chartStyle", "title": ["Style", "Стиль", "Стиль"], "default": 0, "values": [
+          ["Bars", "Столбцы", "Стовпці"],
+          ["Line", "Линия", "Лінія"],
+          ["Filled line", "Линия с заливкой", "Лінія із заливкою"]
+        ]},
+        {"key": "chartColor", "title": ["Colour", "Цвет", "Колір"], "default": 0, "values": [
+          ["Metric colour", "Цвет метрики", "Колір метрики"],
+          ["By zone", "По зонам", "За зонами"],
+          ["Theme colour", "Цвет темы", "Колір теми"]
+        ]},
+        {"key": "chartLabels", "title": ["Labels", "Подписи", "Підписи"], "default": 0, "values": [
+          ["Min and max", "Мин и макс", "Мін і макс"],
+          ["Current value", "Текущее значение", "Поточне значення"],
+          ["None", "Нет", "Немає"]
+        ]},
+        {"key": "chartRotate", "title": ["Auto-rotate", "Автосмена", "Автозміна"], "default": 0, "values": [
+          ["Off", "Выкл", "Вимк"],
+          ["Every 10 s", "Каждые 10 с", "Кожні 10 с"],
+          ["Every 30 s", "Каждые 30 с", "Кожні 30 с"],
+          ["Every minute", "Каждую минуту", "Щохвилини"]
+        ]}
+      ]
+    },
+    {
+      "id": "aod",
+      "title": ["Always-on", "Always-on", "Always-on"],
+      "options": [
+        {"key": "aod", "title": ["Shows", "Показывает", "Показує"], "default": 0, "order": [4, 2, 0, 1, 3],
+         "values": [
+          ["Time and date", "Время и дата", "Час і дата"],
+          ["Time, date and fields", "Время, дата и поля", "Час, дата і поля"],
+          ["Time only", "Только время", "Лише час"],
+          ["Whole face, dimmed", "Весь циферблат, приглушённо", "Увесь циферблат, приглушено"],
+          ["Nothing (black screen)", "Ничего (чёрный экран)", "Нічого (чорний екран)"]
+        ]},
+        {"key": "aodLevel", "title": ["Brightness", "Яркость", "Яскравість"], "default": 1, "values": [
+          ["Low", "Низкая", "Низька"],
+          ["Medium", "Средняя", "Середня"]
+        ]}
+      ]
+    },
+    {
+      "id": "status",
+      "title": ["Status icons", "Значки статуса", "Значки стану"],
+      "options": [
+        {"key": "stPhone", "title": ["Phone disconnected", "Телефон отключён", "Телефон від'єднано"], "type": "bool", "default": true},
+        {"key": "stLowBatt", "title": ["Low battery", "Низкий заряд", "Низький заряд"], "type": "bool", "default": true},
+        {"key": "stDnd", "title": ["Do Not Disturb", "Не беспокоить", "Не турбувати"], "type": "bool", "default": true},
+        {"key": "stSleep", "title": ["Sleep mode", "Режим сна", "Режим сну"], "type": "bool", "default": true},
+        {"key": "stAlarm", "title": ["Alarm set", "Будильник", "Будильник"], "type": "bool", "default": true},
+        {"key": "stMove", "title": ["Time to move", "Пора размяться", "Час порухатися"], "type": "bool", "default": false},
+        {"key": "stCharging", "title": ["Charging", "Зарядка", "Заряджання"], "type": "bool", "default": true}
+      ]
+    },
+    {
+      "id": "behave",
+      "title": ["Behaviour", "Поведение", "Поведінка"],
+      "options": [
+        {"key": "holdFields", "title": ["Hold a field: open widget", "Удержание поля: виджет", "Утримання поля: віджет"], "type": "bool", "default": true},
+        {"key": "holdChart", "title": ["Hold a chart: next chart", "Удержание графика: следующий", "Утримання графіка: наступний"], "type": "bool", "default": true},
+        {"key": "saver", "title": ["Battery saver", "Экономия заряда", "Економія заряду"], "default": 0, "values": [
+          ["Off", "Выкл", "Вимк"],
+          ["Below 15%", "Ниже 15%", "Нижче 15%"],
+          ["Below 30%", "Ниже 30%", "Нижче 30%"]
+        ]},
+        {"key": "night", "title": ["Night mode", "Ночной режим", "Нічний режим"], "default": 0, "values": [
+          ["Off", "Выкл", "Вимк"],
+          ["Sunset to sunrise", "От заката до восхода", "Від заходу до сходу"],
+          ["During sleep time", "Во время сна", "Під час сну"],
+          ["With Do Not Disturb", "При «Не беспокоить»", "З «Не турбувати»"]
+        ]}
+      ]
+    },
+    {
+      "id": "presets",
+      "title": ["Presets", "Наборы", "Набори"],
+      "options": [
+        {"key": "preset", "title": ["Apply preset", "Применить набор", "Застосувати набір"], "default": 0, "values": [
+          ["—", "—", "—"],
+          ["All data", "Все данные", "Усі дані"],
+          ["Health", "Здоровье", "Здоров'я"],
+          ["Active day", "Активный день", "Активний день"],
+          ["Minimal", "Минимал", "Мінімал"],
+          ["Reset all settings", "Сбросить все настройки", "Скинути всі налаштування"]
+        ]}
+      ]
+    }
+  ],
+  "presets": [
+    null,
+    {"layout": 0, "seconds": true, "topArc": 0, "bottomArc": 0, "chart": 0, "chart2": 1, "chart3": 3, "chartPos": 0,
+     "slot1": 0, "slot2": 1, "slot3": 2, "slot4": 4, "slot5": 3, "slot6": 5},
+    {"layout": 0, "seconds": true, "topArc": 2, "bottomArc": 2, "chart": 1, "chart2": 2, "chart3": 0, "chartPos": 0,
+     "slot1": 0, "slot2": 1, "slot3": 2, "slot4": 8, "slot5": 7, "slot6": 5},
+    {"layout": 3, "seconds": true, "topArc": 0, "bottomArc": 0, "chart": 3, "chart2": 0, "chart3": 4, "chartPos": 0,
+     "slot1": 3, "slot2": 4, "slot3": 5, "slot4": 6, "slot5": 7, "slot6": 9},
+    {"layout": 2, "seconds": false, "topArc": 1, "bottomArc": 4, "slot1": 0, "slot2": 3, "slot3": 13},
+    "defaults"
+  ],
+  "hidden": [
+    {"key": "chartPos", "default": 0, "size": 3, "note": "which favourite chart is shown first"}
+  ]
+}

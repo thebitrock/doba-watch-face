@@ -1,0 +1,4 @@
+project.manifest = manifest.xml
+# Test build: fixed data for reproducible screenshots (see source/Demo.mc, tools/check.py).
+base.sourcePath = source;demo
+base.excludeAnnotations = live

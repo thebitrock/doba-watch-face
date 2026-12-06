@@ -1,0 +1,11 @@
+# build output
+bin/
+build/
+# written by tools/check.py for each test case
+demo/DemoPreset.mc
+# written by build.sh from manifest.xml
+manifest.beta.xml
+# local tooling
+.claude/
+__pycache__/
+*.pyc

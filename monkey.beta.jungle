@@ -1,0 +1,4 @@
+# The beta listing in the Connect IQ Store is a separate app with its own id:
+# build.sh writes manifest.beta.xml from manifest.xml for it.
+project.manifest = manifest.beta.xml
+base.excludeAnnotations = demo

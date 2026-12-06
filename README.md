@@ -1,0 +1,287 @@
+<p align="center"><img src="docs/img/hero.png" alt="Doba watch face: two charts, the default layout and night mode" width="100%"></p>
+
+# Doba
+
+**English** · [Русский](README.ru.md) · [Українська](README.uk.md)
+
+Doba is a data-dense, deeply configurable watch face for the Garmin Epix Pro (Gen 2). It shows the day at a glance: time, date, weather, daylight, up to nine data fields, history charts and the battery. Almost every part of it can be changed, on the phone or on the watch itself.
+
+*Doba* (доба) is Ukrainian for a full day and night, which is what the top arc draws.
+
+- **50 settings** in nine groups, in English, Russian and Ukrainian
+- **6 layouts**, from a single row under a big time to nine fields or two charts side by side
+- **33 data fields** and **13 chart metrics**, with three favourite charts you switch by press-and-hold
+- **5 always-on modes**, a red **night mode**, a battery saver and presets
+- **Laid out to the pixel**: nothing touches the arcs, the edge or a neighbour, at any watch size, with any values
+- **Private**: no internet access, nothing leaves the watch
+- **Open source** under the MIT licence
+
+<!-- STORE-LINK -->
+
+## Contents
+
+- [Screenshots](#screenshots)
+- [Install](#install)
+- [The face at a glance](#the-face-at-a-glance)
+- [Changing the settings](#changing-the-settings)
+- [Layouts](#layouts)
+- [Charts](#charts)
+- [Data fields](#data-fields)
+- [Look](#look)
+- [Always-on](#always-on)
+- [Night mode, status icons and battery saver](#night-mode-status-icons-and-battery-saver)
+- [Press and hold](#press-and-hold)
+- [Compatibility](#compatibility)
+- [Privacy and permissions](#privacy-and-permissions)
+- [Questions and answers](#questions-and-answers)
+- [Building from source](#building-from-source)
+- [Licence](#licence)
+
+## Screenshots
+
+All pictures on this page come from the Connect IQ simulator (Epix Pro 47 mm) with sample data.
+
+<table>
+<tr>
+<td align="center"><img src="docs/img/default.png" width="250" alt="Full layout"><br><b>Full</b><br>six fields and a chart</td>
+<td align="center"><img src="docs/img/two-charts.png" width="250" alt="Two charts layout"><br><b>Two charts</b><br>two favourites side by side</td>
+<td align="center"><img src="docs/img/big-chart.png" width="250" alt="Big chart layout"><br><b>Big chart</b><br>heart rate by zone</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/img/three-rows.png" width="250" alt="Three rows layout"><br><b>Three rows</b><br>nine fields</td>
+<td align="center"><img src="docs/img/large.png" width="250" alt="Large fields layout"><br><b>Large fields</b><br>bigger numbers, no chart</td>
+<td align="center"><img src="docs/img/minimal.png" width="250" alt="Minimal layout"><br><b>Minimal</b><br>a bigger time, one row</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/img/night.png" width="250" alt="Night mode"><br><b>Night mode</b><br>everything in red</td>
+<td align="center"><img src="docs/img/aod-full.png" width="250" alt="Always-on, whole face dimmed"><br><b>Always-on</b><br>the whole face, dimmed</td>
+<td align="center"><img src="docs/img/look-custom.png" width="250" alt="Custom colour, segmented arcs"><br><b>Your own look</b><br>custom colour, segmented arcs</td>
+</tr>
+</table>
+
+## Install
+
+### From the Connect IQ Store (recommended)
+
+1. Open the Doba page in the Connect IQ Store on your phone, or search for "Doba" in the Connect IQ app.
+2. Tap **Install** and wait for the watch to sync.
+3. On the watch, hold **MENU** (the middle button on the left), choose **Watch Face**, scroll to **Doba** and choose **Apply**.
+
+Only a store install can be configured from the phone.
+
+### By cable (sideload)
+
+1. Download the `.prg` file for your watch size from the [latest release](../../releases/latest): `Doba-epix2pro42mm.prg`, `Doba-epix2pro47mm.prg` or `Doba-epix2pro51mm.prg`.
+2. Connect the watch to a computer with its USB cable. It shows up as a media device (on macOS use a tool such as OpenMTP).
+3. Copy the file into the `GARMIN/Apps` folder on the watch and unplug it.
+4. Choose Doba in the watch face list, as in step 3 above.
+
+A sideloaded copy is configured from the on-watch menu only: the phone settings need a store install.
+
+## The face at a glance
+
+<p align="center"><img src="docs/img/anatomy.png" alt="The parts of the watch face, numbered" width="820"></p>
+
+| # | Part | What it shows |
+|---|---|---|
+| 1 | Top arc | The 24-hour day: daylight between sunrise and sunset, a dot for now. Or a level: battery, Body Battery, stress, steps, intensity minutes. |
+| 2 | Top row | Sunrise and sunset. Or the next sun event with the day length, a second time zone, the moon phase, or nothing. |
+| 3 | Date | Four formats, with or without the week number. |
+| 4 | Weather | Conditions and temperature, plus one extra: chance of rain, feels like, high and low, or wind. |
+| 5 | Status icons | Only what needs attention: phone disconnected, low battery, Do Not Disturb, sleep mode, alarm, time to move, charging. Each can be switched off. |
+| 6 | Seconds | Shown while the watch is awake. AM or PM appears below on a 12-hour clock. |
+| 7 | Time | Four typefaces, three sizes, a separate colour for the minutes. |
+| 8 | Data fields | Three to nine slots, each showing any of 33 metrics. |
+| 9 | Chart | One of your three favourite charts. Press and hold to move to the next. |
+| 10 | Device row | Battery level, days of battery left, unread notifications. |
+| 11 | Bottom arc | Progress to a goal (steps, floors, intensity minutes) or a level (battery, Body Battery, stress, time to move). |
+
+## Changing the settings
+
+**On the phone:** Connect IQ app → your watch → **My Watch Faces** → **Doba** → **Settings**. Changes apply as soon as you save.
+
+**On the watch:** hold **MENU** → **Watch Face** → **Doba** → **Customize**. The same settings as on the phone, except the custom colour, which has to be typed.
+
+The settings are split into nine groups: Look, Time and date, Data fields, Arcs, Charts, Always-on, Status icons, Behaviour and Presets. The complete list with every value and default is in the **[settings reference](docs/settings.md)**.
+
+Not sure where to start? **Presets → Apply preset** sets a whole arrangement at once (All data, Health, Active day, Minimal) and keeps your theme and always-on choices. **Reset all settings** in the same list takes everything back to the defaults.
+
+## Layouts
+
+| Layout | Fields | Charts | Notes |
+|---|---|---|---|
+| Full | 6 | 1 | The default. |
+| Large fields | 6 | – | Bigger numbers and icons. |
+| Minimal | 3 | – | A bigger time and no top row. |
+| Two charts | 3 | 2 | Two favourites side by side, each under its own heading. |
+| Big chart | 3 | 1 | One tall chart. |
+| Three rows | 9 | – | A slightly smaller time; the lower rows narrow to follow the round screen. |
+
+Whatever the layout, a row that would not fit shrinks first, then gives up its least important part (units, days of battery, chance of rain), so long values never run into the arcs or each other.
+
+## Charts
+
+<table>
+<tr>
+<td align="center"><img src="docs/img/zones.png" width="250" alt="Stress as a line coloured by zone"><br>Stress as a line, coloured by level</td>
+<td align="center"><img src="docs/img/daily.png" width="250" alt="Steps and distance per day"><br>Steps and distance per day</td>
+<td align="center"><img src="docs/img/forecast.png" width="250" alt="Weather forecast chart"><br>Forecast: temperature and chance of rain</td>
+</tr>
+</table>
+
+Pick up to three **favourite charts** (Chart 1, 2 and 3). **Press and hold** a chart to move to the next favourite; the watch remembers where you stopped. **Auto-rotate** can also step through them every 10 seconds, 30 seconds or minute.
+
+| Setting | Choices |
+|---|---|
+| Metric | Heart rate, Body Battery, stress, altitude, pressure, sensor temperature, SpO2; steps, floors, calories, distance and intensity minutes per day (seven days); weather forecast (12 hours) |
+| Period | 2, 4, 8 or 24 hours for the sensor charts. When the watch holds less history than asked, what there is fills the width. |
+| Style | Bars, line, or filled line |
+| Colour | The metric's own colour, by zone, or the theme colour |
+| Labels | Smallest and largest value, the current value, or none |
+
+**By zone** means: heart rate by your heart rate zones, stress and Body Battery by their four levels, SpO2 by its ranges; for steps and floors, the days that reached the goal keep their colour and the others go grey.
+
+## Data fields
+
+Each slot shows one of these, with its own icon:
+
+| Group | Fields |
+|---|---|
+| Health | Heart rate, Body Battery, stress, respiration, SpO2, recovery time, VO2 max (running, cycling) |
+| Activity | Steps, distance, calories, floors, intensity minutes, climbed today, running and cycling distance this week |
+| Weather and surroundings | Wind, chance of rain, feels like, humidity, UV index, high and low today, pressure, sensor temperature, altitude, next sunrise or sunset |
+| Time and device | Moon phase, second time zone, week number, alarms, notifications, battery, empty |
+
+<table>
+<tr>
+<td align="center"><img src="docs/img/fields.png" width="250" alt="Weather and time fields"><br>Weather, sun, moon, second time zone</td>
+<td align="center"><img src="docs/img/state.png" width="250" alt="Values coloured by state"><br>Values coloured by state</td>
+</tr>
+</table>
+
+Two switches apply to all slots: **Units** hides the small unit labels, and **Colour values by state** paints a value in the colour of its heart rate zone, stress level, Body Battery level, SpO2 range or battery level. Units follow the watch's own settings (metric or statute).
+
+A field shows `--` while the watch has no value for it yet, for example weather before the first sync with the phone.
+
+## Look
+
+<table>
+<tr>
+<td align="center"><img src="docs/img/look-custom.png" width="250" alt="Custom colour"><br>Custom colour, white minutes, segmented arcs, next sun event and day length</td>
+<td align="center"><img src="docs/img/look-purple.png" width="250" alt="Purple theme"><br>Swiss 721, dimmed minutes, thick arcs, second time zone</td>
+<td align="center"><img src="docs/img/look-mint.png" width="250" alt="Mint theme"><br>Light typeface, larger time, thin segmented arcs, moon phase, week number</td>
+</tr>
+</table>
+
+- **Theme:** twelve colours, or your own as six hex digits (typed on the phone, for example `FF8800`).
+- **Icons:** each in its own colour, or all in the theme colour.
+- **Time:** typeface (Bionic Bold, Roboto Condensed Bold, Swiss 721 Bold, Roboto Condensed), size, colour of the minutes, leading zero, seconds.
+- **Date:** `SUN 6 DEC`, `06.12`, `SUN 06.12`, or `SUN 6 DEC W49`.
+- **Arcs:** what each shows, solid or segmented, thin, normal or thick.
+
+## Always-on
+
+<table>
+<tr>
+<td align="center"><img src="docs/img/aod-time.png" width="220" alt="Always-on: time and date"><br>Time and date</td>
+<td align="center"><img src="docs/img/aod-fields.png" width="220" alt="Always-on: time, date and fields"><br>Time, date and fields</td>
+<td align="center"><img src="docs/img/aod-full.png" width="220" alt="Always-on: whole face"><br>Whole face, dimmed</td>
+<td align="center"><img src="docs/img/aod-full-two-charts.png" width="220" alt="Always-on: whole face, two charts"><br>The same with two charts</td>
+</tr>
+</table>
+
+On an AMOLED watch the always-on screen has strict rules: the system blanks any frame brighter than about 10 % of full luminance, and still pixels burn in. Doba therefore dims its colours, leaves out the arcs (a line at the edge cannot be moved) and nudges everything by a few pixels every minute.
+
+**Always-on → Shows** chooses between nothing (a black screen), the time alone, time and date, time with the first row of fields, or the whole face. **Brightness** has two levels. Even the fullest frame with the longest values stays near 7 %.
+
+Always-on itself is switched on in the watch's display settings; Doba only decides what it shows.
+
+## Night mode, status icons and battery saver
+
+<table>
+<tr>
+<td align="center"><img src="docs/img/night.png" width="250" alt="Night mode"><br>Night mode</td>
+<td align="center"><img src="docs/img/status.png" width="250" alt="Status icons beside the time"><br>Status icons beside the time</td>
+<td align="center"><img src="docs/img/saver.png" width="250" alt="Battery saver"><br>Battery saver: no seconds, a low battery icon</td>
+</tr>
+</table>
+
+- **Night mode** turns every colour into a shade of red, which is easier on dark-adapted eyes. It can follow the sun (sunset to sunrise), your sleep time, or Do Not Disturb.
+- **Status icons** appear to the left of the time only while their condition holds, most urgent first, at most four at once. Each of the seven has its own switch.
+- **Battery saver** hides the seconds and stops the chart auto-rotation when the battery falls below 15 % or 30 %.
+
+## Press and hold
+
+Press and hold a part of the face (touch must be on):
+
+| Where | What happens |
+|---|---|
+| A data field | Opens the watch's own widget for that metric |
+| A chart | Moves to the next favourite chart |
+| The date | Opens the calendar |
+| The weather | Opens the weather |
+| Sunrise or sunset | Opens the sun times |
+| Battery, notifications | Open their widgets |
+
+Both kinds of hold can be switched off under **Behaviour**.
+
+## Compatibility
+
+| Watch | Screen |
+|---|---|
+| Epix Pro (Gen 2) 42 mm | 390 × 390 |
+| Epix Pro (Gen 2) 47 mm, quatix 7 Pro | 416 × 416 |
+| Epix Pro (Gen 2) 51 mm, D2 Mach 1 Pro, tactix 7 AMOLED Edition | 454 × 454 |
+
+Doba needs Connect IQ API level 4.2.1 or later. Every layout is checked on all three sizes with the longest plausible values (see [docs/building.md](docs/building.md)).
+
+Limits worth knowing:
+
+- Sleep score is not available to watch faces on these watches, so there is no such field.
+- The second time zone is set in whole hours from UTC.
+- The custom theme colour can only be typed on the phone.
+- How far back a chart goes depends on how much history the watch keeps for that sensor.
+
+## Privacy and permissions
+
+Doba has no internet access and no companion app. It reads values from the watch and draws them; nothing is stored or sent anywhere.
+
+| Permission | Why |
+|---|---|
+| Sensor history | Charts, and the latest Body Battery, stress, SpO2, pressure, temperature and altitude |
+| User profile | Heart rate zones (zone colours), usual sleep time (night mode, sleep icon), VO2 max |
+| Complications | Sunrise and sunset, weekly running and cycling distance, and opening widgets by press-and-hold |
+
+## Questions and answers
+
+**The phone shows no settings for Doba.** The copy on the watch was installed by cable. Install it from the Connect IQ Store, or use the on-watch menu.
+
+**A field or the weather shows `--`.** The watch has no value yet. Weather and the forecast come from the phone; SpO2 needs Pulse Ox to be on; VO2 max needs a recorded activity.
+
+**A chart is empty.** There is no history for that metric yet, or its sensor is switched off.
+
+**The screen is black when the watch sleeps.** Switch on Always On Display in the watch's display settings, and check that **Always-on → Shows** is not set to "Nothing".
+
+**Press and hold does nothing.** Touch may be disabled on the watch, the hold may be switched off under **Behaviour**, or the watch has no widget for that field.
+
+**The night mode does not come on.** "Sunset to sunrise" needs the sun times (a GPS fix or a phone sync); "During sleep time" uses the sleep schedule from your Garmin profile.
+
+**Does it drain the battery?** It draws once a second while the watch is awake and once a minute in always-on. Sensor history is read once a minute at most, and less often for long chart periods. Seconds, auto-rotation and long periods cost the most; the battery saver switches the first two off when the charge is low.
+
+## Building from source
+
+You need the Connect IQ SDK 9.x with the Epix Pro (Gen 2) devices, a developer key and Python 3.
+
+```bash
+./build.sh
+```
+
+This regenerates the settings from `tools/options.json` and builds a `.prg` for each watch size plus the store package into `bin/`. How the project is organised, how to add an option, a field or a chart, and how the automatic layout checks work is described in **[docs/building.md](docs/building.md)**.
+
+Bug reports and pull requests are welcome. Please run the checks before sending a change to the layout.
+
+## Licence
+
+[MIT](LICENSE). The watch face draws its own icons and uses the fonts built into the watch.
+
+Doba is an independent project and is not affiliated with or endorsed by Garmin. Garmin, Epix, Connect IQ and Body Battery are trademarks of Garmin Ltd. or its subsidiaries. The idea of a data-dense face owes a nod to the long-standing "Data Lover" watch face.

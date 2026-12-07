@@ -16,7 +16,7 @@ Doba is a data-dense, deeply configurable watch face for the Garmin Epix Pro (Ge
 - **Private**: no internet access, nothing leaves the watch
 - **Open source** under the MIT licence
 
-<!-- STORE-LINK -->
+**Get it:** [Doba in the Connect IQ Store](https://apps.garmin.com/apps/8fe3bf92-3c61-4ee1-b63c-e20315bc0c86) · [files for installing by cable](../../releases/latest)
 
 ## Contents
 
@@ -63,7 +63,7 @@ All pictures on this page come from the Connect IQ simulator (Epix Pro 47 mm) wi
 
 ### From the Connect IQ Store (recommended)
 
-1. Open the Doba page in the Connect IQ Store on your phone, or search for "Doba" in the Connect IQ app.
+1. Open the [Doba page in the Connect IQ Store](https://apps.garmin.com/apps/8fe3bf92-3c61-4ee1-b63c-e20315bc0c86) on your phone, or search for "Doba" in the Connect IQ app.
 2. Tap **Install** and wait for the watch to sync.
 3. On the watch, hold **MENU** (the middle button on the left), choose **Watch Face**, scroll to **Doba** and choose **Apply**.
 
@@ -251,6 +251,8 @@ Doba has no internet access and no companion app. It reads values from the watch
 | Sensor history | Charts, and the latest Body Battery, stress, SpO2, pressure, temperature and altitude |
 | User profile | Heart rate zones (zone colours), usual sleep time (night mode, sleep icon), VO2 max |
 | Complications | Sunrise and sunset, weekly running and cycling distance, and opening widgets by press-and-hold |
+
+The store page files the complications permission under "Communication & Data Transmission". For Doba that means talking to the watch's own widgets, not to the internet.
 
 ## Questions and answers
 

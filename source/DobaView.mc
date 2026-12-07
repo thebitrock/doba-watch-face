@@ -803,8 +803,10 @@ class DobaView extends WatchUi.WatchFace {
         var perPx = 180 / (Math.PI * radius);          // degrees of arc per pixel
         var angle = (top ? 90 : 270) - sign * curvedWidth(dc, parts) * perPx / 2;
         // drawRadialText takes the radius of the text's baseline: half a capital letter nearer
-        // the center than the middle of the row at the top, half a letter further at the bottom
-        var half = mS * SIZE_TINY * 0.36;
+        // the center than the middle of the row at the top, half a letter further at the bottom.
+        // At the bottom descenders point at the arc (the «д» of the days in Russian and
+        // Ukrainian), so that row sits a little nearer the center.
+        var base = radius + sign * mS * SIZE_TINY * 0.36 - (top ? 0 : mS * 0.006);
         var dir = top ? Graphics.RADIAL_TEXT_DIRECTION_CLOCKWISE : Graphics.RADIAL_TEXT_DIRECTION_COUNTER_CLOCKWISE;
         for (var i = 0; i < parts.size(); i++) {
             var p = parts[i];
@@ -822,7 +824,7 @@ class DobaView extends WatchUi.WatchFace {
                 angle += sign * 2.5 * r * perPx;
             }
             dc.setColor(p[3], T);
-            dc.drawRadialText(mCx, cy, mFontTiny, p[2], Graphics.TEXT_JUSTIFY_LEFT, angle, radius + sign * half, dir);
+            dc.drawRadialText(mCx, cy, mFontTiny, p[2], Graphics.TEXT_JUSTIFY_LEFT, angle, base, dir);
             angle += sign * dc.getTextWidthInPixels(p[2], mFontTiny) * perPx;
         }
     }

@@ -138,7 +138,7 @@ PICTURES = {
                           'Погода, солнце, Луна, второй часовой пояс, набор высоты, номер недели',
                           'Погода, сонце, Місяць, другий часовий пояс, набір висоти, номер тижня']),
               ('state', ['Values coloured by state', 'Цвет значения по состоянию', 'Колір значення за станом'])],
-    'arcs': [('curved', ['Rows by the arcs: along the arc', 'Строки у дуг: по дуге', 'Рядки біля дуг: по дузі']),
+    'arcs': [('straight', ['Rows by the arcs: straight', 'Строки у дуг: прямые', 'Рядки біля дуг: прямі']),
              ('look-custom', ['Segmented arcs; top arc: stress, bottom arc: Body Battery',
                               'Сегментные дуги; верхняя: стресс, нижняя: Body Battery',
                               'Сегментні дуги; верхня: стрес, нижня: Body Battery']),
@@ -273,9 +273,9 @@ def anatomy(out):
     scale, x0, y0, w, h = 1.5, 238, 48, 1100, 720
     d = SIZE * scale
     # number, point on the face (fractions: the item's edge on the marker's side), side of the marker
-    marks = [(1, 0.745, 0.076, 'r'), (2, 0.335, 0.135, 'l'), (3, 0.235, 0.225, 'l'), (4, 0.80, 0.225, 'r'),
+    marks = [(1, 0.745, 0.076, 'r'), (2, 0.316, 0.128, 'l'), (3, 0.235, 0.225, 'l'), (4, 0.80, 0.225, 'r'),
              (5, 0.085, 0.415, 'l'), (6, 0.935, 0.335, 'r'), (7, 0.81, 0.47, 'r'), (8, 0.16, 0.645, 'l'),
-             (9, 0.80, 0.785, 'r'), (10, 0.385, 0.885, 'l'), (11, 0.745, 0.924, 'r')]
+             (9, 0.80, 0.785, 'r'), (10, 0.342, 0.885, 'l'), (11, 0.745, 0.924, 'r')]
     args = ['-size', f'{w}x{h}', 'xc:#0e0e10', *watch('status', int(d)), '-gravity', 'northwest',
             '-geometry', f'+{x0 - round(d * 0.045)}+{y0 - round(d * 0.045)}', '-compose', 'over', '-composite']
     draw = []
@@ -294,15 +294,19 @@ def anatomy(out):
 
 
 def hero(out):
-    """1440x720 banner: three faces and the name."""
-    magick('-size', '1440x720', 'xc:#0e0e10',
-           *watch('two-charts', 330), '-gravity', 'west', '-geometry', '+70+40', '-compose', 'over', '-composite',
-           *watch('night', 330), '-gravity', 'east', '-geometry', '+70+40', '-compose', 'over', '-composite',
-           *watch('default', 440), '-gravity', 'center', '-geometry', '+0+40', '-compose', 'over', '-composite',
+    """1440x720 banner: five faces, the name and what is inside."""
+    faces = []   # the outer faces first: each one tucks under its inner neighbour
+    for name, diameter, dx in (('three-rows', 190, -590), ('night', 190, 590), ('two-charts', 290, -360),
+                               ('big-chart', 290, 360), ('default', 420, 0)):
+        faces += [*watch(name, diameter), '-gravity', 'center', '-geometry', f'{dx:+d}+28', '-compose', 'over',
+                  '-composite']
+    magick('-size', '1440x720', 'xc:#0e0e10', *faces,
            '-gravity', 'north', '-stroke', 'none', '-font', FONT, '-fill', '#f2f2f2', '-pointsize', '64',
-           '-kerning', '6', '-annotate', '+0+26', 'DOBA', '-kerning', '0',
-           '-font', FONT_TEXT, '-fill', '#a8a8ad', '-pointsize', '27', '-annotate', '+0+102',
+           '-kerning', '6', '-annotate', '+0+22', 'DOBA', '-kerning', '0',
+           '-font', FONT_TEXT, '-fill', '#a8a8ad', '-pointsize', '27', '-annotate', '+0+98',
            'Data-dense, deeply configurable watch face for Garmin Epix Pro (Gen 2)',
+           '-gravity', 'south', '-fill', '#8c8c92', '-pointsize', '23', '-annotate', '+0+30',
+           '6 layouts  ·  33 data fields  ·  13 charts  ·  12 themes  ·  always-on  ·  night mode',
            '-strip', out)
 
 

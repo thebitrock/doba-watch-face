@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0 (2026-12-07)
+
+- A richer face out of the box. A first install now starts with amber hours and white minutes (the amber of the daylight arc), the rows by the arcs following their curve, the whole face dimmed in always-on, and the battery saver set to "Below 15%". Layout, fields, charts and arcs stay as they were: heart rate, Body Battery and stress above distance, steps and calories, a heart rate chart, daylight on the top arc and steps on the bottom one.
+- Your own settings are kept. A watch on which nothing was ever changed switches to the new defaults; the former look is three settings away: "Theme colour: White", "Rows by the arcs: Straight", "Always-on shows: Time and date".
+- The store listing has a Ukrainian description, and new pictures that show the curved rows.
+- Fixed: with the watch in Russian or Ukrainian, the «д» of the battery days in the curved bottom row came 1 px closer to the arc than the layout rule allows. That row now sits slightly nearer the centre in every language.
+- For developers: the layout checks build one test app per watch size that walks through all the cases, so the whole matrix takes five minutes instead of forty.
+
 ## 1.3.0 (2026-12-07)
 
 - Friendlier settings. In the Connect IQ app every group now has a description, and a setting with a list of values shows an explanation when you open it. Settings have self-explanatory names ("Field 4: row 2, left", "Top arc shows", "Show seconds"), and the groups come in the order you would go through them, starting with "Quick start".

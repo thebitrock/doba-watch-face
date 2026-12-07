@@ -216,7 +216,7 @@
     <string id="V_arcWidth_1">Тонка</string>
     <string id="V_arcWidth_2">Товста</string>
     <string id="T_arcText">Рядки біля дуг</string>
-    <string id="P_arcText">Вигинає верхній рядок і рядок батареї вздовж їхніх дуг. Текст іде по кривій.</string>
+    <string id="P_arcText">«По дузі» вигинає верхній рядок і рядок батареї вздовж їхніх дуг, «Прямі» лишає їх рівними.</string>
     <string id="V_arcText_0">Прямі</string>
     <string id="V_arcText_1">По дузі</string>
     <string id="G_charts">Графіки</string>

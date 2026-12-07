@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/img/hero.png" alt="Doba watch face: two charts, the default layout and night mode" width="100%"></p>
+<p align="center"><img src="docs/img/hero.png" alt="Doba watch face in five arrangements: three rows, two charts, the default face, a big chart and night mode" width="100%"></p>
 
 # Doba
 
@@ -106,6 +106,8 @@ The settings are split into nine groups, in the order you would go through them:
 
 Not sure where to start? **Quick start → Apply a preset** sets a whole arrangement at once (All data, Health, Active day, Minimal) and keeps your theme and always-on choices. **Reset all settings** in the same list takes everything back to the defaults.
 
+A fresh install starts with the Full layout: amber hours and white minutes, rows that follow the arcs, heart rate, Body Battery and stress above distance, steps and calories, a heart rate chart, daylight on the top arc, steps on the bottom one, and the whole face dimmed in always-on.
+
 **→ [Settings guide](docs/settings.md):** every setting explained, with pictures of what it changes and of the on-watch menu.
 
 ## Layouts
@@ -180,9 +182,9 @@ A field shows `--` while the watch has no value for it yet, for example weather 
 - **Time:** typeface (Bionic Bold, Roboto Condensed Bold, Swiss 721 Bold, Roboto Condensed), size, colour of the minutes, leading zero, seconds.
 - **Date:** `SUN 6 DEC`, `06.12`, `SUN 06.12`, or `SUN 6 DEC W49`.
 - **Arcs:** what each shows, solid or segmented, thin, normal or thick.
-- **Rows by the arcs:** the top row and the device row can follow the curve of their arcs instead of running straight. The text bends with the arc; the icons stay upright.
+- **Rows by the arcs:** the top row and the device row follow the curve of their arcs: the text bends with the arc, the icons stay upright. They can also run straight.
 
-<p align="center"><img src="docs/img/curved.png" width="250" alt="Rows bent along the arcs"><br>Rows by the arcs: along the arc</p>
+<p align="center"><img src="docs/img/straight.png" width="250" alt="Straight rows by the arcs"><br>Rows by the arcs: straight</p>
 
 ## Always-on
 

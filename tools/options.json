@@ -150,7 +150,7 @@
         {
           "key": "theme",
           "title": ["Theme colour", "Цвет темы", "Колір теми"],
-          "default": 0,
+          "default": 2,
           "values": [
             ["White", "Белый", "Білий"],
             ["Cyan", "Циан", "Ціан"],
@@ -299,7 +299,7 @@
         {
           "key": "minuteColor",
           "title": ["Colour of the minutes", "Цвет минут", "Колір хвилин"],
-          "default": 0,
+          "default": 1,
           "values": [
             ["Theme colour", "Цвет темы", "Колір теми"],
             ["White", "Белый", "Білий"],
@@ -555,15 +555,15 @@
         {
           "key": "arcText",
           "title": ["Rows by the arcs", "Строки у дуг", "Рядки біля дуг"],
-          "default": 0,
+          "default": 1,
           "values": [
             ["Straight", "Прямые", "Прямі"],
             ["Along the arc", "По дуге", "По дузі"]
           ],
           "hint": [
-            "Bends the top row and the battery row along their arcs. The text follows the curve.",
-            "Изгибает верхнюю строку и строку батареи вдоль их дуг. Текст идёт по кривой.",
-            "Вигинає верхній рядок і рядок батареї вздовж їхніх дуг. Текст іде по кривій."
+            "«Along the arc» bends the top row and the battery row along their arcs, «Straight» keeps them level.",
+            "«По дуге» изгибает верхнюю строку и строку батареи вдоль их дуг, «Прямые» оставляет их ровными.",
+            "«По дузі» вигинає верхній рядок і рядок батареї вздовж їхніх дуг, «Прямі» лишає їх рівними."
           ]
         }
       ],
@@ -693,7 +693,7 @@
         {
           "key": "aod",
           "title": ["Always-on shows", "Always-on показывает", "Always-on показує"],
-          "default": 0,
+          "default": 3,
           "order": [4, 2, 0, 1, 3],
           "values": [
             ["Time and date", "Время и дата", "Час і дата"],
@@ -826,7 +826,7 @@
         {
           "key": "saver",
           "title": ["Battery saver", "Экономия заряда", "Економія заряду"],
-          "default": 0,
+          "default": 1,
           "values": [
             ["Off", "Выкл", "Вимк"],
             ["Below 15%", "Ниже 15%", "Нижче 15%"],

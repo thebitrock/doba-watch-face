@@ -66,7 +66,7 @@ module Opt {
     const KEYS = ["preset", "theme", "icons", "layout", "topRow", "weatherExtra", "seconds", "timeFont", "timeSize", "minuteColor", "leadingZero", "dateFormat", "slot1", "slot2", "slot3", "slot4", "slot5", "slot6", "slot7", "slot8", "slot9", "showUnits", "stateColor", "tzOffset", "topArc", "bottomArc", "arcStyle", "arcWidth", "arcText", "chart", "chart2", "chart3", "chartSpan", "chartStyle", "chartColor", "chartLabels", "chartRotate", "aod", "aodLevel", "stPhone", "stLowBatt", "stDnd", "stSleep", "stAlarm", "stMove", "stCharging", "holdFields", "holdChart", "saver", "night", "chartPos"];
 
     // Default value of each option (booleans as 1 / 0).
-    const DEFAULTS = [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 2, 4, 3, 5, 6, 7, 9, 1, 0, 12, 0, 0, 0, 0, 0, 0, 1, 3, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0];
+    const DEFAULTS = [0, 2, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 2, 4, 3, 5, 6, 7, 9, 1, 0, 12, 0, 0, 0, 0, 1, 0, 1, 3, 1, 0, 0, 0, 0, 3, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0];
 
     // Number of values of each option; 0 marks a boolean.
     const SIZES = [6, 13, 2, 6, 5, 5, 0, 4, 3, 4, 0, 4, 33, 33, 33, 33, 33, 33, 33, 33, 33, 0, 0, 27, 7, 8, 2, 3, 2, 14, 14, 14, 4, 3, 3, 3, 4, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 3];

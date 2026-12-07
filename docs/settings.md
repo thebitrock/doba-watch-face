@@ -91,7 +91,7 @@ Colours and the overall arrangement of the face.
 
 The colour of the time. With «Icon colours» set to the theme colour it also paints icons, arcs and charts.
 
-Values: **White** · Cyan · Amber · Green · Red · Orange · Pink · Purple · Blue · Mint · Yellow · Silver · Custom colour
+Values: White · Cyan · **Amber** · Green · Red · Orange · Pink · Purple · Blue · Mint · Yellow · Silver · Custom colour
 
 #### Custom colour (6 hex digits)
 
@@ -158,7 +158,7 @@ Values: Smaller · **Normal** · Larger
 
 Lets the hours stand out: the minutes can be white, grey or a dimmed theme colour.
 
-Values: **Theme colour** · White · Grey · Theme colour, dimmed
+Values: Theme colour · **White** · Grey · Theme colour, dimmed
 
 #### Leading zero (09:05)
 
@@ -264,7 +264,7 @@ The two arcs at the edge of the screen and the rows next to them.
 
 <table>
 <tr>
-<td align="center" valign="top" width="220"><img src="img/curved.png" width="200" alt=""><br>Rows by the arcs: along the arc</td>
+<td align="center" valign="top" width="220"><img src="img/straight.png" width="200" alt=""><br>Rows by the arcs: straight</td>
 <td align="center" valign="top" width="220"><img src="img/look-custom.png" width="200" alt=""><br>Segmented arcs; top arc: stress, bottom arc: Body Battery</td>
 <td align="center" valign="top" width="220"><img src="img/look-purple.png" width="200" alt=""><br>Thick arcs</td>
 <td align="center" valign="top" width="220"><img src="img/look-mint.png" width="200" alt=""><br>Thin segmented arcs</td>
@@ -297,9 +297,9 @@ Values: Thin · **Normal** · Thick
 
 #### Rows by the arcs
 
-Bends the top row and the battery row along their arcs. The text follows the curve.
+«Along the arc» bends the top row and the battery row along their arcs, «Straight» keeps them level.
 
-Values: **Straight** · Along the arc
+Values: Straight · **Along the arc**
 
 <a name="charts"></a>
 ## 6. Charts
@@ -381,7 +381,7 @@ What stays on the screen while the watch sleeps. Always On Display itself is swi
 
 More content costs a little more battery. Everything is dimmed and shifts every minute to protect the screen.
 
-Values: Nothing (black screen) · Time only · **Time and date** · Time, date and fields · Whole face, dimmed
+Values: Nothing (black screen) · Time only · Time and date · Time, date and fields · **Whole face, dimmed**
 
 #### Always-on brightness
 
@@ -470,7 +470,7 @@ Values: **on** · off
 
 Below the chosen charge the seconds disappear and the charts stop rotating.
 
-Values: **Off** · Below 15% · Below 30%
+Values: Off · **Below 15%** · Below 30%
 
 #### Night mode (red screen)
 

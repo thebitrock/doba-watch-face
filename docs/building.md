@@ -118,7 +118,7 @@ The rule of the face is that nothing touches the arcs, the edge of the screen or
 - A row that does not fit goes down a size tier (`rowFit`, `rowTier`), moves its side columns inwards, and at last drops its units.
 - Rows give up their least important part first: the chance of rain, the days of battery, the week number.
 
-`tools/check.py` verifies the result instead of trusting the arithmetic. It builds the test variant of the face (`monkey.demo.jungle`), in which `source/Demo.mc` replaces the watch's data with fixed values, runs each case in the simulator on a hidden display, takes a screenshot and measures it:
+`tools/check.py` verifies the result instead of trusting the arithmetic. It builds the test variant of the face (`monkey.demo.jungle`), in which `source/Demo.mc` replaces the watch's data with fixed values. One test app per watch size holds all the cases and walks through them by itself in the simulator, on a hidden display; the script grabs each frame and measures the pictures in parallel. The whole matrix, about 110 frames on three sizes, takes five minutes:
 
 ```bash
 tools/check.py /tmp/doba-check                      # everything, three sizes
@@ -129,11 +129,11 @@ tools/check.py /tmp/doba-new --compare /tmp/doba-check   # count differing pixel
 For each case it prints the memory in use, the smallest distance from any content to an arc and to the screen edge, and, for always-on frames, the mean luminance:
 
 ```
-worst-47           mem  69.3k  arc 19px edge 23px
-worst-aod-full-47  mem  69.3k  luma 7.0%
+worst-47           mem  75.5k  arc 19px edge 23px
+worst-aod-full-47  mem  75.5k  luma 6.8%
 ```
 
-A run fails when content comes closer than 18 px to an arc or 12 px to the edge (on the 416 px screen; the same share on the others), when an always-on frame is brighter than 8 %, or, with `--compare`, when any pixel differs. The `worst-*` cases use the longest plausible value everywhere: a new layout or field is not done until those pass on all three sizes.
+The memory is that of the test app, about 3 kB above the watch build. A run fails when content comes closer than 18 px to an arc or 12 px to the edge (on the 416 px screen; the same share on the others), when an always-on frame is brighter than 8 %, or, with `--compare`, when any pixel differs. The `worst-*` cases use the longest plausible value everywhere: a new layout or field is not done until those pass on all three sizes.
 
 Because the test data are fixed, two runs of the same code give identical pictures. That makes refactoring safe: compare against a run from before the change and expect `0 px differ`.
 
@@ -159,3 +159,9 @@ tools/docs.py /tmp/doba-doc                                # docs/settings*.md, 
 3. `./build.sh`.
 4. Upload `bin/Doba-beta.iq` to the beta listing to try it on a watch, then `bin/Doba.iq` to the public listing.
 5. Tag the commit and attach the three `.prg` files to the GitHub release.
+
+The texts of the store listing are in `store/`: `description.en.txt` for the default (English) tab and `description.ru.txt` for the Russian one. The store offers no Ukrainian tab, so `description.uk.txt` goes into the default tab right after the English text; together they stay within the limit of 4000 characters.
+
+### Changing a default
+
+A default in `tools/options.json` is what a first install shows. Installed copies keep the values they have stored, so a new default reaches only watches on which nothing was changed. The check cases in `tools/check.py` are written as differences from the defaults: after changing one, make sure the former value is still covered by a case (the `straight*` cases do that for the rows by the arcs), and take the documentation pictures again.

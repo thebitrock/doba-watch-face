@@ -216,7 +216,7 @@
     <string id="V_arcWidth_1">Thin</string>
     <string id="V_arcWidth_2">Thick</string>
     <string id="T_arcText">Rows by the arcs</string>
-    <string id="P_arcText">Bends the top row and the battery row along their arcs. The text follows the curve.</string>
+    <string id="P_arcText">«Along the arc» bends the top row and the battery row along their arcs, «Straight» keeps them level.</string>
     <string id="V_arcText_0">Straight</string>
     <string id="V_arcText_1">Along the arc</string>
     <string id="G_charts">Charts</string>

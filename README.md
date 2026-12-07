@@ -100,6 +100,8 @@ A sideloaded copy is configured from the on-watch menu only: the phone settings 
 
 **On the phone:** Connect IQ app → your watch → **My Watch Faces** → **Doba** → **Settings**. Changes apply as soon as you save.
 
+On a phone set to Ukrainian the Connect IQ app shows the settings in English: Garmin's store does not support Ukrainian yet ([their bug CIQQA-4192](https://forums.garmin.com/developer/connect-iq/i/bug-reports/ukrainian)). The on-watch menu is in Ukrainian, and the [Ukrainian settings guide](docs/settings.uk.md) gives both names.
+
 **On the watch:** hold **MENU** → **Watch Face** → **Doba** → **Customize**. The same settings as on the phone, except the custom colour, which has to be typed.
 
 The settings are split into nine groups, in the order you would go through them: Quick start, Look, Time and date, Data fields, Arcs, Charts, Always-on, Status icons and Behaviour. In the Connect IQ app every group has a short description, and a setting with a list of values shows an explanation when you open it; switches say what they do in their names.

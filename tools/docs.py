@@ -187,6 +187,11 @@ def settings_guide(spec, lang):
 
     by_key = {o['key']: o for g in spec['groups'] for o in g['options']}
 
+    def name(texts):
+        """A name as the reader meets it. The Connect IQ phone app shows English on a phone set
+        to Ukrainian (Garmin's store has no Ukrainian), so that guide gives both names."""
+        return f'{texts[lang]} ({texts[0]})' if lang == 2 else texts[lang]
+
     def value_text(opt, value):
         if opt.get('type') == 'bool':
             return tr('on') if value else tr('off')
@@ -203,16 +208,23 @@ def settings_guide(spec, lang):
 
     out += [f"## {tr('where')}", '', f"### {tr('phone')}", '']
     out += [f'{n}. {step}' for n, step in enumerate(tr('phone_steps'), 1)]
-    out += ['', tr('phone_note'), '', f"### {tr('watch')}", '']
+    out += ['', tr('phone_note'), '']
+    if lang == 2:
+        out += ['> **Мова в телефоні.** На телефоні з українською мовою застосунок Connect IQ показує ці налаштування '
+                'англійською: магазин Garmin поки не підтримує українську '
+                '([помилка CIQQA-4192](https://forums.garmin.com/developer/connect-iq/i/bug-reports/ukrainian), Garmin її визнав). '
+                'Тому в цьому посібнику поруч з українськими назвами в дужках стоять англійські. '
+                'Меню на годиннику українське, якщо мова годинника українська.', '']
+    out += [f"### {tr('watch')}", '']
     out += [f'{n}. {step}' for n, step in enumerate(tr('watch_steps'), 1)]
     out += ['']
     out += picture_row([(f'menu-{MENU_LANG[lang]}-{n}', tr('menu_caps')[n - 1]) for n in (1, 2, 3)])
     out += [tr('watch_note'), '', tr('tip'), '', f"### {tr('contents')}", '']
-    out += [f"{n}. [{g['title'][lang]}](#{g['id']}): {g['about'][lang]}" for n, g in enumerate(spec['groups'], 1)]
+    out += [f"{n}. [{name(g['title'])}](#{g['id']}): {g['about'][lang]}" for n, g in enumerate(spec['groups'], 1)]
     out += ['']
 
     for n, group in enumerate(spec['groups'], 1):
-        out += [f'<a name="{group["id"]}"></a>', f"## {n}. {group['title'][lang]}", '', group['about'][lang], '']
+        out += [f'<a name="{group["id"]}"></a>', f"## {n}. {name(group['title'])}", '', group['about'][lang], '']
         out += picture_row([(name, caption(c)) for name, c in PICTURES.get(group['id'], [])])
         for opt in group['options']:
             if opt.get('type') == 'bool':
@@ -225,14 +237,14 @@ def settings_guide(spec, lang):
                 values = f"{tr(kind)} **{value_text(opt, opt['default'])}**"
             else:
                 order = opt.get('order', range(len(opt['values'])))
-                values = ' · '.join(f'**{opt["values"][i][lang]}**' if i == opt['default'] else opt['values'][i][lang]
+                values = ' · '.join(f'**{name(opt["values"][i])}**' if i == opt['default'] else name(opt['values'][i])
                                     for i in order)
-            out += [f"#### {opt['title'][lang]}", '', opt['hint'][lang], '', f"{tr('values')}: {values}", '']
+            out += [f"#### {name(opt['title'])}", '', opt['hint'][lang], '', f"{tr('values')}: {values}", '']
 
     out += ['<a name="data-fields"></a>', f"## {tr('fields')}", '', tr('fields_intro'), '']
-    out += [f'{n}. {spec["lists"]["fields"][i][lang]}' for n, i in enumerate(spec['orders']['fields'], 1)]
+    out += [f'{n}. {name(spec["lists"]["fields"][i])}' for n, i in enumerate(spec['orders']['fields'], 1)]
     out += ['', '<a name="chart-metrics"></a>', f"## {tr('charts')}", '', tr('charts_intro'), '']
-    out += [f'{n}. {item[lang]}' for n, item in enumerate(spec['lists']['charts'], 1)]
+    out += [f'{n}. {name(item)}' for n, item in enumerate(spec['lists']['charts'], 1)]
 
     out += ['', f"## {tr('presets')}", '', tr('presets_intro'), '']
     names = by_key['preset']['values']
@@ -240,10 +252,10 @@ def settings_guide(spec, lang):
         if sets is None:
             continue
         if sets == 'defaults':
-            out.append(f"- **{names[index][lang]}**: {tr('all_defaults')}.")
+            out.append(f"- **{name(names[index])}**: {tr('all_defaults')}.")
             continue
         parts = [f"{by_key[k]['title'][lang]}: {value_text(by_key[k], v)}" for k, v in sets.items() if k in by_key]
-        out.append(f"- **{names[index][lang]}**: " + '; '.join(parts) + '.')
+        out.append(f"- **{name(names[index])}**: " + '; '.join(parts) + '.')
     return '\n'.join(out) + '\n'
 
 

@@ -18,7 +18,7 @@ WHAT YOU GET
 MADE WITH CARE
 • Laid out to the pixel: nothing touches the arcs, the edge or a neighbour, whatever the values, on all three watch sizes
 • Always-on stays within the AMOLED brightness limit and shifts every minute against burn-in
-• Settings in English, Russian and Ukrainian; units follow your watch
+• Settings in English and Russian, plus Ukrainian in the on-watch menu; units follow your watch
 • No internet access: nothing leaves your watch
 • Open source (MIT): github.com/thebitrock/doba-watch-face
 

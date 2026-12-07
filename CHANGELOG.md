@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 (2026-12-07)
+
+- The night mode setting is now called "Night mode (red screen)", so that it is clear from the settings why the whole face turns red and ignores the theme while it is on.
+
 ## 1.2.0 (2026-12-07)
 
 The first public release.

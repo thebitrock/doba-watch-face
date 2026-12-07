@@ -235,7 +235,7 @@
     <string id="V_saver_0">Выкл</string>
     <string id="V_saver_1">Ниже 15%</string>
     <string id="V_saver_2">Ниже 30%</string>
-    <string id="T_night">Ночной режим</string>
+    <string id="T_night">Ночной режим (красный экран)</string>
     <string id="V_night_0">Выкл</string>
     <string id="V_night_1">От заката до восхода</string>
     <string id="V_night_2">Во время сна</string>

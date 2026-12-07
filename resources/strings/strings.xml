@@ -235,7 +235,7 @@
     <string id="V_saver_0">Off</string>
     <string id="V_saver_1">Below 15%</string>
     <string id="V_saver_2">Below 30%</string>
-    <string id="T_night">Night mode</string>
+    <string id="T_night">Night mode (red screen)</string>
     <string id="V_night_0">Off</string>
     <string id="V_night_1">Sunset to sunrise</string>
     <string id="V_night_2">During sleep time</string>

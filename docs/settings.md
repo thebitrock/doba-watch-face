@@ -91,7 +91,7 @@ Every setting of Doba, in the order the Connect IQ app and the on-watch menu sho
 | Hold a field: open widget | **on** · off |
 | Hold a chart: next chart | **on** · off |
 | Battery saver | **Off** · Below 15% · Below 30% |
-| Night mode | **Off** · Sunset to sunrise · During sleep time · With Do Not Disturb |
+| Night mode (red screen) | **Off** · Sunset to sunrise · During sleep time · With Do Not Disturb |
 
 ## Presets
 

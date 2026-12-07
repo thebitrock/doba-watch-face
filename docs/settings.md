@@ -1,108 +1,485 @@
-# Settings reference
+# Settings guide
 
-[← Back to the guide](../README.md)
+[← Back to the main page](../README.md)
 
-Every setting of Doba, in the order the Connect IQ app and the on-watch menu show them. The default value is in **bold**. This page is generated from `tools/options.json`, the same table the watch face is built from.
+Every setting of Doba, in the order the Connect IQ app and the on-watch menu show them: what it does, its values and the default (in **bold**). The explanations are the same ones the Connect IQ app shows when you pick a value from a list. This page is generated from `tools/options.json`, the table the watch face is built from.
 
-## Look
+## Where the settings are
 
-| Setting | Values |
-|---|---|
-| Theme | **White** · Cyan · Amber · Green · Red · Orange · Pink · Purple · Blue · Mint · Yellow · Silver · Custom colour |
-| Custom colour (hex, e.g. FF8800) | text typed on the phone (not in the on-watch menu); default **FF8800** |
-| Icons | **Coloured** · Theme colour |
-| Layout | **Full** · Large fields · Minimal · Two charts · Big chart · Three rows |
-| Top row | **Sunrise and sunset** · Next sun event and day length · Second time zone · Moon phase · Nothing |
-| Next to the temperature | **Chance of rain** · Feels like · High and low · Wind · Nothing |
+### On the phone
 
-## Time and date
+1. Open the **Connect IQ** app (the watch must be connected).
+2. Tap your watch at the top, then **My Watch Faces**.
+3. Tap **Doba**, then **Settings**.
+4. The settings are split into nine groups. Tap a setting to see its explanation and choose a value.
+5. Tap **Save** (or go back): the watch face changes at once.
 
-| Setting | Values |
-|---|---|
-| Seconds | **on** · off |
-| Time font | **Bionic Bold** · Roboto Condensed Bold · Swiss 721 Bold · Roboto Condensed |
-| Time size | Smaller · **Normal** · Larger |
-| Minutes colour | **Theme colour** · White · Grey · Theme colour, dimmed |
-| Leading zero in hours | **on** · off |
-| Date | **Weekday, day, month** · Day.month · Weekday, day.month · Weekday, day, month, week |
+The phone settings work for a copy installed from the Connect IQ Store. A copy installed by cable is set up from the watch.
 
-## Data fields
+### On the watch
 
-| Setting | Values |
-|---|---|
-| Slot 1 | any [data field](#data-fields); default **Heart rate** |
-| Slot 2 | any [data field](#data-fields); default **Body Battery** |
-| Slot 3 | any [data field](#data-fields); default **Stress** |
-| Slot 4 | any [data field](#data-fields); default **Distance** |
-| Slot 5 | any [data field](#data-fields); default **Steps** |
-| Slot 6 | any [data field](#data-fields); default **Calories** |
-| Slot 7 | any [data field](#data-fields); default **Floors** |
-| Slot 8 | any [data field](#data-fields); default **Intensity minutes** |
-| Slot 9 | any [data field](#data-fields); default **Altitude** |
-| Units | **on** · off |
-| Colour values by state | **off** · on |
-| Second time zone | UTC−12 … UTC+14, whole hours; default **UTC** |
+1. Hold **MENU** (the middle button on the left) and choose **Watch Face**.
+2. Scroll to **Doba** and choose **Customize**.
+3. Pick a group, then a setting, then a value. Every choice is saved at once.
+4. Press **BACK** until you are on the watch face again.
 
-## Arcs
+<table>
+<tr>
+<td align="center" valign="top" width="220"><img src="img/menu-eng-1.png" width="200" alt=""><br>Groups</td>
+<td align="center" valign="top" width="220"><img src="img/menu-eng-2.png" width="200" alt=""><br>A group</td>
+<td align="center" valign="top" width="220"><img src="img/menu-eng-3.png" width="200" alt=""><br>Values of a setting</td>
+</tr>
+</table>
 
-| Setting | Values |
-|---|---|
-| Top arc | **Daylight** · Battery · Body Battery · Stress · Steps · Intensity minutes · None |
-| Bottom arc | **Steps** · Floors · Intensity minutes · Battery · Body Battery · Stress · Time to move · None |
-| Arc style | **Solid** · Segments |
-| Arc width | Thin · **Normal** · Thick |
+The watch menu has everything except the custom theme colour, which has to be typed on the phone.
 
-## Charts
+**New here?** Start with **Quick start → Apply a preset**, look at the result, then change single settings.
 
-| Setting | Values |
-|---|---|
-| Chart 1 | any [chart metric](#chart-metrics); default **Heart rate** |
-| Chart 2 | any [chart metric](#chart-metrics); default **Body Battery** |
-| Chart 3 | any [chart metric](#chart-metrics); default **Steps per day** |
-| Period | 2 hours · **4 hours** · 8 hours · 24 hours |
-| Style | **Bars** · Line · Filled line |
-| Colour | **Metric colour** · By zone · Theme colour |
-| Labels | **Min and max** · Current value · None |
-| Auto-rotate | **Off** · Every 10 s · Every 30 s · Every minute |
+### Groups
 
-## Always-on
+1. [Quick start](#presets): One tap sets up a whole arrangement. Fine-tune it in the groups below.
+2. [Look](#look): Colours and the overall arrangement of the face.
+3. [Time and date](#time): How the time and the date are written.
+4. [Data fields](#slots): What each field shows. Fields are numbered left to right, row by row; a layout uses the first 3, 6 or 9 of them.
+5. [Arcs](#arcs): The two arcs at the edge of the screen and the rows next to them.
+6. [Charts](#charts): Up to three favourite charts. Press and hold a chart on the watch to switch to the next one.
+7. [Always-on](#aod): What stays on the screen while the watch sleeps. Always On Display itself is switched on in the watch's display settings.
+8. [Status icons](#status): Small icons to the left of the time. Each appears only while its condition holds; switch off the ones you do not need.
+9. [Behaviour](#behave): Press-and-hold, battery saving and the night mode.
 
-| Setting | Values |
-|---|---|
-| Shows | Nothing (black screen) · Time only · **Time and date** · Time, date and fields · Whole face, dimmed |
-| Brightness | Low · **Medium** |
+<a name="presets"></a>
+## 1. Quick start
 
-## Status icons
+One tap sets up a whole arrangement. Fine-tune it in the groups below.
 
-| Setting | Values |
-|---|---|
-| Phone disconnected | **on** · off |
-| Low battery | **on** · off |
-| Do Not Disturb | **on** · off |
-| Sleep mode | **on** · off |
-| Alarm set | **on** · off |
-| Time to move | **off** · on |
-| Charging | **on** · off |
+<table>
+<tr>
+<td align="center" valign="top" width="220"><img src="img/default.png" width="200" alt=""><br>All data</td>
+<td align="center" valign="top" width="220"><img src="img/preset-health.png" width="200" alt=""><br>Health</td>
+<td align="center" valign="top" width="220"><img src="img/preset-active.png" width="200" alt=""><br>Active day</td>
+<td align="center" valign="top" width="220"><img src="img/preset-minimal.png" width="200" alt=""><br>Minimal</td>
+</tr>
+</table>
 
-## Behaviour
+#### Apply a preset
 
-| Setting | Values |
-|---|---|
-| Hold a field: open widget | **on** · off |
-| Hold a chart: next chart | **on** · off |
-| Battery saver | **Off** · Below 15% · Below 30% |
-| Night mode (red screen) | **Off** · Sunset to sunrise · During sleep time · With Do Not Disturb |
+Sets layout, fields, arcs and charts at once and keeps your theme. The list then returns to «—».
 
-## Presets
+Values: **—** · All data · Health · Active day · Minimal · Reset all settings
 
-| Setting | Values |
-|---|---|
-| Apply preset | **—** · All data · Health · Active day · Minimal · Reset all settings |
+<a name="look"></a>
+## 2. Look
+
+Colours and the overall arrangement of the face.
+
+<table>
+<tr>
+<td align="center" valign="top" width="220"><img src="img/default.png" width="200" alt=""><br>Full</td>
+<td align="center" valign="top" width="220"><img src="img/large.png" width="200" alt=""><br>Large fields</td>
+<td align="center" valign="top" width="220"><img src="img/minimal.png" width="200" alt=""><br>Minimal</td>
+<td align="center" valign="top" width="220"><img src="img/two-charts.png" width="200" alt=""><br>Two charts</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="220"><img src="img/big-chart.png" width="200" alt=""><br>Big chart</td>
+<td align="center" valign="top" width="220"><img src="img/three-rows.png" width="200" alt=""><br>Three rows</td>
+</tr>
+</table>
+
+#### Theme colour
+
+The colour of the time. With «Icon colours» set to the theme colour it also paints icons, arcs and charts.
+
+Values: **White** · Cyan · Amber · Green · Red · Orange · Pink · Purple · Blue · Mint · Yellow · Silver · Custom colour
+
+#### Custom colour (6 hex digits)
+
+Used when «Theme colour» is «Custom colour». Example: FF8800 is orange.
+
+Values: text typed on the phone; default **FF8800**
+
+#### Icon colours
+
+Each icon in its own colour, or everything in the theme colour.
+
+Values: **Coloured** · Theme colour
+
+#### Layout
+
+How many fields and charts are on the face. Full: 6 fields and a chart. Large fields: 6 big fields. Minimal: a big time and 3 fields. Two charts, Big chart: 3 fields and charts. Three rows: 9 fields.
+
+Values: **Full** · Large fields · Minimal · Two charts · Big chart · Three rows
+
+#### Top row (under the top arc)
+
+What the small row at the very top shows. The Minimal layout has no such row.
+
+Values: **Sunrise and sunset** · Next sun event and day length · Second time zone · Moon phase · Nothing
+
+#### Next to the temperature
+
+One more weather value after the temperature. It is the first thing to go when the row runs out of room.
+
+Values: **Chance of rain** · Feels like · High and low · Wind · Nothing
+
+<a name="time"></a>
+## 3. Time and date
+
+How the time and the date are written.
+
+<table>
+<tr>
+<td align="center" valign="top" width="220"><img src="img/look-custom.png" width="200" alt=""><br>Roboto Condensed Bold, white minutes, date «SUN 06.12»</td>
+<td align="center" valign="top" width="220"><img src="img/look-purple.png" width="200" alt=""><br>Swiss 721 Bold, dimmed minutes, no leading zero, date «06.12»</td>
+<td align="center" valign="top" width="220"><img src="img/look-mint.png" width="200" alt=""><br>Roboto Condensed, larger time, grey minutes, date with the week number</td>
+</tr>
+</table>
+
+#### Show seconds
+
+Seconds beside the time while the watch is awake.
+
+Values: **on** · off
+
+#### Time typeface
+
+The typeface of the big time digits.
+
+Values: **Bionic Bold** · Roboto Condensed Bold · Swiss 721 Bold · Roboto Condensed
+
+#### Time size
+
+A larger time shrinks by itself when it would not fit.
+
+Values: Smaller · **Normal** · Larger
+
+#### Colour of the minutes
+
+Lets the hours stand out: the minutes can be white, grey or a dimmed theme colour.
+
+Values: **Theme colour** · White · Grey · Theme colour, dimmed
+
+#### Leading zero (09:05)
+
+On: 09:05. Off: 9:05. Applies to the 24-hour clock.
+
+Values: **on** · off
+
+#### Date format
+
+Examples: SUN 6 DEC, 06.12, SUN 06.12, SUN 6 DEC W49 (with the week number).
+
+Values: **Weekday, day, month** · Day.month · Weekday, day.month · Weekday, day, month, week
+
+<a name="slots"></a>
+## 4. Data fields
+
+What each field shows. Fields are numbered left to right, row by row; a layout uses the first 3, 6 or 9 of them.
+
+<table>
+<tr>
+<td align="center" valign="top" width="220"><img src="img/three-rows.png" width="200" alt=""><br>Nine fields: fields 1–3 in row 1, 4–6 in row 2, 7–9 in row 3</td>
+<td align="center" valign="top" width="220"><img src="img/fields.png" width="200" alt=""><br>Weather, sun, moon, second time zone, climb, week number</td>
+<td align="center" valign="top" width="220"><img src="img/state.png" width="200" alt=""><br>Values coloured by state</td>
+</tr>
+</table>
+
+#### Field 1: row 1, left
+
+The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+
+Values: any of the [data fields](#data-fields); default **Heart rate**
+
+#### Field 2: row 1, centre
+
+The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+
+Values: any of the [data fields](#data-fields); default **Body Battery**
+
+#### Field 3: row 1, right
+
+The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+
+Values: any of the [data fields](#data-fields); default **Stress**
+
+#### Field 4: row 2, left
+
+The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+
+Values: any of the [data fields](#data-fields); default **Distance**
+
+#### Field 5: row 2, centre
+
+The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+
+Values: any of the [data fields](#data-fields); default **Steps**
+
+#### Field 6: row 2, right
+
+The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+
+Values: any of the [data fields](#data-fields); default **Calories**
+
+#### Field 7: row 3, left
+
+The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+
+Values: any of the [data fields](#data-fields); default **Floors**
+
+#### Field 8: row 3, centre
+
+The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+
+Values: any of the [data fields](#data-fields); default **Intensity minutes**
+
+#### Field 9: row 3, right
+
+The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+
+Values: any of the [data fields](#data-fields); default **Altitude**
+
+#### Show units (km, min, %)
+
+Small unit labels after the values.
+
+Values: **on** · off
+
+#### Colour values by state
+
+Paints heart rate by zone, stress and Body Battery by level, SpO2 and battery by range.
+
+Values: **off** · on
+
+#### Second time zone: offset from UTC
+
+For the «Second time zone» field and top row. Kyiv is UTC+2 in winter and UTC+3 in summer, London UTC and UTC+1.
+
+Values: UTC−12 … UTC+14, whole hours; default **UTC**
+
+<a name="arcs"></a>
+## 5. Arcs
+
+The two arcs at the edge of the screen and the rows next to them.
+
+<table>
+<tr>
+<td align="center" valign="top" width="220"><img src="img/curved.png" width="200" alt=""><br>Rows by the arcs: along the arc</td>
+<td align="center" valign="top" width="220"><img src="img/look-custom.png" width="200" alt=""><br>Segmented arcs; top arc: stress, bottom arc: Body Battery</td>
+<td align="center" valign="top" width="220"><img src="img/look-purple.png" width="200" alt=""><br>Thick arcs</td>
+<td align="center" valign="top" width="220"><img src="img/look-mint.png" width="200" alt=""><br>Thin segmented arcs</td>
+</tr>
+</table>
+
+#### Top arc shows
+
+«Daylight» draws the 24-hour day: the bright part is from sunrise to sunset, the dot is now. The other choices fill up as a level.
+
+Values: **Daylight** · Battery · Body Battery · Stress · Steps · Intensity minutes · None
+
+#### Bottom arc shows
+
+Progress to a daily or weekly goal, or a level.
+
+Values: **Steps** · Floors · Intensity minutes · Battery · Body Battery · Stress · Time to move · None
+
+#### Arc style
+
+Solid lines or twelve segments.
+
+Values: **Solid** · Segments
+
+#### Arc width
+
+Thick arcs move the rows next to them slightly inwards.
+
+Values: Thin · **Normal** · Thick
+
+#### Rows by the arcs
+
+Bends the top row and the battery row along their arcs. The text follows the curve.
+
+Values: **Straight** · Along the arc
+
+<a name="charts"></a>
+## 6. Charts
+
+Up to three favourite charts. Press and hold a chart on the watch to switch to the next one.
+
+<table>
+<tr>
+<td align="center" valign="top" width="220"><img src="img/zones.png" width="200" alt=""><br>Stress as a line, coloured by zone, current value</td>
+<td align="center" valign="top" width="220"><img src="img/daily.png" width="200" alt=""><br>Steps and distance per day; grey days missed the goal</td>
+<td align="center" valign="top" width="220"><img src="img/forecast.png" width="200" alt=""><br>Weather forecast: temperature line, chance of rain bars</td>
+<td align="center" valign="top" width="220"><img src="img/big-chart.png" width="200" alt=""><br>Heart rate as a filled line, coloured by zone</td>
+</tr>
+</table>
+
+#### Chart 1 (shown first)
+
+The first favourite. Sensor charts cover the last hours, «per day» charts the last seven days.
+
+Values: any of the [chart metrics](#chart-metrics); default **Heart rate**
+
+#### Chart 2
+
+The second favourite. «None» leaves it out.
+
+Values: any of the [chart metrics](#chart-metrics); default **Body Battery**
+
+#### Chart 3
+
+The third favourite. «None» leaves it out.
+
+Values: any of the [chart metrics](#chart-metrics); default **Steps per day**
+
+#### Chart period
+
+How many hours a sensor chart covers. It does not affect the «per day» charts and the forecast.
+
+Values: 2 hours · **4 hours** · 8 hours · 24 hours
+
+#### Chart style
+
+Bars, a line, or a line with the area under it filled.
+
+Values: **Bars** · Line · Filled line
+
+#### Chart colour
+
+«By zone» colours heart rate by your zones, and stress, Body Battery and SpO2 by level; days that reached the goal stay coloured.
+
+Values: **Metric colour** · By zone · Theme colour
+
+#### Chart labels
+
+Numbers beside the chart: the smallest and largest value, the current value, or none.
+
+Values: **Min and max** · Current value · None
+
+#### Auto-rotate charts
+
+Steps through the favourites by itself while the watch is awake.
+
+Values: **Off** · Every 10 s · Every 30 s · Every minute
+
+<a name="aod"></a>
+## 7. Always-on
+
+What stays on the screen while the watch sleeps. Always On Display itself is switched on in the watch's display settings.
+
+<table>
+<tr>
+<td align="center" valign="top" width="220"><img src="img/aod-time.png" width="200" alt=""><br>Time and date</td>
+<td align="center" valign="top" width="220"><img src="img/aod-fields.png" width="200" alt=""><br>Time, date and fields</td>
+<td align="center" valign="top" width="220"><img src="img/aod-full.png" width="200" alt=""><br>Whole face, dimmed</td>
+<td align="center" valign="top" width="220"><img src="img/aod-full-two-charts.png" width="200" alt=""><br>The whole face in the «Two charts» layout</td>
+</tr>
+</table>
+
+#### Always-on shows
+
+More content costs a little more battery. Everything is dimmed and shifts every minute to protect the screen.
+
+Values: Nothing (black screen) · Time only · **Time and date** · Time, date and fields · Whole face, dimmed
+
+#### Always-on brightness
+
+«Low» is easier on the battery and on the eyes at night.
+
+Values: Low · **Medium**
+
+<a name="status"></a>
+## 8. Status icons
+
+Small icons to the left of the time. Each appears only while its condition holds; switch off the ones you do not need.
+
+<table>
+<tr>
+<td align="center" valign="top" width="220"><img src="img/status.png" width="200" alt=""><br>Phone disconnected, Do Not Disturb, alarm</td>
+</tr>
+</table>
+
+#### Phone disconnected
+
+A crossed-out phone while there is no connection to the phone.
+
+Values: **on** · off
+
+#### Low battery (below 20%)
+
+A red battery when less than 20 % is left.
+
+Values: **on** · off
+
+#### Do Not Disturb
+
+A round «no entry» sign while Do Not Disturb is on.
+
+Values: **on** · off
+
+#### Sleep mode
+
+A moon during the watch's sleep mode or your usual sleep time.
+
+Values: **on** · off
+
+#### Alarm set
+
+An alarm clock while at least one alarm is set.
+
+Values: **on** · off
+
+#### Time to move
+
+Footprints when you have been sitting for too long.
+
+Values: **off** · on
+
+#### Charging
+
+A lightning bolt while the watch is on the charger.
+
+Values: **on** · off
+
+<a name="behave"></a>
+## 9. Behaviour
+
+Press-and-hold, battery saving and the night mode.
+
+<table>
+<tr>
+<td align="center" valign="top" width="220"><img src="img/night.png" width="200" alt=""><br>Night mode (red screen)</td>
+<td align="center" valign="top" width="220"><img src="img/saver.png" width="200" alt=""><br>Battery saver: no seconds, a low battery icon</td>
+</tr>
+</table>
+
+#### Hold a field: open its widget
+
+Press and hold a field, the date, the weather or the battery to open the matching widget.
+
+Values: **on** · off
+
+#### Hold a chart: next chart
+
+Press and hold a chart to switch to the next favourite.
+
+Values: **on** · off
+
+#### Battery saver
+
+Below the chosen charge the seconds disappear and the charts stop rotating.
+
+Values: **Off** · Below 15% · Below 30%
+
+#### Night mode (red screen)
+
+Turns the whole face red and overrides the theme while it is on. Choose when: after sunset, during your sleep time, or with Do Not Disturb.
+
+Values: **Off** · Sunset to sunrise · During sleep time · With Do Not Disturb
 
 <a name="data-fields"></a>
 ## Data fields
 
-What a slot can show, in menu order.
+What a field can show, in menu order.
 
 1. Heart rate
 2. Body Battery
@@ -158,12 +535,12 @@ What a favourite chart can show.
 13. Weather forecast
 14. None
 
-## Presets
+## What each preset sets
 
-Picking a preset sets the options below and leaves everything else (theme, always-on, behaviour) as it is.
+A preset sets the options below and leaves everything else (theme, always-on, behaviour) as it is.
 
-- **All data**: Layout: Full; Seconds: on; Top arc: Daylight; Bottom arc: Steps; Chart 1: Heart rate; Chart 2: Body Battery; Chart 3: Steps per day; Slot 1: Heart rate; Slot 2: Body Battery; Slot 3: Stress; Slot 4: Distance; Slot 5: Steps; Slot 6: Calories.
-- **Health**: Layout: Full; Seconds: on; Top arc: Body Battery; Bottom arc: Intensity minutes; Chart 1: Body Battery; Chart 2: Stress; Chart 3: Heart rate; Slot 1: Heart rate; Slot 2: Body Battery; Slot 3: Stress; Slot 4: Recovery; Slot 5: Intensity minutes; Slot 6: Calories.
-- **Active day**: Layout: Two charts; Seconds: on; Top arc: Daylight; Bottom arc: Steps; Chart 1: Steps per day; Chart 2: Heart rate; Chart 3: Altitude; Slot 1: Steps; Slot 2: Distance; Slot 3: Calories; Slot 4: Floors; Slot 5: Intensity minutes; Slot 6: Altitude.
-- **Minimal**: Layout: Minimal; Seconds: off; Top arc: Battery; Bottom arc: None; Slot 1: Heart rate; Slot 2: Steps; Slot 3: Battery.
+- **All data**: Layout: Full; Show seconds: on; Top arc shows: Daylight; Bottom arc shows: Steps; Chart 1 (shown first): Heart rate; Chart 2: Body Battery; Chart 3: Steps per day; Field 1: row 1, left: Heart rate; Field 2: row 1, centre: Body Battery; Field 3: row 1, right: Stress; Field 4: row 2, left: Distance; Field 5: row 2, centre: Steps; Field 6: row 2, right: Calories.
+- **Health**: Layout: Full; Show seconds: on; Top arc shows: Body Battery; Bottom arc shows: Intensity minutes; Chart 1 (shown first): Body Battery; Chart 2: Stress; Chart 3: Heart rate; Field 1: row 1, left: Heart rate; Field 2: row 1, centre: Body Battery; Field 3: row 1, right: Stress; Field 4: row 2, left: Recovery; Field 5: row 2, centre: Intensity minutes; Field 6: row 2, right: Calories.
+- **Active day**: Layout: Two charts; Show seconds: on; Top arc shows: Daylight; Bottom arc shows: Steps; Chart 1 (shown first): Steps per day; Chart 2: Heart rate; Chart 3: Altitude; Field 1: row 1, left: Steps; Field 2: row 1, centre: Distance; Field 3: row 1, right: Calories; Field 4: row 2, left: Floors; Field 5: row 2, centre: Intensity minutes; Field 6: row 2, right: Altitude.
+- **Minimal**: Layout: Minimal; Show seconds: off; Top arc shows: Battery; Bottom arc shows: None; Field 1: row 1, left: Heart rate; Field 2: row 1, centre: Steps; Field 3: row 1, right: Battery.
 - **Reset all settings**: every setting back to its default.

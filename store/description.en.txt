@@ -24,7 +24,7 @@ MADE WITH CARE
 SETTINGS
 On the phone: Connect IQ app → your watch → My Watch Faces → Doba → Settings.
 On the watch: hold MENU → Watch Face → Doba → Customize.
-Start with Presets → Apply preset, then change what you like. The full guide with pictures is on GitHub.
+Start with Quick start → Apply a preset, then change what you like. The settings come with short explanations. The full guide with pictures is on GitHub.
 
 PERMISSIONS
 Sensor history: charts, Body Battery, stress, SpO2, pressure, altitude. User profile: heart rate zones, sleep time, VO2 max. Complications: sun times, weekly distance, opening widgets.

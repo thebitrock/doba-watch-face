@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Generates the parts of the documentation that must not drift from the watch face:
 
-    docs/settings.md, docs/settings.ru.md, docs/settings.uk.md   every option, from tools/options.json
+    docs/settings.md, docs/settings.ru.md, docs/settings.uk.md   the settings guide, from tools/options.json
     docs/img/*.png                                               pictures cut from simulator screenshots
     docs/img/anatomy.png, docs/img/hero.png, store/*.png         composed from those pictures
 
 usage: tools/docs.py [SHOTS_DIR]
 
-Without SHOTS_DIR only the settings reference is written. SHOTS_DIR is the output of
+Without SHOTS_DIR only the settings guide is written (it shows the pictures that exist). SHOTS_DIR is the output of
     tools/check.py SHOTS_DIR --devices 47 --only 'doc-*'
 """
 import json
@@ -23,45 +23,143 @@ FONT = os.path.expanduser('~/.Garmin/ConnectIQ/Fonts/RobotoCondensed-Bold.ttf')
 FONT_TEXT = os.path.expanduser('~/.Garmin/ConnectIQ/Fonts/RobotoCondensed-Regular.ttf')
 
 LANGS = [('', 0), ('.ru', 1), ('.uk', 2)]          # file suffix, index into a text triple
+MENU_LANG = ['eng', 'rus', 'ukr']                  # the language of the on-watch menu pictures
 T = {
-    'title': ['Settings reference', 'Справочник настроек', 'Довідник налаштувань'],
+    'title': ['Settings guide', 'Руководство по настройкам', 'Посібник із налаштувань'],
+    'back': ['[← Back to the main page](../README.md)', '[← Назад на главную](../README.ru.md)',
+             '[← Назад на головну](../README.uk.md)'],
     'intro': [
-        'Every setting of Doba, in the order the Connect IQ app and the on-watch menu show them. '
-        'The default value is in **bold**. This page is generated from `tools/options.json`, '
-        'the same table the watch face is built from.',
-        'Все настройки Doba в том порядке, в каком их показывают приложение Connect IQ и меню на часах. '
-        'Значение по умолчанию выделено **жирным**. Страница генерируется из `tools/options.json` — '
-        'той же таблицы, из которой собирается циферблат.',
-        'Усі налаштування Doba в тому порядку, в якому їх показують застосунок Connect IQ і меню на годиннику. '
-        'Значення за замовчуванням виділено **жирним**. Сторінка генерується з `tools/options.json` — '
-        'тієї самої таблиці, з якої збирається циферблат.'],
-    'option': ['Setting', 'Настройка', 'Налаштування'],
+        'Every setting of Doba, in the order the Connect IQ app and the on-watch menu show them: what it does, '
+        'its values and the default (in **bold**). The explanations are the same ones the Connect IQ app shows '
+        'when you pick a value from a list. This page is generated from `tools/options.json`, the table the watch face is built from.',
+        'Все настройки Doba в том порядке, в каком их показывают приложение Connect IQ и меню на часах: что делает '
+        'каждая, её значения и значение по умолчанию (**жирным**). Пояснения те же, что показывает Connect IQ при '
+        'выборе значения. Страница генерируется из `tools/options.json` — таблицы, из которой собирается циферблат.',
+        'Усі налаштування Doba в тому порядку, в якому їх показують застосунок Connect IQ і меню на годиннику: що '
+        'робить кожне, його значення та значення за замовчуванням (**жирним**). Пояснення ті самі, що показує '
+        'Connect IQ під час вибору значення. Сторінка генерується з `tools/options.json` — таблиці, з якої збирається циферблат.'],
+    'where': ['Where the settings are', 'Где находятся настройки', 'Де розташовані налаштування'],
+    'phone': ['On the phone', 'В телефоне', 'У телефоні'],
+    'phone_steps': [
+        ['Open the **Connect IQ** app (the watch must be connected).',
+         'Tap your watch at the top, then **My Watch Faces**.',
+         'Tap **Doba**, then **Settings**.',
+         'The settings are split into nine groups. Tap a setting to see its explanation and choose a value.',
+         'Tap **Save** (or go back): the watch face changes at once.'],
+        ['Откройте приложение **Connect IQ** (часы должны быть подключены).',
+         'Нажмите на свои часы вверху, затем **Мои циферблаты**.',
+         'Нажмите **Doba**, затем **Настройки**.',
+         'Настройки разбиты на девять групп. Нажмите на настройку, чтобы увидеть пояснение и выбрать значение.',
+         'Нажмите **Сохранить** (или вернитесь назад): циферблат изменится сразу.'],
+        ['Відкрийте застосунок **Connect IQ** (годинник має бути під\'єднаний).',
+         'Натисніть на свій годинник угорі, потім **Мої циферблати**.',
+         'Натисніть **Doba**, потім **Налаштування**.',
+         'Налаштування поділено на дев\'ять груп. Натисніть на налаштування, щоб побачити пояснення й вибрати значення.',
+         'Натисніть **Зберегти** (або поверніться назад): циферблат зміниться одразу.']],
+    'phone_note': [
+        'The phone settings work for a copy installed from the Connect IQ Store. A copy installed by cable is set up from the watch.',
+        'Настройки в телефоне работают для копии, установленной из магазина Connect IQ. Копия, установленная по кабелю, настраивается с часов.',
+        'Налаштування в телефоні працюють для копії, встановленої з магазину Connect IQ. Копія, встановлена кабелем, налаштовується з годинника.'],
+    'watch': ['On the watch', 'На часах', 'На годиннику'],
+    'watch_steps': [
+        ['Hold **MENU** (the middle button on the left) and choose **Watch Face**.',
+         'Scroll to **Doba** and choose **Customize**.',
+         'Pick a group, then a setting, then a value. Every choice is saved at once.',
+         'Press **BACK** until you are on the watch face again.'],
+        ['Удерживайте **MENU** (средняя кнопка слева) и выберите **Циферблат**.',
+         'Пролистайте до **Doba** и выберите **Настроить**.',
+         'Выберите группу, затем настройку, затем значение. Каждый выбор сохраняется сразу.',
+         'Нажимайте **BACK**, пока не вернётесь на циферблат.'],
+        ['Утримуйте **MENU** (середня кнопка ліворуч) і виберіть **Циферблат**.',
+         'Прогорніть до **Doba** і виберіть **Налаштувати**.',
+         'Виберіть групу, потім налаштування, потім значення. Кожен вибір зберігається одразу.',
+         'Натискайте **BACK**, доки не повернетеся на циферблат.']],
+    'menu_caps': [['Groups', 'A group', 'Values of a setting'], ['Группы', 'Группа', 'Значения настройки'],
+                  ['Групи', 'Група', 'Значення налаштування']],
+    'watch_note': [
+        'The watch menu has everything except the custom theme colour, which has to be typed on the phone.',
+        'В меню часов есть всё, кроме своего цвета темы: его нужно ввести в телефоне.',
+        'У меню годинника є все, крім свого кольору теми: його треба ввести в телефоні.'],
+    'tip': [
+        '**New here?** Start with **Quick start → Apply a preset**, look at the result, then change single settings.',
+        '**Впервые здесь?** Начните с **Быстрый старт → Применить набор**, посмотрите на результат, затем меняйте отдельные настройки.',
+        '**Уперше тут?** Почніть із **Швидкий старт → Застосувати набір**, подивіться на результат, потім змінюйте окремі налаштування.'],
+    'contents': ['Groups', 'Группы', 'Групи'],
     'values': ['Values', 'Значения', 'Значення'],
     'on': ['on', 'вкл', 'увімк'],
     'off': ['off', 'выкл', 'вимк'],
-    'text': ['text typed on the phone (not in the on-watch menu); default', 'текст, вводится в телефоне (в меню часов нет); по умолчанию',
-             'текст, вводиться в телефоні (у меню годинника немає); за замовчуванням'],
-    'any_field': ['any [data field](#data-fields); default', 'любой [показатель](#data-fields); по умолчанию',
-                  'будь-який [показник](#data-fields); за замовчуванням'],
-    'any_chart': ['any [chart metric](#chart-metrics); default', 'любая [метрика графика](#chart-metrics); по умолчанию',
-                  'будь-яка [метрика графіка](#chart-metrics); за замовчуванням'],
+    'text': ['text typed on the phone; default', 'текст, вводится в телефоне; по умолчанию',
+             'текст, вводиться в телефоні; за замовчуванням'],
+    'any_field': ['any of the [data fields](#data-fields); default', 'любой из [показателей](#data-fields); по умолчанию',
+                  'будь-який із [показників](#data-fields); за замовчуванням'],
+    'any_chart': ['any of the [chart metrics](#chart-metrics); default', 'любая из [метрик графиков](#chart-metrics); по умолчанию',
+                  'будь-яка з [метрик графіків](#chart-metrics); за замовчуванням'],
     'utc': ['UTC−12 … UTC+14, whole hours; default', 'UTC−12 … UTC+14, целые часы; по умолчанию',
             'UTC−12 … UTC+14, цілі години; за замовчуванням'],
     'fields': ['Data fields', 'Показатели для полей', 'Показники для полів'],
-    'fields_intro': ['What a slot can show, in menu order.', 'Что может показывать слот, в порядке меню.',
-                     'Що може показувати слот, у порядку меню.'],
+    'fields_intro': ['What a field can show, in menu order.', 'Что может показывать поле, в порядке меню.',
+                     'Що може показувати поле, у порядку меню.'],
     'charts': ['Chart metrics', 'Метрики графиков', 'Метрики графіків'],
     'charts_intro': ['What a favourite chart can show.', 'Что может показывать избранный график.',
                      'Що може показувати обраний графік.'],
-    'presets': ['Presets', 'Наборы', 'Набори'],
+    'presets': ['What each preset sets', 'Что задаёт каждый набор', 'Що задає кожен набір'],
     'presets_intro': [
-        'Picking a preset sets the options below and leaves everything else (theme, always-on, behaviour) as it is.',
-        'Выбор набора задаёт перечисленные ниже настройки, остальное (тема, always-on, поведение) не трогает.',
-        'Вибір набору задає перелічені нижче налаштування, решту (тема, always-on, поведінка) не чіпає.'],
+        'A preset sets the options below and leaves everything else (theme, always-on, behaviour) as it is.',
+        'Набор задаёт перечисленные ниже настройки, остальное (тема, always-on, поведение) не трогает.',
+        'Набір задає перелічені нижче налаштування, решту (тема, always-on, поведінка) не чіпає.'],
     'all_defaults': ['every setting back to its default', 'все настройки возвращаются к значениям по умолчанию',
                      'усі налаштування повертаються до значень за замовчуванням'],
-    'back': ['[← Back to the guide](../README.md)', '[← Назад к руководству](../README.ru.md)',
-             '[← Назад до посібника](../README.uk.md)'],
+}
+
+# The pictures shown under each group: (picture, caption). A caption is a text triple, or
+# ('layout', n) / ('preset', n) / ('aod', n) to take the name of that value from the options.
+PICTURES = {
+    'presets': [('default', ('preset', 1)), ('preset-health', ('preset', 2)), ('preset-active', ('preset', 3)),
+                ('preset-minimal', ('preset', 4))],
+    'look': [('default', ('layout', 0)), ('large', ('layout', 1)), ('minimal', ('layout', 2)),
+             ('two-charts', ('layout', 3)), ('big-chart', ('layout', 4)), ('three-rows', ('layout', 5))],
+    'time': [('look-custom', ['Roboto Condensed Bold, white minutes, date «SUN 06.12»',
+                              'Roboto Condensed Bold, белые минуты, дата «ВС 06.12»',
+                              'Roboto Condensed Bold, білі хвилини, дата «НД 06.12»']),
+             ('look-purple', ['Swiss 721 Bold, dimmed minutes, no leading zero, date «06.12»',
+                              'Swiss 721 Bold, приглушённые минуты, без ведущего нуля, дата «06.12»',
+                              'Swiss 721 Bold, приглушені хвилини, без нуля на початку, дата «06.12»']),
+             ('look-mint', ['Roboto Condensed, larger time, grey minutes, date with the week number',
+                            'Roboto Condensed, крупное время, серые минуты, дата с номером недели',
+                            'Roboto Condensed, більший час, сірі хвилини, дата з номером тижня'])],
+    'slots': [('three-rows', ['Nine fields: fields 1–3 in row 1, 4–6 in row 2, 7–9 in row 3',
+                              'Девять полей: 1–3 в первом ряду, 4–6 во втором, 7–9 в третьем',
+                              'Дев\'ять полів: 1–3 у першому ряду, 4–6 у другому, 7–9 у третьому']),
+              ('fields', ['Weather, sun, moon, second time zone, climb, week number',
+                          'Погода, солнце, Луна, второй часовой пояс, набор высоты, номер недели',
+                          'Погода, сонце, Місяць, другий часовий пояс, набір висоти, номер тижня']),
+              ('state', ['Values coloured by state', 'Цвет значения по состоянию', 'Колір значення за станом'])],
+    'arcs': [('curved', ['Rows by the arcs: along the arc', 'Строки у дуг: по дуге', 'Рядки біля дуг: по дузі']),
+             ('look-custom', ['Segmented arcs; top arc: stress, bottom arc: Body Battery',
+                              'Сегментные дуги; верхняя: стресс, нижняя: Body Battery',
+                              'Сегментні дуги; верхня: стрес, нижня: Body Battery']),
+             ('look-purple', ['Thick arcs', 'Толстые дуги', 'Товсті дуги']),
+             ('look-mint', ['Thin segmented arcs', 'Тонкие сегментные дуги', 'Тонкі сегментні дуги'])],
+    'charts': [('zones', ['Stress as a line, coloured by zone, current value',
+                          'Стресс линией, цвет по зонам, текущее значение',
+                          'Стрес лінією, колір за зонами, поточне значення']),
+               ('daily', ['Steps and distance per day; grey days missed the goal',
+                          'Шаги и дистанция по дням; серые дни — цель не достигнута',
+                          'Кроки й дистанція по днях; сірі дні — ціль не досягнуто']),
+               ('forecast', ['Weather forecast: temperature line, chance of rain bars',
+                             'Прогноз погоды: температура линией, осадки столбцами',
+                             'Прогноз погоди: температура лінією, опади стовпцями']),
+               ('big-chart', ['Heart rate as a filled line, coloured by zone',
+                              'Пульс линией с заливкой, цвет по зонам',
+                              'Пульс лінією із заливкою, колір за зонами'])],
+    'aod': [('aod-time', ('aod', 0)), ('aod-fields', ('aod', 1)), ('aod-full', ('aod', 3)),
+            ('aod-full-two-charts', ['The whole face in the «Two charts» layout', 'Весь циферблат в раскладке «Два графика»',
+                                     'Увесь циферблат у розкладці «Два графіки»'])],
+    'status': [('status', ['Phone disconnected, Do Not Disturb, alarm', 'Телефон отключён, «Не беспокоить», будильник',
+                           'Телефон від\'єднано, «Не турбувати», будильник'])],
+    'behave': [('night', ['Night mode (red screen)', 'Ночной режим (красный экран)', 'Нічний режим (червоний екран)']),
+               ('saver', ['Battery saver: no seconds, a low battery icon', 'Экономия заряда: без секунд, значок низкого заряда',
+                          'Економія заряду: без секунд, значок низького заряду'])],
 }
 
 
@@ -69,9 +167,17 @@ def magick(*args):
     subprocess.run(['magick', *[str(a) for a in args]], check=True)
 
 
-# ----------------------------------------------------------------------------- settings reference
+# ----------------------------------------------------------------------------- settings guide
 
-def settings_reference(spec, lang):
+def picture_row(items, width=200):
+    """An HTML table row of pictures with captions; pictures that do not exist yet are left out."""
+    cells = [f'<td align="center" valign="top" width="{width + 20}"><img src="img/{name}.png" width="{width}" alt=""><br>{caption}</td>'
+             for name, caption in items if os.path.exists(os.path.join(IMG, f'{name}.png'))]
+    rows = ['<tr>\n' + '\n'.join(cells[i:i + 4]) + '\n</tr>' for i in range(0, len(cells), 4)]
+    return ['<table>', *rows, '</table>', ''] if cells else []
+
+
+def settings_guide(spec, lang):
     def tr(key):
         return T[key][lang]
 
@@ -84,9 +190,26 @@ def settings_reference(spec, lang):
             return spec['lists'][opt['values']][value][lang]
         return opt['values'][value][lang]
 
+    def caption(c):
+        if isinstance(c, tuple):
+            return by_key[{'layout': 'layout', 'preset': 'preset', 'aod': 'aod'}[c[0]]]['values'][c[1]][lang]
+        return c[lang]
+
     out = [f"# {tr('title')}", '', tr('back'), '', tr('intro'), '']
-    for group in spec['groups']:
-        out += [f"## {group['title'][lang]}", '', f"| {tr('option')} | {tr('values')} |", '|---|---|']
+
+    out += [f"## {tr('where')}", '', f"### {tr('phone')}", '']
+    out += [f'{n}. {step}' for n, step in enumerate(tr('phone_steps'), 1)]
+    out += ['', tr('phone_note'), '', f"### {tr('watch')}", '']
+    out += [f'{n}. {step}' for n, step in enumerate(tr('watch_steps'), 1)]
+    out += ['']
+    out += picture_row([(f'menu-{MENU_LANG[lang]}-{n}', tr('menu_caps')[n - 1]) for n in (1, 2, 3)])
+    out += [tr('watch_note'), '', tr('tip'), '', f"### {tr('contents')}", '']
+    out += [f"{n}. [{g['title'][lang]}](#{g['id']}): {g['about'][lang]}" for n, g in enumerate(spec['groups'], 1)]
+    out += ['']
+
+    for n, group in enumerate(spec['groups'], 1):
+        out += [f'<a name="{group["id"]}"></a>', f"## {n}. {group['title'][lang]}", '', group['about'][lang], '']
+        out += picture_row([(name, caption(c)) for name, c in PICTURES.get(group['id'], [])])
         for opt in group['options']:
             if opt.get('type') == 'bool':
                 first, second = (tr('on'), tr('off')) if opt['default'] else (tr('off'), tr('on'))
@@ -100,8 +223,7 @@ def settings_reference(spec, lang):
                 order = opt.get('order', range(len(opt['values'])))
                 values = ' · '.join(f'**{opt["values"][i][lang]}**' if i == opt['default'] else opt['values'][i][lang]
                                     for i in order)
-            out.append(f"| {opt['title'][lang]} | {values} |")
-        out.append('')
+            out += [f"#### {opt['title'][lang]}", '', opt['hint'][lang], '', f"{tr('values')}: {values}", '']
 
     out += ['<a name="data-fields"></a>', f"## {tr('fields')}", '', tr('fields_intro'), '']
     out += [f'{n}. {spec["lists"]["fields"][i][lang]}' for n, i in enumerate(spec['orders']['fields'], 1)]
@@ -195,25 +317,23 @@ def store_shot(name, out):
 def main():
     spec = json.load(open(os.path.join(ROOT, 'tools', 'options.json'), encoding='utf-8'))
     os.makedirs(IMG, exist_ok=True)
+    if len(sys.argv) > 1:
+        shots = sys.argv[1]
+        names = sorted(f[4:-7] for f in os.listdir(shots) if f.startswith('doc-') and f.endswith('-47.png'))
+        for name in names:
+            face(shots, name, os.path.join(IMG, f'{name}.png'))
+        anatomy(os.path.join(IMG, 'anatomy.png'))
+        hero(os.path.join(IMG, 'hero.png'))
+        os.makedirs(STORE, exist_ok=True)
+        hero(os.path.join(STORE, 'hero-1440x720.png'))
+        cover(os.path.join(STORE, 'cover-500.png'))
+        for i, name in enumerate(['default', 'two-charts', 'big-chart', 'three-rows', 'night'], 1):
+            store_shot(name, os.path.join(STORE, f'screen-{i}-{name}.png'))
+        print(f'{len(names)} pictures, anatomy, hero, store images')
     for suffix, lang in LANGS:
         with open(os.path.join(ROOT, 'docs', f'settings{suffix}.md'), 'w', encoding='utf-8') as f:
-            f.write(settings_reference(spec, lang))
-    print('settings reference: 3 languages')
-    if len(sys.argv) < 2:
-        return
-
-    shots = sys.argv[1]
-    names = sorted(f[4:-7] for f in os.listdir(shots) if f.startswith('doc-') and f.endswith('-47.png'))
-    for name in names:
-        face(shots, name, os.path.join(IMG, f'{name}.png'))
-    anatomy(os.path.join(IMG, 'anatomy.png'))
-    hero(os.path.join(IMG, 'hero.png'))
-    os.makedirs(STORE, exist_ok=True)
-    hero(os.path.join(STORE, 'hero-1440x720.png'))
-    cover(os.path.join(STORE, 'cover-500.png'))
-    for i, name in enumerate(['default', 'two-charts', 'big-chart', 'three-rows', 'night'], 1):
-        store_shot(name, os.path.join(STORE, f'screen-{i}-{name}.png'))
-    print(f'{len(names)} pictures, anatomy, hero, store images')
+            f.write(settings_guide(spec, lang))
+    print('settings guide: 3 languages')
 
 
 if __name__ == '__main__':

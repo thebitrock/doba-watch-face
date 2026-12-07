@@ -6,6 +6,7 @@ import Toybox.Lang;
 module Opt {
 
     enum {
+        PRESET,
         THEME,
         ICONS,
         LAYOUT,
@@ -33,6 +34,7 @@ module Opt {
         BOTTOM_ARC,
         ARC_STYLE,
         ARC_WIDTH,
+        ARC_TEXT,
         CHART,
         CHART2,
         CHART3,
@@ -54,7 +56,6 @@ module Opt {
         HOLD_CHART,
         SAVER,
         NIGHT,
-        PRESET,
         CHART_POS,
         COUNT
     }
@@ -62,34 +63,37 @@ module Opt {
     const GROUPS = 9;
 
     // Property key of each option.
-    const KEYS = ["theme", "icons", "layout", "topRow", "weatherExtra", "seconds", "timeFont", "timeSize", "minuteColor", "leadingZero", "dateFormat", "slot1", "slot2", "slot3", "slot4", "slot5", "slot6", "slot7", "slot8", "slot9", "showUnits", "stateColor", "tzOffset", "topArc", "bottomArc", "arcStyle", "arcWidth", "chart", "chart2", "chart3", "chartSpan", "chartStyle", "chartColor", "chartLabels", "chartRotate", "aod", "aodLevel", "stPhone", "stLowBatt", "stDnd", "stSleep", "stAlarm", "stMove", "stCharging", "holdFields", "holdChart", "saver", "night", "preset", "chartPos"];
+    const KEYS = ["preset", "theme", "icons", "layout", "topRow", "weatherExtra", "seconds", "timeFont", "timeSize", "minuteColor", "leadingZero", "dateFormat", "slot1", "slot2", "slot3", "slot4", "slot5", "slot6", "slot7", "slot8", "slot9", "showUnits", "stateColor", "tzOffset", "topArc", "bottomArc", "arcStyle", "arcWidth", "arcText", "chart", "chart2", "chart3", "chartSpan", "chartStyle", "chartColor", "chartLabels", "chartRotate", "aod", "aodLevel", "stPhone", "stLowBatt", "stDnd", "stSleep", "stAlarm", "stMove", "stCharging", "holdFields", "holdChart", "saver", "night", "chartPos"];
 
     // Default value of each option (booleans as 1 / 0).
-    const DEFAULTS = [0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 2, 4, 3, 5, 6, 7, 9, 1, 0, 12, 0, 0, 0, 0, 0, 1, 3, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0];
+    const DEFAULTS = [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 2, 4, 3, 5, 6, 7, 9, 1, 0, 12, 0, 0, 0, 0, 0, 0, 1, 3, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0];
 
     // Number of values of each option; 0 marks a boolean.
-    const SIZES = [13, 2, 6, 5, 5, 0, 4, 3, 4, 0, 4, 33, 33, 33, 33, 33, 33, 33, 33, 33, 0, 0, 27, 7, 8, 2, 3, 14, 14, 14, 4, 3, 3, 3, 4, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 6, 3];
+    const SIZES = [6, 13, 2, 6, 5, 5, 0, 4, 3, 4, 0, 4, 33, 33, 33, 33, 33, 33, 33, 33, 33, 0, 0, 27, 7, 8, 2, 3, 2, 14, 14, 14, 4, 3, 3, 3, 4, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 3];
 
     function title(key) {
-        return [Rez.Strings.T_theme, Rez.Strings.T_icons, Rez.Strings.T_layout, Rez.Strings.T_topRow,
-                Rez.Strings.T_weatherExtra, Rez.Strings.T_seconds, Rez.Strings.T_timeFont,
-                Rez.Strings.T_timeSize, Rez.Strings.T_minuteColor, Rez.Strings.T_leadingZero,
-                Rez.Strings.T_dateFormat, Rez.Strings.T_slot1, Rez.Strings.T_slot2, Rez.Strings.T_slot3,
-                Rez.Strings.T_slot4, Rez.Strings.T_slot5, Rez.Strings.T_slot6, Rez.Strings.T_slot7,
-                Rez.Strings.T_slot8, Rez.Strings.T_slot9, Rez.Strings.T_showUnits, Rez.Strings.T_stateColor,
-                Rez.Strings.T_tzOffset, Rez.Strings.T_topArc, Rez.Strings.T_bottomArc, Rez.Strings.T_arcStyle,
-                Rez.Strings.T_arcWidth, Rez.Strings.T_chart, Rez.Strings.T_chart2, Rez.Strings.T_chart3,
-                Rez.Strings.T_chartSpan, Rez.Strings.T_chartStyle, Rez.Strings.T_chartColor,
-                Rez.Strings.T_chartLabels, Rez.Strings.T_chartRotate, Rez.Strings.T_aod,
-                Rez.Strings.T_aodLevel, Rez.Strings.T_stPhone, Rez.Strings.T_stLowBatt, Rez.Strings.T_stDnd,
-                Rez.Strings.T_stSleep, Rez.Strings.T_stAlarm, Rez.Strings.T_stMove, Rez.Strings.T_stCharging,
-                Rez.Strings.T_holdFields, Rez.Strings.T_holdChart, Rez.Strings.T_saver, Rez.Strings.T_night,
-                Rez.Strings.T_preset][key];
+        return [Rez.Strings.T_preset, Rez.Strings.T_theme, Rez.Strings.T_icons, Rez.Strings.T_layout,
+                Rez.Strings.T_topRow, Rez.Strings.T_weatherExtra, Rez.Strings.T_seconds,
+                Rez.Strings.T_timeFont, Rez.Strings.T_timeSize, Rez.Strings.T_minuteColor,
+                Rez.Strings.T_leadingZero, Rez.Strings.T_dateFormat, Rez.Strings.T_slot1, Rez.Strings.T_slot2,
+                Rez.Strings.T_slot3, Rez.Strings.T_slot4, Rez.Strings.T_slot5, Rez.Strings.T_slot6,
+                Rez.Strings.T_slot7, Rez.Strings.T_slot8, Rez.Strings.T_slot9, Rez.Strings.T_showUnits,
+                Rez.Strings.T_stateColor, Rez.Strings.T_tzOffset, Rez.Strings.T_topArc,
+                Rez.Strings.T_bottomArc, Rez.Strings.T_arcStyle, Rez.Strings.T_arcWidth, Rez.Strings.T_arcText,
+                Rez.Strings.T_chart, Rez.Strings.T_chart2, Rez.Strings.T_chart3, Rez.Strings.T_chartSpan,
+                Rez.Strings.T_chartStyle, Rez.Strings.T_chartColor, Rez.Strings.T_chartLabels,
+                Rez.Strings.T_chartRotate, Rez.Strings.T_aod, Rez.Strings.T_aodLevel, Rez.Strings.T_stPhone,
+                Rez.Strings.T_stLowBatt, Rez.Strings.T_stDnd, Rez.Strings.T_stSleep, Rez.Strings.T_stAlarm,
+                Rez.Strings.T_stMove, Rez.Strings.T_stCharging, Rez.Strings.T_holdFields,
+                Rez.Strings.T_holdChart, Rez.Strings.T_saver, Rez.Strings.T_night][key];
     }
 
     // The labels of an option's values, in value order.
     function values(key) {
         switch (key) {
+            case PRESET:
+                return [Rez.Strings.V_preset_0, Rez.Strings.V_preset_1, Rez.Strings.V_preset_2, Rez.Strings.V_preset_3,
+                        Rez.Strings.V_preset_4, Rez.Strings.V_preset_5];
             case THEME:
                 return [Rez.Strings.V_theme_0, Rez.Strings.V_theme_1, Rez.Strings.V_theme_2, Rez.Strings.V_theme_3,
                         Rez.Strings.V_theme_4, Rez.Strings.V_theme_5, Rez.Strings.V_theme_6, Rez.Strings.V_theme_7,
@@ -156,6 +160,8 @@ module Opt {
                 return [Rez.Strings.V_arcStyle_0, Rez.Strings.V_arcStyle_1];
             case ARC_WIDTH:
                 return [Rez.Strings.V_arcWidth_0, Rez.Strings.V_arcWidth_1, Rez.Strings.V_arcWidth_2];
+            case ARC_TEXT:
+                return [Rez.Strings.V_arcText_0, Rez.Strings.V_arcText_1];
             case CHART:
             case CHART2:
             case CHART3:
@@ -184,9 +190,6 @@ module Opt {
                 return [Rez.Strings.V_saver_0, Rez.Strings.V_saver_1, Rez.Strings.V_saver_2];
             case NIGHT:
                 return [Rez.Strings.V_night_0, Rez.Strings.V_night_1, Rez.Strings.V_night_2, Rez.Strings.V_night_3];
-            case PRESET:
-                return [Rez.Strings.V_preset_0, Rez.Strings.V_preset_1, Rez.Strings.V_preset_2, Rez.Strings.V_preset_3,
-                        Rez.Strings.V_preset_4, Rez.Strings.V_preset_5];
         }
         return [];
     }
@@ -228,32 +231,32 @@ module Opt {
     }
 
     function groupTitle(group) {
-        return [Rez.Strings.G_look, Rez.Strings.G_time, Rez.Strings.G_slots, Rez.Strings.G_arcs,
-                Rez.Strings.G_charts, Rez.Strings.G_aod, Rez.Strings.G_status, Rez.Strings.G_behave,
-                Rez.Strings.G_presets][group];
+        return [Rez.Strings.G_presets, Rez.Strings.G_look, Rez.Strings.G_time, Rez.Strings.G_slots,
+                Rez.Strings.G_arcs, Rez.Strings.G_charts, Rez.Strings.G_aod, Rez.Strings.G_status,
+                Rez.Strings.G_behave][group];
     }
 
     // The options of a settings group, in menu order.
     function groupKeys(group) {
         switch (group) {
             case 0:
-                return [THEME, ICONS, LAYOUT, TOP_ROW, WEATHER_EXTRA];
-            case 1:
-                return [SECONDS, TIME_FONT, TIME_SIZE, MINUTE_COLOR, LEADING_ZERO, DATE_FORMAT];
-            case 2:
-                return [SLOT1, SLOT2, SLOT3, SLOT4, SLOT5, SLOT6, SLOT7, SLOT8, SLOT9, SHOW_UNITS, STATE_COLOR, TZ_OFFSET];
-            case 3:
-                return [TOP_ARC, BOTTOM_ARC, ARC_STYLE, ARC_WIDTH];
-            case 4:
-                return [CHART, CHART2, CHART3, CHART_SPAN, CHART_STYLE, CHART_COLOR, CHART_LABELS, CHART_ROTATE];
-            case 5:
-                return [AOD, AOD_LEVEL];
-            case 6:
-                return [ST_PHONE, ST_LOW_BATT, ST_DND, ST_SLEEP, ST_ALARM, ST_MOVE, ST_CHARGING];
-            case 7:
-                return [HOLD_FIELDS, HOLD_CHART, SAVER, NIGHT];
-            case 8:
                 return [PRESET];
+            case 1:
+                return [THEME, ICONS, LAYOUT, TOP_ROW, WEATHER_EXTRA];
+            case 2:
+                return [SECONDS, TIME_FONT, TIME_SIZE, MINUTE_COLOR, LEADING_ZERO, DATE_FORMAT];
+            case 3:
+                return [SLOT1, SLOT2, SLOT3, SLOT4, SLOT5, SLOT6, SLOT7, SLOT8, SLOT9, SHOW_UNITS, STATE_COLOR, TZ_OFFSET];
+            case 4:
+                return [TOP_ARC, BOTTOM_ARC, ARC_STYLE, ARC_WIDTH, ARC_TEXT];
+            case 5:
+                return [CHART, CHART2, CHART3, CHART_SPAN, CHART_STYLE, CHART_COLOR, CHART_LABELS, CHART_ROTATE];
+            case 6:
+                return [AOD, AOD_LEVEL];
+            case 7:
+                return [ST_PHONE, ST_LOW_BATT, ST_DND, ST_SLEEP, ST_ALARM, ST_MOVE, ST_CHARGING];
+            case 8:
+                return [HOLD_FIELDS, HOLD_CHART, SAVER, NIGHT];
         }
         return [];
     }

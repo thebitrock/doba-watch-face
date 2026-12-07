@@ -46,6 +46,8 @@ class DobaView extends WatchUi.WatchFace {
     const ARC_PEN = 0.02;      // edge arc thickness
     const CHART_H = 0.09;
     const CHART_W = 0.40;
+    const R_CURVE = 0.413;     // rows bent along the arcs: radius of the middle of their text
+    const CURVE_MAX = 27;      // ... and how far from the top or bottom they may reach, degrees
     const CHART_PAIR_W = 0.26; // each of two charts side by side,
     const CHART_PAIR_X = 0.16; // centered this far from the middle
 
@@ -88,6 +90,7 @@ class DobaView extends WatchUi.WatchFace {
                                // 3 wind, 4 nothing
     var mArcPen = ARC_PEN;     // thickness of the edge arcs, as a fraction of the screen
     var mArcSegments = false;  // arcs cut into segments
+    var mCurved = false;       // the top row and the device row follow their arcs
     var mPreset = 0;           // 0 full, 1 large fields, 2 minimal, 3 two charts, 4 big chart, 5 three rows
     var mSeconds = true;
     var mAod = 0;              // always-on shows: 0 time and date, 1 also the first row of fields,
@@ -167,6 +170,7 @@ class DobaView extends WatchUi.WatchFace {
         mWeatherExtra = Config.get(Opt.WEATHER_EXTRA);
         mArcPen = ARC_PEN * [1.0, 0.6, 1.5][Config.get(Opt.ARC_WIDTH)];
         mArcSegments = Config.get(Opt.ARC_STYLE) == 1;
+        mCurved = Config.get(Opt.ARC_TEXT) == 1 && (Graphics has :getVectorFont);
         mGain = -1;      // palette() works the colours out again
         mMono = Config.get(Opt.ICONS) == 1;
         mPreset = Config.get(Opt.LAYOUT);
@@ -756,6 +760,73 @@ class DobaView extends WatchUi.WatchFace {
         }
     }
 
+    // ---------------------------------------------------------------- rows along the arcs
+    //
+    // A curved row is a list of parts, each [icon or null, icon colour, text, text colour,
+    // gap before it in px]. They are laid side by side on a circle around the screen center,
+    // as one group centered on the top (or bottom) of the screen. Text follows the circle;
+    // icons stay upright.
+
+    function curvedRadius() {
+        var extra = mArcPen > ARC_PEN ? mArcPen - ARC_PEN : 0;   // thicker arcs push the row in
+        return mS * (R_CURVE - extra);
+    }
+
+    // The arc length a curved row may take, px.
+    function curvedRoom() {
+        return 2 * Math.toRadians(CURVE_MAX) * curvedRadius();
+    }
+
+    function curvedIcon() {
+        return mS * 0.022;
+    }
+
+    function curvedWidth(dc, parts) {
+        var r = curvedIcon();
+        var total = 0;
+        for (var i = 0; i < parts.size(); i++) {
+            var p = parts[i];
+            total += p[4] + dc.getTextWidthInPixels(p[2], mFontTiny);
+            if (p[0] != null) {
+                total += 2 * r + r * 0.5;
+            }
+        }
+        return total;
+    }
+
+    // top = along the top arc (text reads clockwise), else along the bottom arc.
+    function drawCurved(dc, parts, top) {
+        var radius = curvedRadius();
+        var r = curvedIcon();
+        var cy = mS / 2 + mOy;
+        var sign = top ? -1 : 1;                       // the angle falls from left to right at the top
+        var perPx = 180 / (Math.PI * radius);          // degrees of arc per pixel
+        var angle = (top ? 90 : 270) - sign * curvedWidth(dc, parts) * perPx / 2;
+        // drawRadialText takes the radius of the text's baseline: half a capital letter nearer
+        // the center than the middle of the row at the top, half a letter further at the bottom
+        var half = mS * SIZE_TINY * 0.36;
+        var dir = top ? Graphics.RADIAL_TEXT_DIRECTION_CLOCKWISE : Graphics.RADIAL_TEXT_DIRECTION_COUNTER_CLOCKWISE;
+        for (var i = 0; i < parts.size(); i++) {
+            var p = parts[i];
+            angle += sign * p[4] * perPx;
+            if (p[0] != null) {
+                var a = Math.toRadians(angle + sign * r * perPx);
+                // a little nearer the center than the text: the sun icons carry an arrow on top
+                var x = mCx + (radius - mS * 0.008) * Math.cos(a);
+                var y = cy - (radius - mS * 0.008) * Math.sin(a);
+                if (p[0] == Icons.BATTERY) {
+                    Icons.battery(dc, x, y, r, mD.battery, p[1]);
+                } else {
+                    Icons.draw(dc, p[0], x, y, r, p[1]);
+                }
+                angle += sign * 2.5 * r * perPx;
+            }
+            dc.setColor(p[3], T);
+            dc.drawRadialText(mCx, cy, mFontTiny, p[2], Graphics.TEXT_JUSTIFY_LEFT, angle, radius + sign * half, dir);
+            angle += sign * dc.getTextWidthInPixels(p[2], mFontTiny) * perPx;
+        }
+    }
+
     function chartTint(chart) {
         return mMono || mChartColor == 2 ? mTint : shade(chart.color());
     }
@@ -953,6 +1024,15 @@ class DobaView extends WatchUi.WatchFace {
             a = [Icons.SUNRISE, C_SUN, Fields.clock(d.sunrise, d.is24)];
             b = [Icons.SUNSET, C_SUN, Fields.clock(d.sunset, d.is24)];
         }
+        if (mCurved) {
+            var parts = [] as Array;
+            parts.add([a[0], a[1], a[2], C_TEXT, 0]);
+            if (b != null) {
+                parts.add([b[0], b[1], b[2], b[0] != null ? C_TEXT : C_DIM, gap]);
+            }
+            drawCurved(dc, parts, true);
+            return;
+        }
         var aW = itemWidth(dc, r, a[2], mFontTiny, null);
         if (b == null) {
             drawItem(dc, mCx, y, r, a[0], a[1], a[2], mFontTiny, C_TEXT, null);
@@ -1113,6 +1193,28 @@ class DobaView extends WatchUi.WatchFace {
         }
         var count = d.notifications;
         var countStr = count > 0 ? count.toString() : null;
+        var battery = d.charging ? C_BLUE : batteryColor(d.battery);
+
+        if (mCurved) {
+            // the same parts along the bottom arc; the days left go first when it gets too long
+            var withDays = daysStr != null;
+            for (var pass = 0; pass < 2; pass++) {
+                var parts = [] as Array;
+                parts.add([Icons.BATTERY, battery, pctStr, WHITE, 0]);
+                if (withDays) {
+                    parts.add([null, 0, daysStr, C_DIM, gap]);
+                }
+                if (countStr != null) {
+                    parts.add([Icons.BUBBLE, C_BLUE, countStr, WHITE, gap * 2.5]);
+                }
+                if (!withDays || curvedWidth(dc, parts) <= curvedRoom()) {
+                    drawCurved(dc, parts, false);
+                    return;
+                }
+                withDays = false;
+            }
+            return;
+        }
 
         var pctW = dc.getTextWidthInPixels(pctStr, mFontText);
         var daysW = daysStr != null ? dc.getTextWidthInPixels(daysStr, mFontTiny) : 0;
@@ -1130,7 +1232,7 @@ class DobaView extends WatchUi.WatchFace {
         }
 
         var x = mCx - total / 2;
-        Icons.battery(dc, x + r, y, r, d.battery, d.charging ? C_BLUE : batteryColor(d.battery));
+        Icons.battery(dc, x + r, y, r, d.battery, battery);
         x += 2.1 * r + gap;
         dc.setColor(WHITE, T);
         dc.drawText(x, y, mFontText, pctStr, LEFT);

@@ -62,7 +62,7 @@ source/Opt.mc           GENERATED: option keys, defaults, value lists, menu tree
 source/Demo.mc          test hooks: no-ops in the watch build, fixed data in the test build
 
 resources*/             GENERATED strings and settings, plus the launcher icon
-docs/                   the settings reference (generated), this page, pictures
+docs/                   the settings guide (generated), this page, pictures
 store/                  images for the store listing (generated)
 ```
 
@@ -80,7 +80,7 @@ Every setting is described once, in `tools/options.json`:
 ]}
 ```
 
-Texts are `[English, Russian, Ukrainian]`. From this table `tools/gen.py` writes the app properties, the phone settings (`settings.xml`), the strings of the three languages and `source/Opt.mc`, which the on-watch menu and `Config` are built on. The phone and the watch therefore always show the same options.
+Texts are `[English, Russian, Ukrainian]`. Every option also has a `hint` and every group an `about`: the phone app shows them as the prompt of a setting and the description of a group, and the settings guide prints them. From this table `tools/gen.py` writes the app properties, the phone settings (`settings.xml`), the strings of the three languages and `source/Opt.mc`, which the on-watch menu and `Config` are built on. The phone and the watch therefore always show the same options.
 
 Rules that keep installed copies working:
 
@@ -97,7 +97,7 @@ In code, read a setting with `Config.get(Opt.CHART_STYLE)`: the constant is the 
 2. Run `python3 tools/gen.py`.
 3. Read it in `DobaView.loadConfig()` and use it.
 4. Add a case to `tools/check.py` that turns it on, and run the checks.
-5. Run `python3 tools/docs.py` to update the settings reference.
+5. Give it a `hint` (shown in the phone app and in the settings guide) and run `python3 tools/docs.py` to update the guide.
 
 ### Adding a data field
 
@@ -150,7 +150,7 @@ tools/check.py /tmp/doba-doc --devices 47 --only 'doc-*'   # screenshots with sa
 tools/docs.py /tmp/doba-doc                                # docs/settings*.md, docs/img, store/
 ```
 
-`tools/docs.py` without an argument only rewrites the settings reference.
+`tools/docs.py` without an argument only rewrites the settings guide. `tools/menu-shots.sh` retakes the pictures of the on-watch menu in the three languages.
 
 ## Releasing
 

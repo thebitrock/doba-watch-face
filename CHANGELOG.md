@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 (2026-12-07)
+
+- Friendlier settings. In the Connect IQ app every group now has a description, and a setting with a list of values shows an explanation when you open it. Settings have self-explanatory names ("Field 4: row 2, left", "Top arc shows", "Show seconds"), and the groups come in the order you would go through them, starting with "Quick start".
+- An illustrated settings guide in English, Ukrainian and Russian (`docs/settings*.md`), with pictures of what each group changes and of the on-watch menu.
+- New setting "Rows by the arcs": the top row and the device row can be bent along their arcs. The text follows the curve, the icons stay upright. In this style both rows use the small typeface, and the device row gives up the days of battery first when it runs out of room.
+
 ## 1.2.1 (2026-12-07)
 
 - The night mode setting is now called "Night mode (red screen)", so that it is clear from the settings why the whole face turns red and ignores the theme while it is on.

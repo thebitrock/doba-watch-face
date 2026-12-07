@@ -37,11 +37,23 @@ def main():
 
     options = []                                   # flat, in enum order
     texts = []                                     # strings typed on the phone: not part of Opt
+    prompts = {}                                   # hint text -> string id: nine fields share one
+
     for group in spec['groups']:
         add(f"G_{group['id']}", group['title'])
+        if 'about' in group:
+            add(f"D_{group['id']}", group['about'])
         for opt in group['options']:
             opt['group'] = group['id']
             opt['title_id'] = add(f"T_{opt['key']}", opt['title'])
+            # The phone shows the hint when a value is being picked; it shows none for a switch.
+            if 'hint' in opt and opt.get('type') != 'bool':
+                text = tuple(opt['hint'])
+                if text not in prompts:
+                    prompts[text] = add(f"P_{opt['key']}", opt['hint'])
+                opt['prompt_id'] = prompts[text]
+            if 'error' in opt:
+                opt['error_id'] = add(f"E_{opt['key']}", opt['error'])
             if opt.get('type') == 'text':
                 texts.append(opt)                  # a property and a phone setting only
                 continue
@@ -87,11 +99,14 @@ def main():
     # phone settings
     body = ''
     for group in spec['groups']:
-        body += f'    <group id="{group["id"]}" title="@Strings.G_{group["id"]}">\n'
+        about = f' description="@Strings.D_{group["id"]}"' if 'about' in group else ''
+        body += f'    <group id="{group["id"]}" title="@Strings.G_{group["id"]}"{about}>\n'
         for o in group['options']:
-            body += f'        <setting propertyKey="@Properties.{o["key"]}" title="@Strings.{o["title_id"]}">\n'
+            prompt = f' prompt="@Strings.{o["prompt_id"]}"' if 'prompt_id' in o else ''
+            body += f'        <setting propertyKey="@Properties.{o["key"]}" title="@Strings.{o["title_id"]}"{prompt}>\n'
             if o.get('type') == 'text':
-                body += '            <settingConfig type="alphaNumeric" maxLength="7" />\n'
+                error = f' errorMessage="@Strings.{o["error_id"]}"' if 'error_id' in o else ''
+                body += f'            <settingConfig type="alphaNumeric" maxLength="7"{error} />\n'
             elif o.get('type') == 'bool':
                 body += '            <settingConfig type="boolean" />\n'
             else:

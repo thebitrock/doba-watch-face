@@ -8,7 +8,7 @@ Doba is a data-dense, deeply configurable watch face for the Garmin Epix Pro (Ge
 
 *Doba* (доба) is Ukrainian for a full day and night, which is what the top arc draws.
 
-- **50 settings** in nine groups, in English, Russian and Ukrainian
+- **51 settings** in nine groups, in English, Russian and Ukrainian
 - **6 layouts**, from a single row under a big time to nine fields or two charts side by side
 - **33 data fields** and **13 chart metrics**, with three favourite charts you switch by press-and-hold
 - **5 always-on modes**, a red **night mode**, a battery saver and presets
@@ -23,7 +23,7 @@ Doba is a data-dense, deeply configurable watch face for the Garmin Epix Pro (Ge
 - [Screenshots](#screenshots)
 - [Install](#install)
 - [The face at a glance](#the-face-at-a-glance)
-- [Changing the settings](#changing-the-settings)
+- [Changing the settings](#changing-the-settings) · [settings guide with pictures](docs/settings.md)
 - [Layouts](#layouts)
 - [Charts](#charts)
 - [Data fields](#data-fields)
@@ -102,9 +102,11 @@ A sideloaded copy is configured from the on-watch menu only: the phone settings 
 
 **On the watch:** hold **MENU** → **Watch Face** → **Doba** → **Customize**. The same settings as on the phone, except the custom colour, which has to be typed.
 
-The settings are split into nine groups: Look, Time and date, Data fields, Arcs, Charts, Always-on, Status icons, Behaviour and Presets. The complete list with every value and default is in the **[settings reference](docs/settings.md)**.
+The settings are split into nine groups, in the order you would go through them: Quick start, Look, Time and date, Data fields, Arcs, Charts, Always-on, Status icons and Behaviour. In the Connect IQ app every group has a short description, and a setting with a list of values shows an explanation when you open it; switches say what they do in their names.
 
-Not sure where to start? **Presets → Apply preset** sets a whole arrangement at once (All data, Health, Active day, Minimal) and keeps your theme and always-on choices. **Reset all settings** in the same list takes everything back to the defaults.
+Not sure where to start? **Quick start → Apply a preset** sets a whole arrangement at once (All data, Health, Active day, Minimal) and keeps your theme and always-on choices. **Reset all settings** in the same list takes everything back to the defaults.
+
+**→ [Settings guide](docs/settings.md):** every setting explained, with pictures of what it changes and of the on-watch menu.
 
 ## Layouts
 
@@ -159,7 +161,7 @@ Each slot shows one of these, with its own icon:
 </tr>
 </table>
 
-Two switches apply to all slots: **Units** hides the small unit labels, and **Colour values by state** paints a value in the colour of its heart rate zone, stress level, Body Battery level, SpO2 range or battery level. Units follow the watch's own settings (metric or statute).
+Two switches apply to all slots: **Show units** hides the small unit labels, and **Colour values by state** paints a value in the colour of its heart rate zone, stress level, Body Battery level, SpO2 range or battery level. Units follow the watch's own settings (metric or statute).
 
 A field shows `--` while the watch has no value for it yet, for example weather before the first sync with the phone.
 
@@ -178,6 +180,9 @@ A field shows `--` while the watch has no value for it yet, for example weather 
 - **Time:** typeface (Bionic Bold, Roboto Condensed Bold, Swiss 721 Bold, Roboto Condensed), size, colour of the minutes, leading zero, seconds.
 - **Date:** `SUN 6 DEC`, `06.12`, `SUN 06.12`, or `SUN 6 DEC W49`.
 - **Arcs:** what each shows, solid or segmented, thin, normal or thick.
+- **Rows by the arcs:** the top row and the device row can follow the curve of their arcs instead of running straight. The text bends with the arc; the icons stay upright.
+
+<p align="center"><img src="docs/img/curved.png" width="250" alt="Rows bent along the arcs"><br>Rows by the arcs: along the arc</p>
 
 ## Always-on
 
@@ -192,7 +197,7 @@ A field shows `--` while the watch has no value for it yet, for example weather 
 
 On an AMOLED watch the always-on screen has strict rules: the system blanks any frame brighter than about 10 % of full luminance, and still pixels burn in. Doba therefore dims its colours, leaves out the arcs (a line at the edge cannot be moved) and nudges everything by a few pixels every minute.
 
-**Always-on → Shows** chooses between nothing (a black screen), the time alone, time and date, time with the first row of fields, or the whole face. **Brightness** has two levels. Even the fullest frame with the longest values stays near 7 %.
+**Always-on → Always-on shows** chooses between nothing (a black screen), the time alone, time and date, time with the first row of fields, or the whole face. **Brightness** has two levels. Even the fullest frame with the longest values stays near 7 %.
 
 Always-on itself is switched on in the watch's display settings; Doba only decides what it shows.
 
@@ -262,7 +267,7 @@ The store page files the complications permission under "Communication & Data Tr
 
 **A chart is empty.** There is no history for that metric yet, or its sensor is switched off.
 
-**The screen is black when the watch sleeps.** Switch on Always On Display in the watch's display settings, and check that **Always-on → Shows** is not set to "Nothing".
+**The screen is black when the watch sleeps.** Switch on Always On Display in the watch's display settings, and check that **Always-on → Always-on shows** is not set to "Nothing".
 
 **Press and hold does nothing.** Touch may be disabled on the watch, the hold may be switched off under **Behaviour**, or the watch has no widget for that field.
 

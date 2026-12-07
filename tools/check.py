@@ -82,6 +82,14 @@ CASES = [
      'worst': True, 'devices': ALL},
     {'name': 'worst-look-b', 'config': {'timeFont': 1, 'timeSize': 2, 'dateFormat': 3, 'arcWidth': 2, 'topRow': 2,
                                         'weatherExtra': 3, 'tzOffset': 0, 'layout': 5}, 'worst': True, 'devices': ALL},
+    {'name': 'curved', 'config': {'arcText': 1}, 'devices': ALL},
+    {'name': 'curved-b', 'config': {'arcText': 1, 'layout': 3, 'topRow': 1, 'theme': 1}},
+    {'name': 'curved-c', 'config': {'arcText': 1, 'layout': 5, 'topRow': 2, 'tzOffset': 20, 'arcWidth': 2}},
+    {'name': 'curved-d', 'config': {'arcText': 1, 'layout': 1, 'topRow': 3, 'arcStyle': 1}},
+    {'name': 'worst-curved', 'config': {'arcText': 1}, 'worst': True, 'devices': ALL},
+    {'name': 'worst-curved-b', 'config': {'arcText': 1, 'layout': 4, 'topRow': 1, 'arcWidth': 2, 'chart': 5},
+     'worst': True, 'devices': ALL},
+    {'name': 'worst-aod-curved', 'config': {'arcText': 1, 'aod': 3}, 'worst': True, 'aod': True},
     {'name': 'saver', 'config': {'saver': 1, 'battery': 12.0}},              # no seconds, low battery icon
     {'name': 'aod-time', 'config': {}, 'aod': True},
     {'name': 'aod-fields', 'config': {'aod': 1}, 'aod': True},
@@ -136,6 +144,7 @@ DOCS = [
                      'topRow': 2, 'weatherExtra': 2, 'tzOffset': 20, 'topArc': 5, 'bottomArc': 6}),
     ('look-mint', {'theme': 9, 'timeFont': 3, 'timeSize': 2, 'minuteColor': 2, 'dateFormat': 3, 'arcWidth': 1,
                    'arcStyle': 1, 'topRow': 3, 'weatherExtra': 3}),
+    ('curved', {'arcText': 1, 'theme': 2, 'topRow': 1}),
     ('status', {'status': 1, 'theme': 2}),
     ('saver', {'saver': 2, 'battery': 14.0}),
     ('night', {'night': 1, 'hour': 22}),
@@ -145,6 +154,10 @@ DOCS = [
     ('aod-full-two-charts', {'aod': 3, 'layout': 3, 'theme': 1}, True),
 ]
 CASES += [{'name': 'doc-' + d[0], 'config': d[1], 'nice': True, 'aod': len(d) > 2} for d in DOCS]
+# ... and one of each preset, as the options table defines them
+_PRESETS = json.load(open(os.path.join(ROOT, 'tools', 'options.json'), encoding='utf-8'))['presets']
+CASES += [{'name': 'doc-preset-' + name, 'config': {k: int(v) for k, v in _PRESETS[i].items()}, 'nice': True}
+          for i, name in ((2, 'health'), (3, 'active'), (4, 'minimal'))]
 
 
 def selected(name, only):

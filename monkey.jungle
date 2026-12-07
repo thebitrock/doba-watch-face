@@ -1,3 +1,5 @@
 project.manifest = manifest.xml
 # The watch build leaves out the test hooks (see source/Demo.mc).
+# Only source/: demo/ holds what tools/check.py writes for the test build.
+base.sourcePath = source
 base.excludeAnnotations = demo

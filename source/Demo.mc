@@ -1,11 +1,31 @@
+import Toybox.Application;
 import Toybox.Lang;
 import Toybox.Math;
 import Toybox.System;
+import Toybox.WatchUi;
 
 // Test hooks. The watch build keeps the (:live) no-ops. The test build (monkey.demo.jungle)
-// swaps in the (:demo) versions, driven by demo/DemoPreset.mc, which tools/check.py writes
-// for each case, so that screenshots are reproducible and can be measured.
+// swaps in the (:demo) versions, so that screenshots are reproducible and can be measured.
+// It holds all the cases of a run (demo/DemoPreset.mc, written by tools/check.py) and walks
+// through them by itself: one build and one start for the whole run.
 module Demo {
+
+    (:demo) var sCase = null;     // the case on screen: [id, flags (1 worst, 2 nice, 4 always-on), options]
+    (:demo) var sIndex = 0;
+    (:demo) var sFrames = 0;      // frames drawn of this case
+    (:demo) var sShownAt = 0;     // System.getTimer() when it reported itself
+    (:demo) var sDone = false;
+
+    (:demo) function current() {
+        if (sCase == null) {
+            sCase = DemoPreset.load(sIndex);
+        }
+        return sCase;
+    }
+
+    (:demo) function flag(bit) {
+        return (current()[1] & bit) != 0;
+    }
 
     // Option value for the test case, bypassing the stored settings.
     (:live) function config(key) {
@@ -13,7 +33,7 @@ module Demo {
     }
 
     (:demo) function config(key) {
-        var v = DemoPreset.CONFIG.get(Opt.KEYS[key]);
+        var v = current()[2].get(Opt.KEYS[key]);
         return v != null ? v : Opt.DEFAULTS[key];
     }
 
@@ -23,7 +43,7 @@ module Demo {
     }
 
     (:demo) function text(key) {
-        return DemoPreset.CONFIG.get(key);
+        return current()[2].get(key);
     }
 
     // Draw the always-on frame regardless of the display state.
@@ -32,10 +52,10 @@ module Demo {
     }
 
     (:demo) function aod() {
-        return DemoPreset.AOD;
+        return flag(4);
     }
 
-    // Fixed values instead of what the watch reports; with DemoPreset.WORST the longest
+    // Fixed values instead of what the watch reports; in a "worst" case the longest
     // plausible value everywhere and every status icon lit.
     (:live) function apply(d) {
     }
@@ -74,7 +94,7 @@ module Demo {
         d.sleepMode = false;
         d.sleepFrom = null;
         d.sleepTo = null;
-        if (DemoPreset.WORST) {
+        if (flag(1)) {
             d.moveBar = 5;
             d.sleepMode = true;
             d.respiration = 28;
@@ -118,7 +138,7 @@ module Demo {
             d.doNotDisturb = true;
             d.alarms = 1;
         }
-        if (DemoPreset.NICE) {
+        if (flag(2)) {
             // a believable afternoon, for the pictures in the documentation
             d.heartRate = 72;
             d.steps = 8421;
@@ -139,16 +159,16 @@ module Demo {
             d.doNotDisturb = false;
         }
         // single values a case may set: the charge, the hour, every status at once
-        var battery = DemoPreset.CONFIG.get("battery");
+        var battery = current()[2].get("battery");
         if (battery != null) {
             d.battery = battery;
             d.charging = false;
         }
-        var hour = DemoPreset.CONFIG.get("hour");
+        var hour = current()[2].get("hour");
         if (hour != null) {
             d.hour = hour;
         }
-        if (DemoPreset.CONFIG.get("status") != null) {
+        if (current()[2].get("status") != null) {
             d.phoneConnected = false;
             d.doNotDisturb = true;
             d.alarms = 1;
@@ -163,7 +183,7 @@ module Demo {
     }
 
     (:demo) function date(parts) {
-        return DemoPreset.WORST ? ["WED", 28, "MAY", 5] : ["SUN", 6, "DEC", 12];
+        return flag(1) ? ["WED", 28, "MAY", 5] : ["SUN", 6, "DEC", 12];
     }
 
     // [values, goals of the days or chance of rain of the hours] for a chart metric.
@@ -172,7 +192,7 @@ module Demo {
     }
 
     (:demo) function chart(type) {
-        var worst = DemoPreset.WORST;
+        var worst = flag(1);
         if (type == Chart.FORECAST) {
             var temps = [-3, -3, -2, -1, 0, 1, 1, 0, -1, -2, -4, -5];
             if (worst) {
@@ -209,17 +229,38 @@ module Demo {
         return [vals, null];
     }
 
-    (:demo) var sReady = false;
-
-    // Tells tools/check.py that the case is on screen, with the memory in use.
+    // Called at the end of every frame. The third frame of a case tells tools/check.py that
+    // the case is on screen (the frame before it is, with every chart loaded) and the memory
+    // in use; DemoPreset.HOLD ms later the next case takes over.
     (:live) function ready() {
     }
 
     (:demo) function ready() {
-        if (!sReady) {
-            sReady = true;
-            var stats = System.getSystemStats();
-            System.println("DOBA-DEMO " + DemoPreset.ID + " mem=" + stats.usedMemory + "/" + stats.totalMemory);
+        if (sDone) {
+            return;
         }
+        sFrames++;
+        if (sFrames == 3) {
+            var stats = System.getSystemStats();
+            System.println("DOBA-DEMO " + current()[0] + " mem=" + stats.usedMemory + "/" + stats.totalMemory);
+            sShownAt = System.getTimer();
+        } else if (sFrames > 3
+                && System.getTimer() - sShownAt >= (sIndex == 0 ? DemoPreset.FIRST_HOLD : DemoPreset.HOLD)) {
+            var next = DemoPreset.load(sIndex + 1);
+            if (next == null) {
+                sDone = true;
+                System.println("DOBA-DEMO-END");
+                return;
+            }
+            System.println("DOBA-DEMO-NEXT");
+            sIndex++;
+            sCase = next;
+            sFrames = 0;
+            var app = Application.getApp() as DobaApp;
+            if (app.mFace != null) {
+                app.mFace.loadConfig();
+            }
+        }
+        WatchUi.requestUpdate();   // do not wait for the next second
     }
 }

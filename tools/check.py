@@ -5,13 +5,16 @@ the luminance of always-on frames, and the memory in use.
 
 usage: tools/check.py OUT_DIR [--devices 47,42,51] [--only NAME[,NAME*]] [--compare DIR] [--where]
 
-Each case is built with monkey.demo.jungle (fixed data, see source/Demo.mc), so two runs of the
-same code give identical pictures; --compare DIR counts differing pixels against an earlier run.
---where adds the picture coordinates of the point that is closest to an arc.
+The cases are built into one test app per watch size and language (monkey.demo.jungle, fixed
+data, see source/Demo.mc), which walks through them by itself while this script grabs each
+frame; the pictures are measured in parallel. Two runs of the same code give identical
+pictures; --compare DIR counts differing pixels against an earlier run. --where adds the
+picture coordinates of the point that is closest to an arc.
 The simulator runs inside the 'garmin' toolbox on a hidden display; stop it with:
     pkill -x simulator; pkill -x openbox; pkill -x Xvfb
 """
 import argparse
+import concurrent.futures
 import json
 import math
 import os
@@ -82,16 +85,20 @@ CASES = [
      'worst': True, 'devices': ALL},
     {'name': 'worst-look-b', 'config': {'timeFont': 1, 'timeSize': 2, 'dateFormat': 3, 'arcWidth': 2, 'topRow': 2,
                                         'weatherExtra': 3, 'tzOffset': 0, 'layout': 5}, 'worst': True, 'devices': ALL},
-    {'name': 'curved', 'config': {'arcText': 1}, 'devices': ALL},
-    {'name': 'curved-b', 'config': {'arcText': 1, 'layout': 3, 'topRow': 1, 'theme': 1}},
-    {'name': 'curved-c', 'config': {'arcText': 1, 'layout': 5, 'topRow': 2, 'tzOffset': 20, 'arcWidth': 2}},
-    {'name': 'curved-d', 'config': {'arcText': 1, 'layout': 1, 'topRow': 3, 'arcStyle': 1}},
-    {'name': 'worst-curved', 'config': {'arcText': 1}, 'worst': True, 'devices': ALL},
-    {'name': 'worst-curved-b', 'config': {'arcText': 1, 'layout': 4, 'topRow': 1, 'arcWidth': 2, 'chart': 5},
+    # the rows by the arcs follow them by default; these keep the straight rows covered
+    {'name': 'straight', 'config': {'arcText': 0}, 'devices': ALL},
+    {'name': 'straight-b', 'config': {'arcText': 0, 'layout': 3, 'topRow': 1, 'theme': 1}},
+    {'name': 'straight-c', 'config': {'arcText': 0, 'layout': 5, 'topRow': 2, 'tzOffset': 20, 'arcWidth': 2}},
+    {'name': 'straight-d', 'config': {'arcText': 0, 'layout': 1, 'topRow': 3, 'arcStyle': 1}},
+    {'name': 'worst-straight', 'config': {'arcText': 0}, 'worst': True, 'devices': ALL},
+    {'name': 'worst-straight-b', 'config': {'arcText': 0, 'layout': 4, 'topRow': 1, 'arcWidth': 2, 'chart': 5},
      'worst': True, 'devices': ALL},
-    {'name': 'worst-aod-curved', 'config': {'arcText': 1, 'aod': 3}, 'worst': True, 'aod': True},
+    {'name': 'worst-straight-c', 'config': {'arcText': 0, 'layout': 5, 'slot1': 3, 'slot2': 4, 'slot3': 5, 'slot4': 7,
+                                            'slot5': 8, 'slot6': 9, 'slot7': 18, 'slot8': 25, 'slot9': 19},
+     'worst': True, 'devices': ALL},
+    {'name': 'worst-aod-straight', 'config': {'arcText': 0, 'aod': 3}, 'worst': True, 'aod': True},
     {'name': 'saver', 'config': {'saver': 1, 'battery': 12.0}},              # no seconds, low battery icon
-    {'name': 'aod-time', 'config': {}, 'aod': True},
+    {'name': 'aod-time', 'config': {'aod': 0}, 'aod': True},
     {'name': 'aod-fields', 'config': {'aod': 1}, 'aod': True},
     {'name': 'aod-time-only', 'config': {'aod': 2, 'theme': 2}, 'aod': True},
     {'name': 'aod-full', 'config': {'aod': 3}, 'aod': True},
@@ -117,9 +124,9 @@ CASES = [
     {'name': 'worst-status', 'config': {'stMove': 1, 'stPhone': 0, 'holdFields': 0}, 'worst': True},
     {'name': 'worst-no-status', 'config': {'stPhone': 0, 'stDnd': 0, 'stSleep': 0, 'stAlarm': 0}, 'worst': True},
     {'name': 'worst-rus', 'config': {'layout': 1, 'slot1': 7, 'slot2': 4, 'slot3': 8, 'slot4': 10, 'slot5': 9,
-                                     'slot6': 3}, 'worst': True, 'lang': 'rus'},
+                                     'slot6': 3}, 'worst': True, 'lang': 'rus', 'devices': ALL},
     {'name': 'worst-ukr', 'config': {'layout': 1, 'slot1': 7, 'slot2': 4, 'slot3': 8, 'slot4': 10, 'slot5': 9,
-                                     'slot6': 3}, 'worst': True, 'lang': 'ukr'},
+                                     'slot6': 3}, 'worst': True, 'lang': 'ukr', 'devices': ALL},
 ]
 
 
@@ -128,7 +135,7 @@ CASES = [
 DOCS = [
     ('default', {}),
     ('two-charts', {'layout': 3, 'theme': 1}),
-    ('big-chart', {'layout': 4, 'theme': 2, 'chartStyle': 2, 'chartColor': 1}),
+    ('big-chart', {'layout': 4, 'theme': 6, 'chartStyle': 2, 'chartColor': 1}),
     ('three-rows', {'layout': 5, 'theme': 3, 'slot4': 4, 'slot5': 3, 'slot6': 5, 'slot7': 14, 'slot8': 15, 'slot9': 9}),
     ('large', {'layout': 1, 'theme': 5}),
     ('minimal', {'layout': 2, 'theme': 8, 'seconds': 0, 'slot2': 3, 'slot3': 13, 'topArc': 1}),
@@ -144,7 +151,7 @@ DOCS = [
                      'topRow': 2, 'weatherExtra': 2, 'tzOffset': 20, 'topArc': 5, 'bottomArc': 6}),
     ('look-mint', {'theme': 9, 'timeFont': 3, 'timeSize': 2, 'minuteColor': 2, 'dateFormat': 3, 'arcWidth': 1,
                    'arcStyle': 1, 'topRow': 3, 'weatherExtra': 3}),
-    ('curved', {'arcText': 1, 'theme': 2, 'topRow': 1}),
+    ('straight', {'arcText': 0, 'theme': 1, 'topRow': 1}),
     ('status', {'status': 1, 'theme': 2}),
     ('saver', {'saver': 2, 'battery': 14.0}),
     ('night', {'night': 1, 'hour': 22}),
@@ -197,31 +204,76 @@ def ensure_simulator(lang='eng'):
     time.sleep(8)
 
 
-def write_preset(case_id, case):
-    os.makedirs(os.path.join(ROOT, 'demo'), exist_ok=True)
-    pairs = ', '.join(f'"{k}" => ' + (f'"{v}"' if isinstance(v, str) else str(v)) for k, v in case['config'].items())
+HOLD = 600          # ms a case stays on screen after the app reported it
+FIRST_HOLD = 3000   # the first one waits for the window to be parked
+
+
+def write_preset(batch, ids):
+    """The cases the test app walks through: demo/resources/cases.xml holds them, one JSON
+    resource each, so that only the case on screen takes memory; demo/DemoPreset.mc loads them."""
+    rows = []
+    for case, case_id in zip(batch, ids):
+        flags = (1 if case.get('worst') else 0) | (2 if case.get('nice') else 0) | (4 if case.get('aod') else 0)
+        rows.append(f'    <jsonData id="case{len(rows)}">{json.dumps([case_id, flags, case["config"]])}</jsonData>\n')
+    os.makedirs(os.path.join(ROOT, 'demo', 'resources'), exist_ok=True)
+    with open(os.path.join(ROOT, 'demo', 'resources', 'cases.xml'), 'w') as f:
+        f.write('<resources>\n' + ''.join(rows) + '</resources>\n')
     with open(os.path.join(ROOT, 'demo', 'DemoPreset.mc'), 'w') as f:
-        f.write('import Toybox.Lang;\n\n'
-                '// Written by tools/check.py for one test case. Not part of the watch build.\n'
+        f.write('import Toybox.Application;\nimport Toybox.Lang;\n\n'
+                '// Written by tools/check.py: the test cases of one run. Not part of the watch build.\n'
                 'module DemoPreset {\n'
-                f'    const ID = "{case_id}";\n'
-                f'    const WORST = {"true" if case.get("worst") else "false"};\n'
-                f'    const NICE = {"true" if case.get("nice") else "false"};\n'
-                f'    const AOD = {"true" if case.get("aod") else "false"};\n'
-                f'    const CONFIG = {{{pairs}}} as Dictionary;\n'
+                f'    const HOLD = {HOLD};\n'
+                f'    const FIRST_HOLD = {FIRST_HOLD};\n\n'
+                '    // [id, flags (1 worst, 2 nice, 4 always-on), options that differ from the defaults]\n'
+                '    function load(index) {\n'
+                '        var cases = [' + ', '.join(f'Rez.JsonData.case{i}' for i in range(len(rows))) + '];\n'
+                '        return index < cases.size() ? Application.loadResource(cases[index]) : null;\n'
+                '    }\n'
                 '}\n')
 
 
-def run_case(case, dev, out_dir, retry=True):
-    case_id = f"{case['name']}-{dev}"
+class Grabber:
+    """Screenshots of the hidden display from one shell that stays open in the toolbox:
+    starting a toolbox command for every picture would cost more than the picture."""
+
+    def __init__(self):
+        self.proc = subprocess.Popen(
+            ['toolbox', 'run', '-c', 'garmin', 'bash', '-c',
+             'export DISPLAY=:99; while read -r f; do xwd -root -silent -out "$f"; echo ok; done'],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+
+    def shot(self, path):
+        self.proc.stdin.write(path + '\n')
+        self.proc.stdin.flush()
+        return self.proc.stdout.readline().strip() == 'ok'
+
+    def close(self):
+        self.proc.stdin.close()
+        self.proc.wait(timeout=10)
+
+
+def finish(xwd, png, size, loc, arc_scale):
+    """Runs in a worker: crops the screen out of the grab and measures it."""
+    # with the window parked at (2,40) the screen starts at the device image offset + (4,86)
+    subprocess.run(['magick', f'xwd:{xwd}', '-crop',
+                    f"{size + 24}x{size + 24}+{loc['x'] + 4 - 12}+{loc['y'] + 86 - 12}", '+repage', png],
+                   check=True)
+    os.remove(xwd)
+    return measure(png, size, arc_scale)
+
+
+def run_batch(batch, dev, out_dir, pool, retry=True):
+    """Builds one test app that holds the cases, lets it walk through them and grabs each.
+    Returns the results in the order of the batch (the measurements as futures)."""
     device = DEVICES[dev]
-    ensure_simulator(case.get('lang', 'eng'))
-    write_preset(case_id, case)
+    ids = [f"{c['name']}-{dev}" for c in batch]
+    ensure_simulator(batch[0].get('lang', 'eng'))
+    write_preset(batch, ids)
     prg = os.path.join(TMP, 'demo.prg')
     build = subprocess.run([f'{SDK}/bin/monkeyc', '-f', 'monkey.demo.jungle', '-d', device, '-o', prg,
                             '-y', KEY, '-w'], cwd=ROOT, capture_output=True, text=True)
     if 'BUILD SUCCESSFUL' not in build.stdout + build.stderr:
-        sys.exit(f'{case_id}: build failed\n' + '\n'.join(
+        sys.exit(f'{ids[0]}: build failed\n' + '\n'.join(
             l for l in (build.stdout + build.stderr).splitlines() if 'ERROR' in l))
 
     subprocess.run(['pkill', '-f', 'monkeydodeux.MonkeyDoDeux'])
@@ -229,38 +281,51 @@ def run_case(case, dev, out_dir, retry=True):
     with open(log_path, 'w') as log:
         subprocess.Popen([f'{SDK}/bin/monkeydo', prg, device], stdout=log, stderr=subprocess.STDOUT,
                          start_new_session=True)
-    marker = f'DOBA-DEMO {case_id} '
-    line = None
-    for _ in range(240):                      # the simulator can take a while to switch devices
-        time.sleep(0.5)
-        text = open(log_path).read()
-        if 'Error:' in text or 'Exception' in text:
-            sys.exit(f'{case_id}: the app crashed\n{text}')
-        hit = [l for l in text.splitlines() if l.startswith(marker)]
-        if hit:
-            line = hit[0]
-            break
-    if line is None:
-        if retry:                              # the simulator sometimes hangs on a device switch
-            stop_simulator()
-            return run_case(case, dev, out_dir, retry=False)
-        sys.exit(f'{case_id}: the app never reported ready\n{open(log_path).read()}')
-    time.sleep(1.5)
-
-    xwd = os.path.join(TMP, 'shot.xwd')
-    toolbox("export DISPLAY=:99; xdotool windowmove $(xdotool search --name 'CIQ Simulator' | tail -1) 2 40; "
-            f"sleep 0.7; xwd -root -silent -out '{xwd}'")
     loc = json.load(open(os.path.join(CIQ, 'Devices', device, 'simulator.json')))['display']['location']
     size = loc['width']
-    # with the window parked at (2,40) the screen starts at the device image offset + (4,86)
-    png = os.path.join(out_dir, f'{case_id}.png')
-    subprocess.run(['magick', f'xwd:{xwd}', '-crop',
-                    f"{size + 24}x{size + 24}+{loc['x'] + 4 - 12}+{loc['y'] + 86 - 12}", '+repage', png],
-                   check=True)
-    used, total = line.split('mem=')[1].split('/')
-    arc, edge, luma, at = measure(png, size, [1.0, 0.6, 1.5][case['config'].get('arcWidth', 0)])
-    return {'id': case_id, 'png': png, 'mem': int(used) / 1024, 'arc': arc, 'edge': edge, 'luma': luma,
-            'at': at, 'aod': bool(case.get('aod'))}
+    grab = Grabber()
+    results = []
+    again = []                                 # cases the app had left before their picture was taken
+    k = 0
+    deadline = time.time() + 120               # the simulator can take a while to switch devices
+    while k < len(batch):
+        time.sleep(0.03)
+        lines = open(log_path).read().splitlines()
+        if any('Error:' in l or 'Exception' in l for l in lines):
+            sys.exit(f'{ids[k]}: the app crashed\n' + '\n'.join(lines))
+        at = next((i for i, l in enumerate(lines) if l.startswith(f'DOBA-DEMO {ids[k]} ')), None)
+        if at is None:
+            if time.time() > deadline or any('app crash' in l for l in lines):
+                break                          # hung, or a crash without details: once more below
+            continue
+        if k == 0:
+            toolbox("export DISPLAY=:99; xdotool windowmove $(xdotool search --name 'CIQ Simulator' | tail -1) "
+                    "2 40; sleep 0.7")
+        xwd = os.path.join(TMP, f'{ids[k]}.xwd')
+        grab.shot(xwd)
+        time.sleep(0.1)                        # the app's lines reach the log a moment late
+        if any(l.startswith('DOBA-DEMO-NEXT') for l in open(log_path).read().splitlines()[at + 1:]):
+            os.remove(xwd)
+            again.append(batch[k])
+        else:
+            used = lines[at].split('mem=')[1].split('/')[0]
+            png = os.path.join(out_dir, f'{ids[k]}.png')
+            arc_scale = [1.0, 0.6, 1.5][batch[k]['config'].get('arcWidth', 0)]
+            results.append({'id': ids[k], 'png': png, 'mem': int(used) / 1024, 'aod': bool(batch[k].get('aod')),
+                            'measure': pool.submit(finish, xwd, png, size, loc, arc_scale)})
+        k += 1
+        deadline = time.time() + 30
+    grab.close()
+    rest = batch[k:]
+    if rest:
+        if not retry:
+            sys.exit(f'{ids[k]}: the app never reported ready\n{open(log_path).read()}')
+        stop_simulator()                       # the simulator sometimes hangs on a device switch
+        results += run_batch(rest, dev, out_dir, pool, retry=False)
+    for case in again:
+        results += run_batch([case], dev, out_dir, pool)
+    order = {c: i for i, c in enumerate(ids)}
+    return sorted(results, key=lambda r: order[r['id']])
 
 
 def measure(png, size, arc_scale=1.0):
@@ -317,29 +382,30 @@ def main():
     only = [n for n in args.only.split(',') if n]
 
     failed = False
+    pool = concurrent.futures.ProcessPoolExecutor()
     for dev in args.devices.split(','):       # grouped by size: switching devices is slow
-        for case in CASES:
-            if dev not in case.get('devices', ['47']) or not selected(case['name'], only):
-                continue
-            res = run_case(case, dev, out_dir)
-            notes = []
-            if res['aod']:
-                notes.append(f"luma {res['luma']:.1f}%")
-                failed |= res['luma'] > 8.0
-            else:
-                notes.append(f"arc {res['arc']:.0f}px edge {res['edge']:.0f}px" +
-                             (f" at {res['at']}" if args.where else ''))
-                # 18 px and 12 px on the 416 px screen, the same share of the others
-                size = {'42': 390, '47': 416, '51': 454}[dev]
-                failed |= res['arc'] < round(18 * size / 416) or res['edge'] < round(12 * size / 416)
-            if args.compare:
-                old = os.path.join(args.compare, os.path.basename(res['png']))
-                if os.path.exists(old):
-                    diff = subprocess.run(['magick', 'compare', '-metric', 'AE', old, res['png'], 'null:'],
-                                          capture_output=True, text=True).stderr.split()[0]
-                    notes.append(f'{diff} px differ')
-                    failed |= float(diff) > 0
-            print(f"{res['id']:<18} mem {res['mem']:5.1f}k  " + '  '.join(notes), flush=True)
+        cases = [c for c in CASES if dev in c.get('devices', ['47']) and selected(c['name'], only)]
+        size = {'42': 390, '47': 416, '51': 454}[dev]
+        for lang in LANGS:                     # ... and by language: a switch restarts the simulator
+            batch = [c for c in cases if c.get('lang', 'eng') == lang]
+            for res in run_batch(batch, dev, out_dir, pool) if batch else []:
+                arc, edge, luma, at = res['measure'].result()
+                notes = []
+                if res['aod']:
+                    notes.append(f"luma {luma:.1f}%")
+                    failed |= luma > 8.0
+                else:
+                    notes.append(f"arc {arc:.0f}px edge {edge:.0f}px" + (f" at {at}" if args.where else ''))
+                    # 18 px and 12 px on the 416 px screen, the same share of the others
+                    failed |= arc < round(18 * size / 416) or edge < round(12 * size / 416)
+                if args.compare:
+                    old = os.path.join(args.compare, os.path.basename(res['png']))
+                    if os.path.exists(old):
+                        diff = subprocess.run(['magick', 'compare', '-metric', 'AE', old, res['png'], 'null:'],
+                                              capture_output=True, text=True).stderr.split()[0]
+                        notes.append(f'{diff} px differ')
+                        failed |= float(diff) > 0
+                print(f"{res['id']:<18} mem {res['mem']:5.1f}k  " + '  '.join(notes), flush=True)
     subprocess.run(['pkill', '-f', 'monkeydodeux.MonkeyDoDeux'])
     sys.exit(1 if failed else 0)
 

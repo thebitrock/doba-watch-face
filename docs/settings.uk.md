@@ -4,6 +4,8 @@
 
 Усі налаштування Doba в тому порядку, в якому їх показують застосунок Connect IQ і меню на годиннику: що робить кожне, його значення та значення за замовчуванням (**жирним**). Пояснення ті самі, що показує Connect IQ під час вибору значення. Сторінка генерується з `tools/options.json` — таблиці, з якої збирається циферблат.
 
+Знімки циферблата зроблено в симуляторі Connect IQ (Epix Pro 47 мм) з демонстраційними даними; мова годинника на них англійська, тому дата й одиниці написані англійською.
+
 ## Де розташовані налаштування
 
 ### У телефоні
@@ -128,7 +130,7 @@
 
 <table>
 <tr>
-<td align="center" valign="top" width="220"><img src="img/look-custom.png" width="200" alt=""><br>Roboto Condensed Bold, білі хвилини, дата «НД 06.12»</td>
+<td align="center" valign="top" width="220"><img src="img/look-custom.png" width="200" alt=""><br>Roboto Condensed Bold, білі хвилини, дата «SUN 06.12»</td>
 <td align="center" valign="top" width="220"><img src="img/look-purple.png" width="200" alt=""><br>Swiss 721 Bold, приглушені хвилини, без нуля на початку, дата «06.12»</td>
 <td align="center" valign="top" width="220"><img src="img/look-mint.png" width="200" alt=""><br>Roboto Condensed, більший час, сірі хвилини, дата з номером тижня</td>
 </tr>

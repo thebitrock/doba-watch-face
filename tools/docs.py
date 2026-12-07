@@ -38,6 +38,10 @@ T = {
         'Усі налаштування Doba в тому порядку, в якому їх показують застосунок Connect IQ і меню на годиннику: що '
         'робить кожне, його значення та значення за замовчуванням (**жирним**). Пояснення ті самі, що показує '
         'Connect IQ під час вибору значення. Сторінка генерується з `tools/options.json` — таблиці, з якої збирається циферблат.'],
+    'pictures': [
+        'The pictures of the watch face come from the Connect IQ simulator (Epix Pro 47 mm) with sample data.',
+        'Снимки циферблата сделаны в симуляторе Connect IQ (Epix Pro 47 мм) с демонстрационными данными; язык часов на них английский, поэтому дата и единицы написаны по-английски.',
+        'Знімки циферблата зроблено в симуляторі Connect IQ (Epix Pro 47 мм) з демонстраційними даними; мова годинника на них англійська, тому дата й одиниці написані англійською.'],
     'where': ['Where the settings are', 'Где находятся настройки', 'Де розташовані налаштування'],
     'phone': ['On the phone', 'В телефоне', 'У телефоні'],
     'phone_steps': [
@@ -119,8 +123,8 @@ PICTURES = {
     'look': [('default', ('layout', 0)), ('large', ('layout', 1)), ('minimal', ('layout', 2)),
              ('two-charts', ('layout', 3)), ('big-chart', ('layout', 4)), ('three-rows', ('layout', 5))],
     'time': [('look-custom', ['Roboto Condensed Bold, white minutes, date «SUN 06.12»',
-                              'Roboto Condensed Bold, белые минуты, дата «ВС 06.12»',
-                              'Roboto Condensed Bold, білі хвилини, дата «НД 06.12»']),
+                              'Roboto Condensed Bold, белые минуты, дата «SUN 06.12»',
+                              'Roboto Condensed Bold, білі хвилини, дата «SUN 06.12»']),
              ('look-purple', ['Swiss 721 Bold, dimmed minutes, no leading zero, date «06.12»',
                               'Swiss 721 Bold, приглушённые минуты, без ведущего нуля, дата «06.12»',
                               'Swiss 721 Bold, приглушені хвилини, без нуля на початку, дата «06.12»']),
@@ -195,7 +199,7 @@ def settings_guide(spec, lang):
             return by_key[{'layout': 'layout', 'preset': 'preset', 'aod': 'aod'}[c[0]]]['values'][c[1]][lang]
         return c[lang]
 
-    out = [f"# {tr('title')}", '', tr('back'), '', tr('intro'), '']
+    out = [f"# {tr('title')}", '', tr('back'), '', tr('intro'), '', tr('pictures'), '']
 
     out += [f"## {tr('where')}", '', f"### {tr('phone')}", '']
     out += [f'{n}. {step}' for n, step in enumerate(tr('phone_steps'), 1)]

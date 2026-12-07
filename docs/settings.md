@@ -4,6 +4,8 @@
 
 Every setting of Doba, in the order the Connect IQ app and the on-watch menu show them: what it does, its values and the default (in **bold**). The explanations are the same ones the Connect IQ app shows when you pick a value from a list. This page is generated from `tools/options.json`, the table the watch face is built from.
 
+The pictures of the watch face come from the Connect IQ simulator (Epix Pro 47 mm) with sample data.
+
 ## Where the settings are
 
 ### On the phone

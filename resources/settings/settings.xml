@@ -47,6 +47,8 @@
                 <listEntry value="3">@Strings.V_layout_3</listEntry>
                 <listEntry value="4">@Strings.V_layout_4</listEntry>
                 <listEntry value="5">@Strings.V_layout_5</listEntry>
+                <listEntry value="6">@Strings.V_layout_6</listEntry>
+                <listEntry value="7">@Strings.V_layout_7</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.topRow" title="@Strings.T_topRow" prompt="@Strings.P_topRow">
@@ -78,6 +80,10 @@
                 <listEntry value="1">@Strings.V_timeFont_1</listEntry>
                 <listEntry value="2">@Strings.V_timeFont_2</listEntry>
                 <listEntry value="3">@Strings.V_timeFont_3</listEntry>
+                <listEntry value="4">@Strings.V_timeFont_4</listEntry>
+                <listEntry value="5">@Strings.V_timeFont_5</listEntry>
+                <listEntry value="6">@Strings.V_timeFont_6</listEntry>
+                <listEntry value="7">@Strings.V_timeFont_7</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.timeSize" title="@Strings.T_timeSize" prompt="@Strings.P_timeSize">

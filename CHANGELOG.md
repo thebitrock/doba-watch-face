@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0 (2026-12-07)
+
+- Two new layouts. "Three rows and a chart" puts nine fields above a low chart; "Two rows and two charts" puts two favourite charts side by side under six fields. Both have a smaller time, and at most three status icons beside it.
+- Four more typefaces for the time: Swiss 721, Noto Sans, Pridi and Sakkal Majalla Bold. Each is sized and placed so that its digits match the others. The data text stays in Roboto Condensed: it is the only typeface on the watch with a complete Cyrillic set (Swiss 721 and Pridi have none, Noto Sans lacks the Ukrainian і, ї, є, ґ).
+- A larger time, or a tall typeface, now also shrinks when its digits would come too close to the first row of fields. How many status icons stand beside the time follows from the room between the date and that row.
+- On a phone set to Ukrainian the Connect IQ app shows the settings in English, a limit of Garmin's store (their bug CIQQA-4192). The guides say so, and the Ukrainian settings guide gives both names.
+
 ## 1.4.0 (2026-12-07)
 
 - A richer face out of the box. A first install now starts with amber hours and white minutes (the amber of the daylight arc), the rows by the arcs following their curve, the whole face dimmed in always-on, and the battery saver set to "Below 15%". Layout, fields, charts and arcs stay as they were: heart rate, Body Battery and stress above distance, steps and calories, a heart rate chart, daylight on the top arc and steps on the bottom one.

@@ -81,6 +81,10 @@ class DobaView extends WatchUi.WatchFace {
     var mMono = false;         // icons, arcs and chart in the theme color
     var mTimeFace = "BionicBold";
     var mTimeScale = 1.0;      // of the layout's time size
+    var mMaxStatus = 4;        // status icons that fit between the date and the first row of fields
+    var mTimeGrow = 1.0;       // what the typeface needs to look as large as the others
+    var mTimeDy = 0.0;         // and to sit at the same height, in font heights
+    var mTimeHalf = 0.255;     // half the height of its digits, in font heights
     var mMinuteColor = 0;      // minutes: 0 as the hours, 1 white, 2 grey, 3 the theme colour dimmed
     var mLeadingZero = true;   // 09:05 rather than 9:05 on a 24 h clock
     var mDateFormat = 0;       // 0 SUN 6 DEC, 1 06.12, 2 SUN 06.12, 3 SUN 6 DEC W49
@@ -91,7 +95,7 @@ class DobaView extends WatchUi.WatchFace {
     var mArcPen = ARC_PEN;     // thickness of the edge arcs, as a fraction of the screen
     var mArcSegments = false;  // arcs cut into segments
     var mCurved = false;       // the top row and the device row follow their arcs
-    var mPreset = 0;           // 0 full, 1 large fields, 2 minimal, 3 two charts, 4 big chart, 5 three rows
+    var mPreset = 0;           // 0 full, 1 large fields, 2 minimal, 3 two charts, 4 big chart, 5 three rows, 6 three rows + chart, 7 two rows + two charts
     var mSeconds = true;
     var mAod = 0;              // always-on shows: 0 time and date, 1 also the first row of fields,
                                // 2 time only, 3 the whole face dimmed, 4 nothing
@@ -161,7 +165,12 @@ class DobaView extends WatchUi.WatchFace {
         mThemeColor = theme == 12 ? Config.customColor()
             : [0xFFFFFF, 0x4FD8FF, 0xFFC24A, 0x5DE08A, 0xFF5A4D, 0xFF8A3D, 0xFF6FB5, 0xB18CFF, 0x5B9DFF, 0x7DE8C8,
                0xFFE14A, 0xC9CED6][theme];
-        mTimeFace = ["BionicBold", "RobotoCondensedBold", "Swiss721Bold", "RobotoCondensedRegular"][Config.get(Opt.TIME_FONT)];
+        var face = Config.get(Opt.TIME_FONT);
+        mTimeFace = ["BionicBold", "RobotoCondensedBold", "Swiss721Bold", "RobotoCondensedRegular", "Swiss721Regular",
+                     "NotoSansSCMedium", "PridiRegularGarmin", "SakkalMajallaBold"][face];
+        mTimeGrow = face == 7 ? 1.2 : 1.0;      // Sakkal Majalla's digits are small for their size
+        mTimeDy = face == 6 ? -0.055 : 0.0;     // Pridi's sit low in their line
+        mTimeHalf = [0.255, 0.29, 0.27, 0.29, 0.265, 0.28, 0.26, 0.2][face];
         mTimeScale = [1.0, 0.86, 1.1][Config.get(Opt.TIME_SIZE)];
         mMinuteColor = Config.get(Opt.MINUTE_COLOR);
         mLeadingZero = Config.get(Opt.LEADING_ZERO) == 1;
@@ -271,7 +280,26 @@ class DobaView extends WatchUi.WatchFace {
             mYTime = 0.405;
             timeSize = 0.36;
             mRowY = [0.59, 0.675, 0.76];
+        } else if (mPreset == 6) {
+            // Three rows and a chart: nine fields above a low chart, under a smaller time.
+            mYTime = 0.385;
+            timeSize = 0.33;
+            mRowY = [0.53, 0.608, 0.686];
+            mYChart = 0.732;
+            mChartH = 0.078;
+        } else if (mPreset == 7) {
+            // Two rows and two charts: six fields, then two charts side by side.
+            mYTime = 0.385;
+            timeSize = 0.33;
+            mRowY = [0.53, 0.612];
+            mChartCount = 2;
+            mYChart = 0.72;
+            mChartH = 0.083;
         }
+
+        // A column of four status icons is 0.235 of the screen tall: where the first row of
+        // fields comes closer to the time than that allows, three are shown.
+        mMaxStatus = mYTime + 0.118 <= mRowY[0] - mIconR - 0.012 ? 4 : 3;
 
         // Thicker arcs take room from the rows next to them: those move in by as much.
         if (mArcPen > ARC_PEN) {
@@ -295,7 +323,13 @@ class DobaView extends WatchUi.WatchFace {
         if (mTimeScale > 1.0 || !mTimeFace.equals("BionicBold")) {
             beside += mS * 0.02;
         }
-        mTimeH = mS * timeSize * mTimeScale;
+        mTimeH = mS * timeSize * mTimeScale * mTimeGrow;
+        // Its digits keep their distance from the first row of fields: the dense layouts have
+        // no room for a larger time, or for the tallest typefaces at full size.
+        var room = mS * (mRowY[0] - valueSize * 0.36 - 0.018 - mYTime);
+        if (mTimeH * mTimeHalf > room) {
+            mTimeH = room / mTimeHalf;
+        }
         for (var i = 0; i < 10; i++) {
             mFontTime = vectorFont(mTimeFace, mTimeH, Graphics.FONT_NUMBER_THAI_HOT);
             if (dc.getTextWidthInPixels("00:00", mFontTime) / 2 + beside <= safeHalf(mS * mYTime, mTimeH * 0.3)) {
@@ -508,7 +542,7 @@ class DobaView extends WatchUi.WatchFace {
             return;
         }
         dc.setColor(mTint, T);
-        dc.drawText(mCx + shift, mS * mYTime + shift, mFontTime, timeStr, CENTER);
+        dc.drawText(mCx + shift, mS * mYTime + shift + mTimeH * mTimeDy, mFontTime, timeStr, CENTER);
         if (mAod != 2) {
             dc.setColor(C_AOD_DIM, T);
             dc.drawText(mCx + shift, mS * mYDate + shift, mFontText, dateStr, CENTER);
@@ -844,6 +878,11 @@ class DobaView extends WatchUi.WatchFace {
         var labels = [];
         if (mChartLabels == 0) {
             labels = [[chart.hi, y0 + h * 0.22, mFontTiny, C_TEXT], [chart.lo, y0 + h * 0.80, mFontTiny, C_DIM]];
+            if (mChartH < CHART_H) {
+                // a low chart: the two labels keep their distance and reach past its edges
+                labels[0][1] = y0 + h / 2 - mS * 0.027;
+                labels[1][1] = y0 + h / 2 + mS * 0.027;
+            }
         } else if (mChartLabels == 1) {
             labels = [[chart.cur, y0 + h / 2, mFontText, WHITE]];
         }
@@ -1123,17 +1162,18 @@ class DobaView extends WatchUi.WatchFace {
     function drawTime(dc, timeStr) {
         var d = mD;
         var y = mS * mYTime + mOy;
+        var yDigits = y + mTimeH * mTimeDy;
         var timeW = dc.getTextWidthInPixels(timeStr, mFontTime);
         dc.setColor(mTint, T);
         if (mMinuteColor == 0) {
-            dc.drawText(mCx, y, mFontTime, timeStr, CENTER);
+            dc.drawText(mCx, yDigits, mFontTime, timeStr, CENTER);
         } else {
             // hours, then the colon and minutes in their own colour, as one centered group
             var colon = timeStr.find(":");
             var hours = timeStr.substring(0, colon);
-            dc.drawText(mCx - timeW / 2, y, mFontTime, hours, LEFT);
+            dc.drawText(mCx - timeW / 2, yDigits, mFontTime, hours, LEFT);
             dc.setColor(mMinuteColor == 1 ? WHITE : (mMinuteColor == 2 ? C_DIM : Fields.dim(mTint)), T);
-            dc.drawText(mCx - timeW / 2 + dc.getTextWidthInPixels(hours, mFontTime), y, mFontTime,
+            dc.drawText(mCx - timeW / 2 + dc.getTextWidthInPixels(hours, mFontTime), yDigits, mFontTime,
                         timeStr.substring(colon, timeStr.length()), LEFT);
         }
         var half = timeW / 2 + mS * 0.012;
@@ -1163,7 +1203,7 @@ class DobaView extends WatchUi.WatchFace {
         if (mStatus[6] && d.charging) {
             icons.add([Icons.BOLT, C_BLUE]);
         }
-        var count = icons.size() < 4 ? icons.size() : 4;
+        var count = icons.size() < mMaxStatus ? icons.size() : mMaxStatus;
         var r = mS * 0.024;
         var step = r * 2.6;
         var top = y - (count - 1) * step / 2;

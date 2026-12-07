@@ -69,7 +69,7 @@ module Opt {
     const DEFAULTS = [0, 2, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 2, 4, 3, 5, 6, 7, 9, 1, 0, 12, 0, 0, 0, 0, 1, 0, 1, 3, 1, 0, 0, 0, 0, 3, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0];
 
     // Number of values of each option; 0 marks a boolean.
-    const SIZES = [6, 13, 2, 6, 5, 5, 0, 4, 3, 4, 0, 4, 33, 33, 33, 33, 33, 33, 33, 33, 33, 0, 0, 27, 7, 8, 2, 3, 2, 14, 14, 14, 4, 3, 3, 3, 4, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 3];
+    const SIZES = [6, 13, 2, 8, 5, 5, 0, 8, 3, 4, 0, 4, 33, 33, 33, 33, 33, 33, 33, 33, 33, 0, 0, 27, 7, 8, 2, 3, 2, 14, 14, 14, 4, 3, 3, 3, 4, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 3];
 
     function title(key) {
         return [Rez.Strings.T_preset, Rez.Strings.T_theme, Rez.Strings.T_icons, Rez.Strings.T_layout,
@@ -103,7 +103,7 @@ module Opt {
                 return [Rez.Strings.V_icons_0, Rez.Strings.V_icons_1];
             case LAYOUT:
                 return [Rez.Strings.V_layout_0, Rez.Strings.V_layout_1, Rez.Strings.V_layout_2, Rez.Strings.V_layout_3,
-                        Rez.Strings.V_layout_4, Rez.Strings.V_layout_5];
+                        Rez.Strings.V_layout_4, Rez.Strings.V_layout_5, Rez.Strings.V_layout_6, Rez.Strings.V_layout_7];
             case TOP_ROW:
                 return [Rez.Strings.V_topRow_0, Rez.Strings.V_topRow_1, Rez.Strings.V_topRow_2, Rez.Strings.V_topRow_3,
                         Rez.Strings.V_topRow_4];
@@ -112,7 +112,8 @@ module Opt {
                         Rez.Strings.V_weatherExtra_3, Rez.Strings.V_weatherExtra_4];
             case TIME_FONT:
                 return [Rez.Strings.V_timeFont_0, Rez.Strings.V_timeFont_1, Rez.Strings.V_timeFont_2,
-                        Rez.Strings.V_timeFont_3];
+                        Rez.Strings.V_timeFont_3, Rez.Strings.V_timeFont_4, Rez.Strings.V_timeFont_5,
+                        Rez.Strings.V_timeFont_6, Rez.Strings.V_timeFont_7];
             case TIME_SIZE:
                 return [Rez.Strings.V_timeSize_0, Rez.Strings.V_timeSize_1, Rez.Strings.V_timeSize_2];
             case MINUTE_COLOR:

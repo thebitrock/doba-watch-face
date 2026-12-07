@@ -121,7 +121,8 @@ PICTURES = {
     'presets': [('default', ('preset', 1)), ('preset-health', ('preset', 2)), ('preset-active', ('preset', 3)),
                 ('preset-minimal', ('preset', 4))],
     'look': [('default', ('layout', 0)), ('large', ('layout', 1)), ('minimal', ('layout', 2)),
-             ('two-charts', ('layout', 3)), ('big-chart', ('layout', 4)), ('three-rows', ('layout', 5))],
+             ('two-charts', ('layout', 3)), ('big-chart', ('layout', 4)), ('three-rows', ('layout', 5)),
+             ('rows-chart', ('layout', 6)), ('pair-rows', ('layout', 7))],
     'time': [('look-custom', ['Roboto Condensed Bold, white minutes, date «SUN 06.12»',
                               'Roboto Condensed Bold, белые минуты, дата «SUN 06.12»',
                               'Roboto Condensed Bold, білі хвилини, дата «SUN 06.12»']),
@@ -130,7 +131,11 @@ PICTURES = {
                               'Swiss 721 Bold, приглушені хвилини, без нуля на початку, дата «06.12»']),
              ('look-mint', ['Roboto Condensed, larger time, grey minutes, date with the week number',
                             'Roboto Condensed, крупное время, серые минуты, дата с номером недели',
-                            'Roboto Condensed, більший час, сірі хвилини, дата з номером тижня'])],
+                            'Roboto Condensed, більший час, сірі хвилини, дата з номером тижня']),
+             ('look-classic', ['Swiss 721', 'Swiss 721', 'Swiss 721']),
+             ('look-round', ['Noto Sans', 'Noto Sans', 'Noto Sans']),
+             ('look-slab', ['Pridi', 'Pridi', 'Pridi']),
+             ('look-serif', ['Sakkal Majalla Bold', 'Sakkal Majalla Bold', 'Sakkal Majalla Bold'])],
     'slots': [('three-rows', ['Nine fields: fields 1–3 in row 1, 4–6 in row 2, 7–9 in row 3',
                               'Девять полей: 1–3 в первом ряду, 4–6 во втором, 7–9 в третьем',
                               'Дев\'ять полів: 1–3 у першому ряду, 4–6 у другому, 7–9 у третьому']),
@@ -308,8 +313,8 @@ def anatomy(out):
 def hero(out):
     """1440x720 banner: five faces, the name and what is inside."""
     faces = []   # the outer faces first: each one tucks under its inner neighbour
-    for name, diameter, dx in (('three-rows', 190, -590), ('night', 190, 590), ('two-charts', 290, -360),
-                               ('big-chart', 290, 360), ('default', 420, 0)):
+    for name, diameter, dx in (('big-chart', 190, -590), ('night', 190, 590), ('pair-rows', 290, -360),
+                               ('rows-chart', 290, 360), ('default', 420, 0)):
         faces += [*watch(name, diameter), '-gravity', 'center', '-geometry', f'{dx:+d}+28', '-compose', 'over',
                   '-composite']
     magick('-size', '1440x720', 'xc:#0e0e10', *faces,
@@ -318,7 +323,7 @@ def hero(out):
            '-font', FONT_TEXT, '-fill', '#a8a8ad', '-pointsize', '27', '-annotate', '+0+98',
            'Data-dense, deeply configurable watch face for Garmin Epix Pro (Gen 2)',
            '-gravity', 'south', '-fill', '#8c8c92', '-pointsize', '23', '-annotate', '+0+30',
-           '6 layouts  ·  33 data fields  ·  13 charts  ·  12 themes  ·  always-on  ·  night mode',
+           '8 layouts  ·  33 data fields  ·  13 charts  ·  12 themes  ·  always-on  ·  night mode',
            '-strip', out)
 
 
@@ -347,7 +352,7 @@ def main():
         os.makedirs(STORE, exist_ok=True)
         hero(os.path.join(STORE, 'hero-1440x720.png'))
         cover(os.path.join(STORE, 'cover-500.png'))
-        for i, name in enumerate(['default', 'two-charts', 'big-chart', 'three-rows', 'night'], 1):
+        for i, name in enumerate(['default', 'rows-chart', 'pair-rows', 'big-chart', 'night'], 1):
             store_shot(name, os.path.join(STORE, f'screen-{i}-{name}.png'))
         print(f'{len(names)} pictures, anatomy, hero, store images')
     for suffix, lang in LANGS:

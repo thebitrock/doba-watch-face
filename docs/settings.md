@@ -84,6 +84,8 @@ Colours and the overall arrangement of the face.
 <tr>
 <td align="center" valign="top" width="220"><img src="img/big-chart.png" width="200" alt=""><br>Big chart</td>
 <td align="center" valign="top" width="220"><img src="img/three-rows.png" width="200" alt=""><br>Three rows</td>
+<td align="center" valign="top" width="220"><img src="img/rows-chart.png" width="200" alt=""><br>Three rows and a chart</td>
+<td align="center" valign="top" width="220"><img src="img/pair-rows.png" width="200" alt=""><br>Two rows and two charts</td>
 </tr>
 </table>
 
@@ -107,9 +109,9 @@ Values: **Coloured** · Theme colour
 
 #### Layout
 
-How many fields and charts are on the face. Full: 6 fields and a chart. Large fields: 6 big fields. Minimal: a big time and 3 fields. Two charts, Big chart: 3 fields and charts. Three rows: 9 fields.
+How many fields and charts are on the face. Full: 6 fields and a chart. Large fields: 6 big fields. Minimal: a big time and 3 fields. Two charts, Big chart: 3 fields and charts. Three rows: 9 fields. Three rows and a chart, Two rows and two charts: the fullest, with a smaller time.
 
-Values: **Full** · Large fields · Minimal · Two charts · Big chart · Three rows
+Values: **Full** · Large fields · Minimal · Two charts · Big chart · Three rows · Three rows and a chart · Two rows and two charts
 
 #### Top row (under the top arc)
 
@@ -133,6 +135,12 @@ How the time and the date are written.
 <td align="center" valign="top" width="220"><img src="img/look-custom.png" width="200" alt=""><br>Roboto Condensed Bold, white minutes, date «SUN 06.12»</td>
 <td align="center" valign="top" width="220"><img src="img/look-purple.png" width="200" alt=""><br>Swiss 721 Bold, dimmed minutes, no leading zero, date «06.12»</td>
 <td align="center" valign="top" width="220"><img src="img/look-mint.png" width="200" alt=""><br>Roboto Condensed, larger time, grey minutes, date with the week number</td>
+<td align="center" valign="top" width="220"><img src="img/look-classic.png" width="200" alt=""><br>Swiss 721</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="220"><img src="img/look-round.png" width="200" alt=""><br>Noto Sans</td>
+<td align="center" valign="top" width="220"><img src="img/look-slab.png" width="200" alt=""><br>Pridi</td>
+<td align="center" valign="top" width="220"><img src="img/look-serif.png" width="200" alt=""><br>Sakkal Majalla Bold</td>
 </tr>
 </table>
 
@@ -144,9 +152,9 @@ Values: **on** · off
 
 #### Time typeface
 
-The typeface of the big time digits.
+The typeface of the big time digits: bold and squared (Bionic), narrow (Roboto Condensed), classic (Swiss 721), round (Noto Sans), slab (Pridi) or with serifs (Sakkal Majalla).
 
-Values: **Bionic Bold** · Roboto Condensed Bold · Swiss 721 Bold · Roboto Condensed
+Values: **Bionic Bold** · Roboto Condensed Bold · Swiss 721 Bold · Roboto Condensed · Swiss 721 · Noto Sans · Pridi · Sakkal Majalla Bold
 
 #### Time size
 

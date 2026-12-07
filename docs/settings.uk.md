@@ -86,6 +86,8 @@
 <tr>
 <td align="center" valign="top" width="220"><img src="img/big-chart.png" width="200" alt=""><br>Великий графік</td>
 <td align="center" valign="top" width="220"><img src="img/three-rows.png" width="200" alt=""><br>Три рядки</td>
+<td align="center" valign="top" width="220"><img src="img/rows-chart.png" width="200" alt=""><br>Три рядки й графік</td>
+<td align="center" valign="top" width="220"><img src="img/pair-rows.png" width="200" alt=""><br>Два рядки й два графіки</td>
 </tr>
 </table>
 
@@ -109,9 +111,9 @@
 
 #### Розкладка (Layout)
 
-Скільки полів і графіків на циферблаті. Повна: 6 полів і графік. Великі поля: 6 великих полів. Мінімал: великий час і 3 поля. Два графіки, Великий графік: 3 поля і графіки. Три рядки: 9 полів.
+Скільки полів і графіків на циферблаті. Повна: 6 полів і графік. Великі поля: 6 великих полів. Мінімал: великий час і 3 поля. Два графіки, Великий графік: 3 поля і графіки. Три рядки: 9 полів. Три рядки й графік, Два рядки й два графіки: найнасиченіші, час у них менший.
 
-Значення: **Повна (Full)** · Великі поля (Large fields) · Мінімал (Minimal) · Два графіки (Two charts) · Великий графік (Big chart) · Три рядки (Three rows)
+Значення: **Повна (Full)** · Великі поля (Large fields) · Мінімал (Minimal) · Два графіки (Two charts) · Великий графік (Big chart) · Три рядки (Three rows) · Три рядки й графік (Three rows and a chart) · Два рядки й два графіки (Two rows and two charts)
 
 #### Верхній рядок (під верхньою дугою) (Top row (under the top arc))
 
@@ -135,6 +137,12 @@
 <td align="center" valign="top" width="220"><img src="img/look-custom.png" width="200" alt=""><br>Roboto Condensed Bold, білі хвилини, дата «SUN 06.12»</td>
 <td align="center" valign="top" width="220"><img src="img/look-purple.png" width="200" alt=""><br>Swiss 721 Bold, приглушені хвилини, без нуля на початку, дата «06.12»</td>
 <td align="center" valign="top" width="220"><img src="img/look-mint.png" width="200" alt=""><br>Roboto Condensed, більший час, сірі хвилини, дата з номером тижня</td>
+<td align="center" valign="top" width="220"><img src="img/look-classic.png" width="200" alt=""><br>Swiss 721</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="220"><img src="img/look-round.png" width="200" alt=""><br>Noto Sans</td>
+<td align="center" valign="top" width="220"><img src="img/look-slab.png" width="200" alt=""><br>Pridi</td>
+<td align="center" valign="top" width="220"><img src="img/look-serif.png" width="200" alt=""><br>Sakkal Majalla Bold</td>
 </tr>
 </table>
 
@@ -146,9 +154,9 @@
 
 #### Шрифт часу (Time typeface)
 
-Шрифт великих цифр часу.
+Шрифт великих цифр часу: жирний квадратний (Bionic), вузький (Roboto Condensed), класичний (Swiss 721), округлий (Noto Sans), брусковий (Pridi) або із засічками (Sakkal Majalla).
 
-Значення: **Bionic Bold (Bionic Bold)** · Roboto Condensed Bold (Roboto Condensed Bold) · Swiss 721 Bold (Swiss 721 Bold) · Roboto Condensed (Roboto Condensed)
+Значення: **Bionic Bold (Bionic Bold)** · Roboto Condensed Bold (Roboto Condensed Bold) · Swiss 721 Bold (Swiss 721 Bold) · Roboto Condensed (Roboto Condensed) · Swiss 721 (Swiss 721) · Noto Sans (Noto Sans) · Pridi (Pridi) · Sakkal Majalla Bold (Sakkal Majalla Bold)
 
 #### Розмір часу (Time size)
 

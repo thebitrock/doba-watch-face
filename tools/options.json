@@ -208,12 +208,14 @@
             ["Minimal", "Минимал", "Мінімал"],
             ["Two charts", "Два графика", "Два графіки"],
             ["Big chart", "Большой график", "Великий графік"],
-            ["Three rows", "Три строки", "Три рядки"]
+            ["Three rows", "Три строки", "Три рядки"],
+            ["Three rows and a chart", "Три строки и график", "Три рядки й графік"],
+            ["Two rows and two charts", "Две строки и два графика", "Два рядки й два графіки"]
           ],
           "hint": [
-            "How many fields and charts are on the face. Full: 6 fields and a chart. Large fields: 6 big fields. Minimal: a big time and 3 fields. Two charts, Big chart: 3 fields and charts. Three rows: 9 fields.",
-            "Сколько полей и графиков на циферблате. Полная: 6 полей и график. Крупные поля: 6 крупных полей. Минимал: крупное время и 3 поля. Два графика, Большой график: 3 поля и графики. Три строки: 9 полей.",
-            "Скільки полів і графіків на циферблаті. Повна: 6 полів і графік. Великі поля: 6 великих полів. Мінімал: великий час і 3 поля. Два графіки, Великий графік: 3 поля і графіки. Три рядки: 9 полів."
+            "How many fields and charts are on the face. Full: 6 fields and a chart. Large fields: 6 big fields. Minimal: a big time and 3 fields. Two charts, Big chart: 3 fields and charts. Three rows: 9 fields. Three rows and a chart, Two rows and two charts: the fullest, with a smaller time.",
+            "Сколько полей и графиков на циферблате. Полная: 6 полей и график. Крупные поля: 6 крупных полей. Минимал: крупное время и 3 поля. Два графика, Большой график: 3 поля и графики. Три строки: 9 полей. Три строки и график, Две строки и два графика: самые насыщенные, время в них меньше.",
+            "Скільки полів і графіків на циферблаті. Повна: 6 полів і графік. Великі поля: 6 великих полів. Мінімал: великий час і 3 поля. Два графіки, Великий графік: 3 поля і графіки. Три рядки: 9 полів. Три рядки й графік, Два рядки й два графіки: найнасиченіші, час у них менший."
           ]
         },
         {
@@ -276,9 +278,13 @@
             ["Bionic Bold", "Bionic Bold", "Bionic Bold"],
             ["Roboto Condensed Bold", "Roboto Condensed Bold", "Roboto Condensed Bold"],
             ["Swiss 721 Bold", "Swiss 721 Bold", "Swiss 721 Bold"],
-            ["Roboto Condensed", "Roboto Condensed", "Roboto Condensed"]
+            ["Roboto Condensed", "Roboto Condensed", "Roboto Condensed"],
+            ["Swiss 721", "Swiss 721", "Swiss 721"],
+            ["Noto Sans", "Noto Sans", "Noto Sans"],
+            ["Pridi", "Pridi", "Pridi"],
+            ["Sakkal Majalla Bold", "Sakkal Majalla Bold", "Sakkal Majalla Bold"]
           ],
-          "hint": ["The typeface of the big time digits.", "Шрифт крупных цифр времени.", "Шрифт великих цифр часу."]
+          "hint": ["The typeface of the big time digits: bold and squared (Bionic), narrow (Roboto Condensed), classic (Swiss 721), round (Noto Sans), slab (Pridi) or with serifs (Sakkal Majalla).", "Шрифт крупных цифр времени: жирный квадратный (Bionic), узкий (Roboto Condensed), классический (Swiss 721), округлый (Noto Sans), брусковый (Pridi) или с засечками (Sakkal Majalla).", "Шрифт великих цифр часу: жирний квадратний (Bionic), вузький (Roboto Condensed), класичний (Swiss 721), округлий (Noto Sans), брусковий (Pridi) або із засічками (Sakkal Majalla)."]
         },
         {
           "key": "timeSize",

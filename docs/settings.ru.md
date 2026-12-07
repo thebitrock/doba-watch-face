@@ -84,6 +84,8 @@
 <tr>
 <td align="center" valign="top" width="220"><img src="img/big-chart.png" width="200" alt=""><br>Большой график</td>
 <td align="center" valign="top" width="220"><img src="img/three-rows.png" width="200" alt=""><br>Три строки</td>
+<td align="center" valign="top" width="220"><img src="img/rows-chart.png" width="200" alt=""><br>Три строки и график</td>
+<td align="center" valign="top" width="220"><img src="img/pair-rows.png" width="200" alt=""><br>Две строки и два графика</td>
 </tr>
 </table>
 
@@ -107,9 +109,9 @@
 
 #### Раскладка
 
-Сколько полей и графиков на циферблате. Полная: 6 полей и график. Крупные поля: 6 крупных полей. Минимал: крупное время и 3 поля. Два графика, Большой график: 3 поля и графики. Три строки: 9 полей.
+Сколько полей и графиков на циферблате. Полная: 6 полей и график. Крупные поля: 6 крупных полей. Минимал: крупное время и 3 поля. Два графика, Большой график: 3 поля и графики. Три строки: 9 полей. Три строки и график, Две строки и два графика: самые насыщенные, время в них меньше.
 
-Значения: **Полная** · Крупные поля · Минимал · Два графика · Большой график · Три строки
+Значения: **Полная** · Крупные поля · Минимал · Два графика · Большой график · Три строки · Три строки и график · Две строки и два графика
 
 #### Верхняя строка (под верхней дугой)
 
@@ -133,6 +135,12 @@
 <td align="center" valign="top" width="220"><img src="img/look-custom.png" width="200" alt=""><br>Roboto Condensed Bold, белые минуты, дата «SUN 06.12»</td>
 <td align="center" valign="top" width="220"><img src="img/look-purple.png" width="200" alt=""><br>Swiss 721 Bold, приглушённые минуты, без ведущего нуля, дата «06.12»</td>
 <td align="center" valign="top" width="220"><img src="img/look-mint.png" width="200" alt=""><br>Roboto Condensed, крупное время, серые минуты, дата с номером недели</td>
+<td align="center" valign="top" width="220"><img src="img/look-classic.png" width="200" alt=""><br>Swiss 721</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="220"><img src="img/look-round.png" width="200" alt=""><br>Noto Sans</td>
+<td align="center" valign="top" width="220"><img src="img/look-slab.png" width="200" alt=""><br>Pridi</td>
+<td align="center" valign="top" width="220"><img src="img/look-serif.png" width="200" alt=""><br>Sakkal Majalla Bold</td>
 </tr>
 </table>
 
@@ -144,9 +152,9 @@
 
 #### Шрифт времени
 
-Шрифт крупных цифр времени.
+Шрифт крупных цифр времени: жирный квадратный (Bionic), узкий (Roboto Condensed), классический (Swiss 721), округлый (Noto Sans), брусковый (Pridi) или с засечками (Sakkal Majalla).
 
-Значения: **Bionic Bold** · Roboto Condensed Bold · Swiss 721 Bold · Roboto Condensed
+Значения: **Bionic Bold** · Roboto Condensed Bold · Swiss 721 Bold · Roboto Condensed · Swiss 721 · Noto Sans · Pridi · Sakkal Majalla Bold
 
 #### Размер времени
 

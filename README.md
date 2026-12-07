@@ -9,7 +9,7 @@ Doba is a data-dense, deeply configurable watch face for the Garmin Epix Pro (Ge
 *Doba* (доба) is Ukrainian for a full day and night, which is what the top arc draws.
 
 - **51 settings** in nine groups, in English, Russian and Ukrainian
-- **6 layouts**, from a single row under a big time to nine fields or two charts side by side
+- **8 layouts**, from a single row under a big time to nine fields with a chart or six fields with two charts
 - **33 data fields** and **13 chart metrics**, with three favourite charts you switch by press-and-hold
 - **5 always-on modes**, a red **night mode**, a battery saver and presets
 - **Laid out to the pixel**: nothing touches the arcs, the edge or a neighbour, at any watch size, with any values
@@ -53,6 +53,11 @@ All pictures on this page come from the Connect IQ simulator (Epix Pro 47 mm) wi
 <td align="center"><img src="docs/img/minimal.png" width="250" alt="Minimal layout"><br><b>Minimal</b><br>a bigger time, one row</td>
 </tr>
 <tr>
+<td align="center"><img src="docs/img/rows-chart.png" width="250" alt="Three rows and a chart"><br><b>Three rows and a chart</b><br>nine fields and a chart</td>
+<td align="center"><img src="docs/img/pair-rows.png" width="250" alt="Two rows and two charts"><br><b>Two rows and two charts</b><br>six fields, two charts</td>
+<td align="center"><img src="docs/img/look-serif.png" width="250" alt="Sakkal Majalla Bold for the time"><br><b>Eight time typefaces</b><br>here Sakkal Majalla Bold</td>
+</tr>
+<tr>
 <td align="center"><img src="docs/img/night.png" width="250" alt="Night mode"><br><b>Night mode</b><br>everything in red</td>
 <td align="center"><img src="docs/img/aod-full.png" width="250" alt="Always-on, whole face dimmed"><br><b>Always-on</b><br>the whole face, dimmed</td>
 <td align="center"><img src="docs/img/look-custom.png" width="250" alt="Custom colour, segmented arcs"><br><b>Your own look</b><br>custom colour, segmented arcs</td>
@@ -90,7 +95,7 @@ A sideloaded copy is configured from the on-watch menu only: the phone settings 
 | 4 | Weather | Conditions and temperature, plus one extra: chance of rain, feels like, high and low, or wind. |
 | 5 | Status icons | Only what needs attention: phone disconnected, low battery, Do Not Disturb, sleep mode, alarm, time to move, charging. Each can be switched off. |
 | 6 | Seconds | Shown while the watch is awake. AM or PM appears below on a 12-hour clock. |
-| 7 | Time | Four typefaces, three sizes, a separate colour for the minutes. |
+| 7 | Time | Eight typefaces, three sizes, a separate colour for the minutes. |
 | 8 | Data fields | Three to nine slots, each showing any of 33 metrics. |
 | 9 | Chart | One of your three favourite charts. Press and hold to move to the next. |
 | 10 | Device row | Battery level, days of battery left, unread notifications. |
@@ -122,6 +127,8 @@ A fresh install starts with the Full layout: amber hours and white minutes, rows
 | Two charts | 3 | 2 | Two favourites side by side, each under its own heading. |
 | Big chart | 3 | 1 | One tall chart. |
 | Three rows | 9 | – | A slightly smaller time; the lower rows narrow to follow the round screen. |
+| Three rows and a chart | 9 | 1 | The fullest: a smaller time, a lower chart, at most three status icons. |
+| Two rows and two charts | 6 | 2 | A smaller time; two favourites side by side under six fields. |
 
 Whatever the layout, a row that would not fit shrinks first, then gives up its least important part (units, days of battery, chance of rain), so long values never run into the arcs or each other.
 
@@ -181,7 +188,7 @@ A field shows `--` while the watch has no value for it yet, for example weather 
 
 - **Theme:** twelve colours, or your own as six hex digits (typed on the phone, for example `FF8800`).
 - **Icons:** each in its own colour, or all in the theme colour.
-- **Time:** typeface (Bionic Bold, Roboto Condensed Bold, Swiss 721 Bold, Roboto Condensed), size, colour of the minutes, leading zero, seconds.
+- **Time:** typeface (Bionic Bold, Roboto Condensed Bold, Swiss 721 Bold, Roboto Condensed, Swiss 721, Noto Sans, Pridi, Sakkal Majalla Bold), size, colour of the minutes, leading zero, seconds.
 - **Date:** `SUN 6 DEC`, `06.12`, `SUN 06.12`, or `SUN 6 DEC W49`.
 - **Arcs:** what each shows, solid or segmented, thin, normal or thick.
 - **Rows by the arcs:** the top row and the device row follow the curve of their arcs: the text bends with the arc, the icons stay upright. They can also run straight.

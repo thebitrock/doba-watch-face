@@ -9,6 +9,7 @@ WHAT YOU GET
 • Three favourite charts: press and hold a chart to switch, or let them rotate
 • Charts as bars, a line or a filled line, coloured by heart rate zone or stress level
 • 12 themes plus your own colour, 4 time typefaces, 4 date formats, solid or segmented arcs
+• Rows next to the arcs can follow their curve
 • 5 always-on modes, from the time alone to the whole face dimmed
 • Night mode in red: from sunset to sunrise, during sleep, or with Do Not Disturb
 • Status icons only when something needs attention, a battery saver, presets
@@ -24,7 +25,7 @@ MADE WITH CARE
 SETTINGS
 On the phone: Connect IQ app → your watch → My Watch Faces → Doba → Settings.
 On the watch: hold MENU → Watch Face → Doba → Customize.
-Start with Quick start → Apply a preset, then change what you like. The settings come with short explanations. The full guide with pictures is on GitHub.
+Start with Quick start → Apply a preset, then change what you like. The settings come with short explanations. The settings guide with pictures is on GitHub, in English, Ukrainian and Russian.
 
 PERMISSIONS
 Sensor history: charts, Body Battery, stress, SpO2, pressure, altitude. User profile: heart rate zones, sleep time, VO2 max. Complications: sun times, weekly distance, opening widgets.

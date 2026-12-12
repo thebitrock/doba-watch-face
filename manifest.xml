@@ -59,6 +59,10 @@
             <iq:product id="fr255m"/>
             <iq:product id="fr255s"/>
             <iq:product id="fr255sm"/>
+            <!-- rectangular: the round face in the middle -->
+            <iq:product id="venux1"/>
+            <iq:product id="venusq2"/>
+            <iq:product id="venusq2m"/>
             <!-- MIP -->
             <iq:product id="enduro3"/>
             <iq:product id="enduro4"/>

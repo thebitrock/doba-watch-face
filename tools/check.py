@@ -40,7 +40,8 @@ CLASSES = {'amoled360': 'fr265s', 'amoled390': 'fr170', 'amoled416': 'fenix843mm
            'mip260nobionic': 'fenix8solar47mm', 'mip280': 'fenix7x', 'mip280nobionic': 'enduro3',
            # without scalable Roboto Condensed: the bitmap fonts of source/Fonts.mc
            'bitmap218': 'fr255s', 'bitmap260': 'fr255', 'bitmap360': 'venu2s', 'bitmap390': 'vivoactive5',
-           'bitmap416': 'venu2', 'bitmap454': 'venu3'}
+           'bitmap416': 'venu2', 'bitmap454': 'venu3',
+           'rect320': 'venusq2', 'rect448': 'venux1'}   # rectangular screens
 REPS = list(CLASSES)
 LANGS = {'eng': 4, 'rus': 15, 'ukr': 36}             # position in the simulator's language menu
 
@@ -358,14 +359,15 @@ class Grabber:
         self.proc.wait(timeout=10)
 
 
-def finish(xwd, png, size, loc, arc_scale):
+def finish(xwd, png, loc, arc_scale):
     """Runs in a worker: crops the screen out of the grab and measures it."""
     # with the window parked at (2,40) the screen starts at the device image offset + (4,86)
+    w, h = loc['width'], loc['height']
     subprocess.run(['magick', f'xwd:{xwd}', '-crop',
-                    f"{size + 24}x{size + 24}+{loc['x'] + 4 - 12}+{loc['y'] + 86 - 12}", '+repage', png],
+                    f"{w + 24}x{h + 24}+{loc['x'] + 4 - 12}+{loc['y'] + 86 - 12}", '+repage', png],
                    check=True)
     os.remove(xwd)
-    return measure(png, size, arc_scale)
+    return measure(png, w, arc_scale, h)
 
 
 def run_batch(batch, dev, out_dir, pool, retry=True):
@@ -388,7 +390,6 @@ def run_batch(batch, dev, out_dir, pool, retry=True):
         subprocess.Popen([f'{SDK}/bin/monkeydo', prg, device], stdout=log, stderr=subprocess.STDOUT,
                          start_new_session=True)
     loc = device_file(dev, 'simulator.json')['display']['location']
-    size = loc['width']
     grab = Grabber()
     results = []
     again = []                                 # cases the app had left before their picture was taken
@@ -430,7 +431,7 @@ def run_batch(batch, dev, out_dir, pool, retry=True):
             png = os.path.join(out_dir, f'{ids[k]}.png')
             arc_scale = [1.0, 0.6, 1.5][batch[k]['config'].get('arcWidth', 0)]
             results.append({'id': ids[k], 'png': png, 'mem': int(used) / 1024, 'aod': bool(batch[k].get('aod')),
-                            'measure': pool.submit(finish, xwd, png, size, loc, arc_scale)})
+                            'measure': pool.submit(finish, xwd, png, loc, arc_scale)})
         k += 1
         deadline = time.time() + 30
     grab.close()
@@ -446,13 +447,16 @@ def run_batch(batch, dev, out_dir, pool, retry=True):
     return sorted(results, key=lambda r: order[r['id']])
 
 
-def measure(png, size, arc_scale=1.0):
+def measure(png, size, arc_scale=1.0, height=None):
     """Smallest distance (px) from content to an arc and to the screen edge, the mean luminance
     inside the screen as a percentage (what the always-on budget limits), and where the point
     closest to an arc is."""
     raw = subprocess.run(['magick', png, '-depth', '8', 'rgb:-'], capture_output=True, check=True).stdout
     side = size + 24
+    # a rectangular screen shows the round face in its middle: measure against that circle
+    height = height or size
     c = 12 + size / 2
+    cy = 12 + height / 2
     radius = size / 2
     pen = size * 0.02 * arc_scale
     arc_r = radius - pen / 2 - 1
@@ -461,8 +465,8 @@ def measure(png, size, arc_scale=1.0):
     min_arc = min_edge = 999.0
     luma = 0.0
     at = None
-    for y in range(side):
-        dy = y - c
+    for y in range(height + 24):
+        dy = y - cy
         for x in range(side):
             i = (y * side + x) * 3
             r, g, b = raw[i], raw[i + 1], raw[i + 2]

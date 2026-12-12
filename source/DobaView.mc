@@ -137,7 +137,8 @@ class DobaView extends WatchUi.WatchFace {
     var mYChart = 0.74;        // chart top edge
     var mYDevice = 0.885;
     var mRowY = [0.60, 0.69];
-    var mOy = 0;               // burn-in nudge of the rows, px (the same nudge moves mCx)
+    var mY0 = 0;               // top of the round face on a screen taller than it is wide, px
+    var mOy = 0;               // mY0, plus the burn-in nudge while always-on draws the rows
     var mIconR = 0.03;         // icon half-size in the data rows
     var mTimeH = 100;
     var mFontTime = Graphics.FONT_NUMBER_THAI_HOT;
@@ -233,6 +234,9 @@ class DobaView extends WatchUi.WatchFace {
         mDirty = false;
         mS = dc.getWidth();
         mCx = mS / 2;
+        // A rectangular screen (Venu Sq 2, Venu X1) shows the round face in its middle.
+        mY0 = (dc.getHeight() - mS) / 2;
+        mOy = mY0;
 
         // Full: sun row, two rows of fields, chart.
         mShowSun = mTopRow != 4;
@@ -385,7 +389,7 @@ class DobaView extends WatchUi.WatchFace {
             } else {
                 mFontTime = vectorFont(mTimeFace, mTimeH, Graphics.FONT_NUMBER_THAI_HOT);
             }
-            if (dc.getTextWidthInPixels("00:00", mFontTime) / 2 + beside <= safeHalf(mS * mYTime, mTimeH * 0.3)) {
+            if (dc.getTextWidthInPixels("00:00", mFontTime) / 2 + beside <= safeHalf(mY0 + mS * mYTime, mTimeH * 0.3)) {
                 break;
             }
             mTimeH = bitmapTime ? mTimeH - 1 : mTimeH * 0.95;
@@ -452,7 +456,7 @@ class DobaView extends WatchUi.WatchFace {
     }
 
     function zone(x1, x2, y, half, action) {
-        return [mCx + x1 * mS, (y - half) * mS, mCx + x2 * mS, (y + half) * mS, action];
+        return [mCx + x1 * mS, mY0 + (y - half) * mS, mCx + x2 * mS, mY0 + (y + half) * mS, action];
     }
 
     // Half-width a row centered on yc may use, given its half-height (all in px).
@@ -460,7 +464,7 @@ class DobaView extends WatchUi.WatchFace {
     // between the arcs it runs almost to the screen edge.
     function safeHalf(yc, halfH) {
         var c = mS / 2;
-        var dy = yc - c;
+        var dy = yc - mY0 - c;
         if (dy < 0) {
             dy = -dy;
         }
@@ -618,17 +622,17 @@ class DobaView extends WatchUi.WatchFace {
             // The whole face but the arcs: at the edge they cannot be nudged, and a line that
             // stays put is what burns in.
             mCx += shift;
-            mOy = shift;
+            mOy = mY0 + shift;
             drawFace(dc, timeStr, dateStr, shown, first);
             mCx -= shift;
-            mOy = 0;
+            mOy = mY0;
             return;
         }
         dc.setColor(mTint, T);
-        dc.drawText(mCx + shift, mS * mYTime + shift + mTimeH * mTimeDy, mFontTime, timeStr, CENTER);
+        dc.drawText(mCx + shift, mY0 + mS * mYTime + shift + mTimeH * mTimeDy, mFontTime, timeStr, CENTER);
         if (mAod != 2) {
             dc.setColor(C_AOD_DIM, T);
-            dc.drawText(mCx + shift, mS * mYDate + shift, mFontText, dateStr, CENTER);
+            dc.drawText(mCx + shift, mY0 + mS * mYDate + shift, mFontText, dateStr, CENTER);
         }
         if (mAod == 1) {
             var vals = rowValues(0);
@@ -1029,7 +1033,7 @@ class DobaView extends WatchUi.WatchFace {
             }
             var a = Math.toRadians(dayAngle(d.daySeconds()));
             var mx = mCx + r * Math.cos(a);
-            var my = mCx - r * Math.sin(a);
+            var my = mY0 + mCx - r * Math.sin(a);
             var dot = mS * ARC_PEN;
             dc.setColor(Graphics.COLOR_BLACK, T);
             dc.fillCircle(mx, my, dot * 1.2);
@@ -1098,7 +1102,7 @@ class DobaView extends WatchUi.WatchFace {
         var dir = sweep < 0 ? Graphics.ARC_CLOCKWISE : Graphics.ARC_COUNTER_CLOCKWISE;
         if (!mArcSegments) {
             if (sweep * sign >= 0.5) {   // start == end would draw a full circle
-                dc.drawArc(mCx, mCx, r, dir, start, start + sweep);
+                dc.drawArc(mCx, mY0 + mCx, r, dir, start, start + sweep);
             }
             return;
         }
@@ -1115,7 +1119,7 @@ class DobaView extends WatchUi.WatchFace {
                 b = to;
             }
             if (b - a >= 0.5) {
-                dc.drawArc(mCx, mCx, r, dir, origin + sign * a, origin + sign * b);
+                dc.drawArc(mCx, mY0 + mCx, r, dir, origin + sign * a, origin + sign * b);
             }
         }
     }

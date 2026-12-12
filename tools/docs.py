@@ -118,11 +118,11 @@ T = {
 # The pictures shown under each group: (picture, caption). A caption is a text triple, or
 # ('layout', n) / ('preset', n) / ('aod', n) to take the name of that value from the options.
 PICTURES = {
-    'presets': [('default', ('preset', 1)), ('preset-health', ('preset', 2)), ('preset-active', ('preset', 3)),
+    'presets': [('full', ('preset', 1)), ('preset-health', ('preset', 2)), ('preset-active', ('preset', 3)),
                 ('preset-minimal', ('preset', 4))],
-    'look': [('default', ('layout', 0)), ('large', ('layout', 1)), ('minimal', ('layout', 2)),
+    'look': [('full', ('layout', 0)), ('large', ('layout', 1)), ('minimal', ('layout', 2)),
              ('two-charts', ('layout', 3)), ('big-chart', ('layout', 4)), ('three-rows', ('layout', 5)),
-             ('rows-chart', ('layout', 6)), ('pair-rows', ('layout', 7))],
+             ('rows-chart', ('layout', 6)), ('pair-rows', ('layout', 7)), ('default', ('layout', 8))],
     'time': [('look-custom', ['Roboto Condensed Bold, white minutes, date «SUN 06.12»',
                               'Roboto Condensed Bold, белые минуты, дата «SUN 06.12»',
                               'Roboto Condensed Bold, білі хвилини, дата «SUN 06.12»']),
@@ -323,7 +323,7 @@ def hero(out):
            '-font', FONT_TEXT, '-fill', '#a8a8ad', '-pointsize', '27', '-annotate', '+0+98',
            'Data-dense, deeply configurable watch face for Garmin AMOLED and MIP watches',
            '-gravity', 'south', '-fill', '#8c8c92', '-pointsize', '23', '-annotate', '+0+30',
-           '8 layouts  ·  33 data fields  ·  13 charts  ·  12 themes  ·  always-on  ·  night mode',
+           '9 layouts  ·  33 data fields  ·  13 charts  ·  12 themes  ·  always-on  ·  night mode',
            '-strip', out)
 
 

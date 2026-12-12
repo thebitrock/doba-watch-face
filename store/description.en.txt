@@ -3,7 +3,7 @@ Doba shows your whole day on one screen, and lets you decide what "whole" means.
 Doba (доба) is Ukrainian for a full day and night. The top arc draws it, with daylight between sunrise and sunset and a dot for now.
 
 WHAT YOU GET
-• 8 layouts, from three fields under a big time to nine fields with a chart
+• 9 layouts, from three fields under a big time to nine fields with two charts
 • 33 data fields: heart rate, Body Battery, stress, respiration, SpO2, recovery, VO2 max, steps, distance, calories, floors, intensity minutes, climb, weekly running and cycling, wind, chance of rain, feels like, humidity, UV, high and low, pressure, temperature, altitude, next sunrise or sunset, moon phase, second time zone, week number, alarms, notifications, battery
 • 13 chart metrics: heart rate, Body Battery, stress, altitude, pressure, temperature, SpO2, a week of steps, floors, calories, distance and intensity minutes, and the weather forecast
 • Three favourite charts: press and hold a chart to switch, or let them rotate

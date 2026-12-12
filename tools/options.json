@@ -201,7 +201,7 @@
         {
           "key": "layout",
           "title": ["Layout", "Раскладка", "Розкладка"],
-          "default": 0,
+          "default": 8,
           "values": [
             ["Full", "Полная", "Повна"],
             ["Large fields", "Крупные поля", "Великі поля"],

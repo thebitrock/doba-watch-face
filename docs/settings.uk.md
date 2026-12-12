@@ -58,7 +58,7 @@
 
 <table>
 <tr>
-<td align="center" valign="top" width="220"><img src="img/default.png" width="200" alt=""><br>Усі дані</td>
+<td align="center" valign="top" width="220"><img src="img/full.png" width="200" alt=""><br>Усі дані</td>
 <td align="center" valign="top" width="220"><img src="img/preset-health.png" width="200" alt=""><br>Здоров'я</td>
 <td align="center" valign="top" width="220"><img src="img/preset-active.png" width="200" alt=""><br>Активний день</td>
 <td align="center" valign="top" width="220"><img src="img/preset-minimal.png" width="200" alt=""><br>Мінімал</td>
@@ -78,7 +78,7 @@
 
 <table>
 <tr>
-<td align="center" valign="top" width="220"><img src="img/default.png" width="200" alt=""><br>Повна</td>
+<td align="center" valign="top" width="220"><img src="img/full.png" width="200" alt=""><br>Повна</td>
 <td align="center" valign="top" width="220"><img src="img/large.png" width="200" alt=""><br>Великі поля</td>
 <td align="center" valign="top" width="220"><img src="img/minimal.png" width="200" alt=""><br>Мінімал</td>
 <td align="center" valign="top" width="220"><img src="img/two-charts.png" width="200" alt=""><br>Два графіки</td>
@@ -88,6 +88,9 @@
 <td align="center" valign="top" width="220"><img src="img/three-rows.png" width="200" alt=""><br>Три рядки</td>
 <td align="center" valign="top" width="220"><img src="img/rows-chart.png" width="200" alt=""><br>Три рядки й графік</td>
 <td align="center" valign="top" width="220"><img src="img/pair-rows.png" width="200" alt=""><br>Два рядки й два графіки</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="220"><img src="img/default.png" width="200" alt=""><br>Три рядки й два графіки</td>
 </tr>
 </table>
 
@@ -111,9 +114,9 @@
 
 #### Розкладка (Layout)
 
-Скільки полів і графіків на циферблаті. Повна: 6 полів і графік. Великі поля: 6 великих полів. Мінімал: великий час і 3 поля. Два графіки, Великий графік: 3 поля і графіки. Три рядки: 9 полів. Три рядки й графік, Два рядки й два графіки: найнасиченіші, час у них менший.
+Скільки полів і графіків на циферблаті. Повна: 6 полів і графік. Великі поля: 6 великих полів. Мінімал: великий час і 3 поля. Два графіки, Великий графік: 3 поля і графіки. Три рядки: 9 полів. Три рядки й графік, Два рядки й два графіки: насичені, час у них менший. Три рядки й два графіки: найнасиченіша, 9 полів і 2 графіки.
 
-Значення: **Повна (Full)** · Великі поля (Large fields) · Мінімал (Minimal) · Два графіки (Two charts) · Великий графік (Big chart) · Три рядки (Three rows) · Три рядки й графік (Three rows and a chart) · Два рядки й два графіки (Two rows and two charts)
+Значення: Повна (Full) · Великі поля (Large fields) · Мінімал (Minimal) · Два графіки (Two charts) · Великий графік (Big chart) · Три рядки (Three rows) · Три рядки й графік (Three rows and a chart) · Два рядки й два графіки (Two rows and two charts) · **Три рядки й два графіки (Three rows and two charts)**
 
 #### Верхній рядок (під верхньою дугою) (Top row (under the top arc))
 

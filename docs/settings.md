@@ -56,7 +56,7 @@ One tap sets up a whole arrangement. Fine-tune it in the groups below.
 
 <table>
 <tr>
-<td align="center" valign="top" width="220"><img src="img/default.png" width="200" alt=""><br>All data</td>
+<td align="center" valign="top" width="220"><img src="img/full.png" width="200" alt=""><br>All data</td>
 <td align="center" valign="top" width="220"><img src="img/preset-health.png" width="200" alt=""><br>Health</td>
 <td align="center" valign="top" width="220"><img src="img/preset-active.png" width="200" alt=""><br>Active day</td>
 <td align="center" valign="top" width="220"><img src="img/preset-minimal.png" width="200" alt=""><br>Minimal</td>
@@ -76,7 +76,7 @@ Colours and the overall arrangement of the face.
 
 <table>
 <tr>
-<td align="center" valign="top" width="220"><img src="img/default.png" width="200" alt=""><br>Full</td>
+<td align="center" valign="top" width="220"><img src="img/full.png" width="200" alt=""><br>Full</td>
 <td align="center" valign="top" width="220"><img src="img/large.png" width="200" alt=""><br>Large fields</td>
 <td align="center" valign="top" width="220"><img src="img/minimal.png" width="200" alt=""><br>Minimal</td>
 <td align="center" valign="top" width="220"><img src="img/two-charts.png" width="200" alt=""><br>Two charts</td>
@@ -86,6 +86,9 @@ Colours and the overall arrangement of the face.
 <td align="center" valign="top" width="220"><img src="img/three-rows.png" width="200" alt=""><br>Three rows</td>
 <td align="center" valign="top" width="220"><img src="img/rows-chart.png" width="200" alt=""><br>Three rows and a chart</td>
 <td align="center" valign="top" width="220"><img src="img/pair-rows.png" width="200" alt=""><br>Two rows and two charts</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="220"><img src="img/default.png" width="200" alt=""><br>Three rows and two charts</td>
 </tr>
 </table>
 
@@ -109,9 +112,9 @@ Values: **Coloured** · Theme colour
 
 #### Layout
 
-How many fields and charts are on the face. Full: 6 fields and a chart. Large fields: 6 big fields. Minimal: a big time and 3 fields. Two charts, Big chart: 3 fields and charts. Three rows: 9 fields. Three rows and a chart, Two rows and two charts: the fullest, with a smaller time.
+How many fields and charts are on the face. Full: 6 fields and a chart. Large fields: 6 big fields. Minimal: a big time and 3 fields. Two charts, Big chart: 3 fields and charts. Three rows: 9 fields. Three rows and a chart, Two rows and two charts: dense, with a smaller time. Three rows and two charts: the fullest, 9 fields and 2 charts.
 
-Values: **Full** · Large fields · Minimal · Two charts · Big chart · Three rows · Three rows and a chart · Two rows and two charts
+Values: Full · Large fields · Minimal · Two charts · Big chart · Three rows · Three rows and a chart · Two rows and two charts · **Three rows and two charts**
 
 #### Top row (under the top arc)
 

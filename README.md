@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/img/hero.png" alt="Doba watch face in five arrangements: three rows, two charts, the default face, a big chart and night mode" width="100%"></p>
+<p align="center"><img src="docs/img/hero.png" alt="Doba watch face in five arrangements: two rows and two charts, three rows and a chart, the default face with three rows and two charts, a big chart and night mode" width="100%"></p>
 
 # Doba
 
@@ -9,7 +9,7 @@ Doba is a data-dense, deeply configurable watch face for Garmin watches with a r
 *Doba* (доба) is Ukrainian for a full day and night, which is what the top arc draws.
 
 - **51 settings** in nine groups, in English, Russian and Ukrainian
-- **8 layouts**, from a single row under a big time to nine fields with a chart or six fields with two charts
+- **9 layouts**, from a single row under a big time to nine fields with two charts
 - **33 data fields** and **13 chart metrics**, with three favourite charts you switch by press-and-hold
 - **5 always-on modes**, a red **night mode**, a battery saver and presets
 - **Laid out to the pixel**: nothing touches the arcs, the edge or a neighbour, at any watch size, with any values
@@ -43,9 +43,9 @@ All pictures on this page come from the Connect IQ simulator (Epix Pro 47 mm) wi
 
 <table>
 <tr>
-<td align="center"><img src="docs/img/default.png" width="250" alt="Full layout"><br><b>Full</b><br>six fields and a chart</td>
+<td align="center"><img src="docs/img/default.png" width="250" alt="Three rows and two charts"><br><b>Three rows and two charts</b><br>the default: nine fields, two charts</td>
+<td align="center"><img src="docs/img/full.png" width="250" alt="Full layout"><br><b>Full</b><br>six fields and a chart</td>
 <td align="center"><img src="docs/img/two-charts.png" width="250" alt="Two charts layout"><br><b>Two charts</b><br>two favourites side by side</td>
-<td align="center"><img src="docs/img/big-chart.png" width="250" alt="Big chart layout"><br><b>Big chart</b><br>heart rate by zone</td>
 </tr>
 <tr>
 <td align="center"><img src="docs/img/three-rows.png" width="250" alt="Three rows layout"><br><b>Three rows</b><br>nine fields</td>
@@ -55,12 +55,12 @@ All pictures on this page come from the Connect IQ simulator (Epix Pro 47 mm) wi
 <tr>
 <td align="center"><img src="docs/img/rows-chart.png" width="250" alt="Three rows and a chart"><br><b>Three rows and a chart</b><br>nine fields and a chart</td>
 <td align="center"><img src="docs/img/pair-rows.png" width="250" alt="Two rows and two charts"><br><b>Two rows and two charts</b><br>six fields, two charts</td>
-<td align="center"><img src="docs/img/look-serif.png" width="250" alt="Sakkal Majalla Bold for the time"><br><b>Eight time typefaces</b><br>here Sakkal Majalla Bold</td>
+<td align="center"><img src="docs/img/big-chart.png" width="250" alt="Big chart layout"><br><b>Big chart</b><br>heart rate by zone</td>
 </tr>
 <tr>
+<td align="center"><img src="docs/img/look-serif.png" width="250" alt="Sakkal Majalla Bold for the time"><br><b>Eight time typefaces</b><br>here Sakkal Majalla Bold</td>
 <td align="center"><img src="docs/img/night.png" width="250" alt="Night mode"><br><b>Night mode</b><br>everything in red</td>
 <td align="center"><img src="docs/img/aod-full.png" width="250" alt="Always-on, whole face dimmed"><br><b>Always-on</b><br>the whole face, dimmed</td>
-<td align="center"><img src="docs/img/look-custom.png" width="250" alt="Custom colour, segmented arcs"><br><b>Your own look</b><br>custom colour, segmented arcs</td>
 </tr>
 </table>
 
@@ -121,7 +121,7 @@ A fresh install starts with the Full layout: amber hours and white minutes, rows
 
 | Layout | Fields | Charts | Notes |
 |---|---|---|---|
-| Full | 6 | 1 | The default. |
+| Full | 6 | 1 | The default until version 1.6. |
 | Large fields | 6 | – | Bigger numbers and icons. |
 | Minimal | 3 | – | A bigger time and no top row. |
 | Two charts | 3 | 2 | Two favourites side by side, each under its own heading. |
@@ -129,6 +129,7 @@ A fresh install starts with the Full layout: amber hours and white minutes, rows
 | Three rows | 9 | – | A slightly smaller time; the lower rows narrow to follow the round screen. |
 | Three rows and a chart | 9 | 1 | The fullest: a smaller time, a lower chart, at most three status icons. |
 | Two rows and two charts | 6 | 2 | A smaller time; two favourites side by side under six fields. |
+| Three rows and two charts | 9 | 2 | The default and the fullest: the smallest time, two low charts side by side under nine fields, at most three status icons. |
 
 Whatever the layout, a row that would not fit shrinks first, then gives up its least important part (units, days of battery, chance of rain), so long values never run into the arcs or each other.
 
@@ -263,7 +264,7 @@ Limits worth knowing:
 - The custom theme colour can only be typed on the phone.
 - How far back a chart goes depends on how much history the watch keeps for that sensor.
 - A watch without a sensor shows -- for its fields and an empty chart: the Forerunner 70 and vívoactive 6 count no floors, the vívoactive 6 has no barometer.
-- Swiss 721, Pridi and Sakkal Majalla are not on every watch (not on the fēnix 8 and 9, for one). Where the typeface you picked is missing, the time is drawn in Bionic, or in Roboto Condensed on watches without Bionic.
+- The face uses Garmin's own cuts of Swiss 721, Pridi and Sakkal Majalla, which are not on every watch (not on the fēnix 8 and 9, for one). Where the typeface you picked is missing, the time is drawn in Bionic, or in Roboto Condensed on watches without Bionic.
 - A MIP screen keeps the whole face while the watch sleeps, without the seconds; the always-on settings are for AMOLED watches and do not show in the menu on a MIP watch.
 
 ## Privacy and permissions

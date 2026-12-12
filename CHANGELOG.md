@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.0 (unreleased)
+
+- Doba runs on many more Garmin watches: every round AMOLED or MIP watch with Connect IQ 4.2.1 and the Roboto Condensed typeface, 54 device types in Connect IQ instead of three. Besides the Epix Pro (Gen 2), that is the epix (Gen 2), fēnix 7, 8 and 9 (with the fēnix 8 Pro MicroLED), fēnix E, Enduro 2, 3 and 4, MARQ (Gen 2 and 3), D2 Mach 1 and 2, Forerunner 70, 165, 170, 265, 570, 955, 965 and 970, Venu 4, vívoactive 6, Approach S70 and S72, and Descent Mk3. The list with screen sizes is in the README.
+- On a watch without a sensor, its fields show -- and its chart stays empty. Before, reading floors, recovery time or the barometer on a watch that lacks them would have stopped the face.
+- Swiss 721, Pridi and Sakkal Majalla are not on every watch. Where the typeface you picked is missing, the time is drawn in Bionic, or in Roboto Condensed where Bionic is missing too, at the right size.
+- MIP screens (fēnix 7, fēnix 8 Solar, Enduro, Forerunner 955) keep the whole face while the watch sleeps; the seconds hide then, as they would stand still for a minute. The always-on settings are for AMOLED watches and are left out of the on-watch menu on MIP.
+- For developers: `tools/check.py --devices` takes classes of screens (`amoled360` … `mip280nobionic`) or any device id; a crash is reported and the run goes on.
+
 ## 1.5.2 (2026-12-12)
 
 - Fixed: "Unable to update your settings" on a second save from the Connect IQ app. The phone settings are now one list without groups: Garmin's phone apps keep only the first save of a setting inside a group after an install (their forum bug "Bug in editing settings groups"). Your settings are kept. `DOBA_SETTINGS_GROUPS=1 ./build.sh` builds with the groups, for when Garmin fixes it.

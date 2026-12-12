@@ -12,7 +12,8 @@ import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
 import Toybox.Weather;
 
-// Data-dense, configurable watch face for Epix Pro (Gen 2), all three sizes.
+// Data-dense, configurable watch face for round AMOLED and MIP Garmin watches, 240 to 466 px
+// (manifest.xml). Everything is laid out in shares of the screen size.
 //
 //          ── top arc (daylight / battery / body battery) ──
 //                  sunrise  sunset

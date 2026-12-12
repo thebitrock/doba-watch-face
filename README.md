@@ -4,7 +4,7 @@
 
 **English** · [Русский](README.ru.md) · [Українська](README.uk.md)
 
-Doba is a data-dense, deeply configurable watch face for the Garmin Epix Pro (Gen 2). It shows the day at a glance: time, date, weather, daylight, up to nine data fields, history charts and the battery. Almost every part of it can be changed, on the phone or on the watch itself.
+Doba is a data-dense, deeply configurable watch face for Garmin watches with a round AMOLED or MIP screen: the Epix Pro, fēnix 7, 8 and 9, Forerunner, Venu 4, MARQ and more (see [Compatibility](#compatibility)). It shows the day at a glance: time, date, weather, daylight, up to nine data fields, history charts and the battery. Almost every part of it can be changed, on the phone or on the watch itself.
 
 *Doba* (доба) is Ukrainian for a full day and night, which is what the top arc draws.
 
@@ -76,7 +76,7 @@ Only a store install can be configured from the phone.
 
 ### By cable (sideload)
 
-1. Download the `.prg` file for your watch size from the [latest release](../../releases/latest): `Doba-epix2pro42mm.prg`, `Doba-epix2pro47mm.prg` or `Doba-epix2pro51mm.prg`.
+1. Download the `.prg` file for your watch size from the [latest release](../../releases/latest): `Doba-epix2pro42mm.prg`, `Doba-epix2pro47mm.prg` or `Doba-epix2pro51mm.prg`. Release files exist for the Epix Pro (Gen 2) only; other watches install Doba from the store.
 2. Connect the watch to a computer with its USB cable. It shows up as a media device (on macOS use a tool such as OpenMTP).
 3. Copy the file into the `GARMIN/Apps` folder on the watch and unplug it.
 4. Choose Doba in the watch face list, as in step 3 above.
@@ -243,13 +243,18 @@ Both kinds of hold can be switched off under **Behaviour**.
 
 ## Compatibility
 
-| Watch | Screen |
+| Screen | Watches |
 |---|---|
-| Epix Pro (Gen 2) 42 mm | 390 × 390 |
-| Epix Pro (Gen 2) 47 mm, quatix 7 Pro | 416 × 416 |
-| Epix Pro (Gen 2) 51 mm, D2 Mach 1 Pro, tactix 7 AMOLED Edition | 454 × 454 |
+| AMOLED 360 × 360 | Forerunner 265S |
+| AMOLED 390 × 390 | Epix Pro (Gen 2) 42 mm, MARQ (Gen 2), Approach S70 42 mm, Descent Mk3 43 mm, Forerunner 70, 165, 170 and 570 42 mm, Venu 4 41 mm, vívoactive 6 |
+| AMOLED 416 × 416 | Epix Pro (Gen 2) 47 mm, epix (Gen 2), quatix 7 Pro and Sapphire, D2 Mach 1, fēnix 8 43 mm, fēnix 9 and 9 Pro 43 mm, fēnix E, Forerunner 265, Approach S72 43 mm |
+| AMOLED 454 × 454 | Epix Pro (Gen 2) 51 mm, D2 Mach 1 Pro, tactix 7 AMOLED Edition, fēnix 8 47 and 51 mm, fēnix 8 Pro (MicroLED too), tactix 8, quatix 8, fēnix 9 47 and 51 mm, fēnix 9 Pro 47 mm, MARQ (Gen 3), D2 Mach 2 and 2 Pro, D2 Air X15, Forerunner 570 47 mm, 965 and 970, Venu 4 45 mm, Approach S70 and S72 47 mm, Descent Mk3i 51 mm |
+| AMOLED 466 × 466 | fēnix 9 Pro 51 mm |
+| MIP 240 × 240 | fēnix 7S and 7S Pro |
+| MIP 260 × 260 | fēnix 7 and 7 Pro, quatix 7, fēnix 8 Solar 47 mm, fēnix 9 Pro Solar 47 mm, Forerunner 955 |
+| MIP 280 × 280 | fēnix 7X and 7X Pro, tactix 7, Enduro 2, 3 and 4, fēnix 8 Solar 51 mm, tactix 8 Solar, fēnix 9 Pro Solar 51 mm |
 
-Doba needs Connect IQ API level 4.2.1 or later. Every layout is checked on all three sizes with the longest plausible values (see [docs/building.md](docs/building.md)).
+Doba needs Connect IQ API level 4.2.1 or later. Every layout is checked with the longest plausible values on the three Epix sizes and on one watch of each screen in the table (see [docs/building.md](docs/building.md)). Doba is tried on a real Epix Pro 47 mm; on the other watches it has run in the simulator only, so please report anything that looks wrong.
 
 Limits worth knowing:
 
@@ -257,6 +262,9 @@ Limits worth knowing:
 - The second time zone is set in whole hours from UTC.
 - The custom theme colour can only be typed on the phone.
 - How far back a chart goes depends on how much history the watch keeps for that sensor.
+- A watch without a sensor shows -- for its fields and an empty chart: the Forerunner 70 and vívoactive 6 count no floors, the vívoactive 6 has no barometer.
+- Swiss 721, Pridi and Sakkal Majalla are not on every watch (not on the fēnix 8 and 9, for one). Where the typeface you picked is missing, the time is drawn in Bionic, or in Roboto Condensed on watches without Bionic.
+- A MIP screen keeps the whole face while the watch sleeps, without the seconds; the always-on settings are for AMOLED watches and do not show in the menu on a MIP watch.
 
 ## Privacy and permissions
 
@@ -288,7 +296,7 @@ The store page files the complications permission under "Communication & Data Tr
 
 ## Building from source
 
-You need the Connect IQ SDK 9.x with the Epix Pro (Gen 2) devices, a developer key and Python 3.
+You need the Connect IQ SDK 9.x with the devices listed in `manifest.xml`, a developer key and Python 3.
 
 ```bash
 ./build.sh

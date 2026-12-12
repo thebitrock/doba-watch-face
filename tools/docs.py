@@ -321,7 +321,7 @@ def hero(out):
            '-gravity', 'north', '-stroke', 'none', '-font', FONT, '-fill', '#f2f2f2', '-pointsize', '64',
            '-kerning', '6', '-annotate', '+0+22', 'DOBA', '-kerning', '0',
            '-font', FONT_TEXT, '-fill', '#a8a8ad', '-pointsize', '27', '-annotate', '+0+98',
-           'Data-dense, deeply configurable watch face for Garmin Epix Pro (Gen 2)',
+           'Data-dense, deeply configurable watch face for Garmin AMOLED and MIP watches',
            '-gravity', 'south', '-fill', '#8c8c92', '-pointsize', '23', '-annotate', '+0+30',
            '8 layouts  ·  33 data fields  ·  13 charts  ·  12 themes  ·  always-on  ·  night mode',
            '-strip', out)

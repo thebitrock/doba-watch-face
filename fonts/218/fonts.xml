@@ -1,0 +1,18 @@
+<resources>
+    <fonts>
+        <font id="Value" filename="value.fnt" antialias="true"/>
+        <font id="Compact" filename="compact.fnt" antialias="true"/>
+        <font id="Large" filename="large.fnt" antialias="true"/>
+        <font id="Text" filename="text.fnt" antialias="true"/>
+        <font id="Tiny" filename="tiny.fnt" antialias="true"/>
+        <font id="Time0" filename="time0.fnt" antialias="true"/>
+        <font id="Time1" filename="time1.fnt" antialias="true"/>
+        <font id="Time2" filename="time2.fnt" antialias="true"/>
+        <font id="Time3" filename="time3.fnt" antialias="true"/>
+        <font id="Time4" filename="time4.fnt" antialias="true"/>
+        <font id="Time5" filename="time5.fnt" antialias="true"/>
+        <font id="Time6" filename="time6.fnt" antialias="true"/>
+        <font id="Time7" filename="time7.fnt" antialias="true"/>
+        <font id="Time8" filename="time8.fnt" antialias="true"/>
+    </fonts>
+</resources>

@@ -42,6 +42,23 @@
             <iq:product id="venu441mm"/>
             <iq:product id="venu445mm"/>
             <iq:product id="vivoactive6"/>
+            <!-- without scalable Roboto Condensed: bitmap fonts (monkey.jungle) -->
+            <iq:product id="venu2"/>
+            <iq:product id="venu2plus"/>
+            <iq:product id="venu2s"/>
+            <iq:product id="venu3"/>
+            <iq:product id="venu3s"/>
+            <iq:product id="vivoactive5"/>
+            <iq:product id="approachs50"/>
+            <iq:product id="descentg2"/>
+            <iq:product id="d2airx10"/>
+            <iq:product id="instinct3amoled45mm"/>
+            <iq:product id="instinct3amoled50mm"/>
+            <iq:product id="instinctcrossoveramoled"/>
+            <iq:product id="fr255"/>
+            <iq:product id="fr255m"/>
+            <iq:product id="fr255s"/>
+            <iq:product id="fr255sm"/>
             <!-- MIP -->
             <iq:product id="enduro3"/>
             <iq:product id="enduro4"/>

@@ -37,7 +37,10 @@ ALL = ['47', '42', '51']
 # class draw the same pictures. 'nobionic': without the stock time typeface.
 CLASSES = {'amoled360': 'fr265s', 'amoled390': 'fr170', 'amoled416': 'fenix843mm', 'amoled454': 'fenix847mm',
            'amoled454nobionic': 'fr970', 'amoled466': 'fenix9pro51mm', 'mip240': 'fenix7s', 'mip260': 'fenix7',
-           'mip260nobionic': 'fenix8solar47mm', 'mip280': 'fenix7x', 'mip280nobionic': 'enduro3'}
+           'mip260nobionic': 'fenix8solar47mm', 'mip280': 'fenix7x', 'mip280nobionic': 'enduro3',
+           # without scalable Roboto Condensed: the bitmap fonts of source/Fonts.mc
+           'bitmap218': 'fr255s', 'bitmap260': 'fr255', 'bitmap360': 'venu2s', 'bitmap390': 'vivoactive5',
+           'bitmap416': 'venu2', 'bitmap454': 'venu3'}
 REPS = list(CLASSES)
 LANGS = {'eng': 4, 'rus': 15, 'ukr': 36}             # position in the simulator's language menu
 

@@ -89,8 +89,9 @@ function testOwnStateInStorage(logger) {
         && Config.get(Opt.THEME) == 5;
 }
 
-// Every watch in the manifest has a cut of Pridi, under one of three names.
+// Every watch with scalable Roboto Condensed has a cut of Pridi too, under one of three names.
 (:test)
 function testPridiOnEveryWatch(logger) {
-    return (new DobaView()).hasFace(6);
+    var view = new DobaView();
+    return !view.hasFace(1) || view.hasFace(6);
 }

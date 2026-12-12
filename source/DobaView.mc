@@ -146,6 +146,7 @@ class DobaView extends WatchUi.WatchFace {
     var mFontValueC = Graphics.FONT_TINY;      // compact value size, the last resort of a tight row
     var mFontText = Graphics.FONT_XTINY;
     var mFontTiny = Graphics.FONT_XTINY;
+    var mFontArc = null;       // scalable font of the rows bent along the arcs, when the watch has one
     var mZones = [];
     var mSleeping = false;
     var mLowPower = false;     // asleep this frame: redrawn once a minute
@@ -324,13 +325,18 @@ class DobaView extends WatchUi.WatchFace {
             mYSun = Y_SUN;
         }
 
-        mFontValueS = vectorFont("RobotoCondensedBold", mS * SIZE_VALUE, Graphics.FONT_SMALL);
-        mFontValueC = vectorFont("RobotoCondensedBold", mS * SIZE_COMPACT, Graphics.FONT_TINY);
-        mFontValue = valueSize == SIZE_VALUE ? mFontValueS : vectorFont("RobotoCondensedBold", mS * valueSize, Graphics.FONT_SMALL);
-        mFontText = vectorFont("RobotoCondensedRegular", mS * SIZE_TEXT, Graphics.FONT_XTINY);
-        mFontTiny = vectorFont("RobotoCondensedRegular", mS * SIZE_TINY, Graphics.FONT_XTINY);
-        // Text along an arc takes only a vector font: without one the rows stay straight.
-        mCurved = mCurved && mFontTiny instanceof Graphics.VectorFont;
+        // A watch without Roboto Condensed as a scalable font gets the bitmap ones (see Fonts.mc).
+        var bitmap = !hasFace(1);
+        mFontValueS = dataFont(bitmap, "RobotoCondensedBold", mS * SIZE_VALUE, BitmapFonts.value(), Graphics.FONT_SMALL);
+        mFontValueC = dataFont(bitmap, "RobotoCondensedBold", mS * SIZE_COMPACT, BitmapFonts.compact(), Graphics.FONT_TINY);
+        mFontValue = valueSize == SIZE_VALUE ? mFontValueS
+            : dataFont(bitmap, "RobotoCondensedBold", mS * valueSize, BitmapFonts.large(), Graphics.FONT_SMALL);
+        mFontText = dataFont(bitmap, "RobotoCondensedRegular", mS * SIZE_TEXT, BitmapFonts.text(), Graphics.FONT_XTINY);
+        mFontTiny = dataFont(bitmap, "RobotoCondensedRegular", mS * SIZE_TINY, BitmapFonts.tiny(), Graphics.FONT_XTINY);
+        // Text along an arc takes only a scalable font (Venu 3 has Roboto, not the condensed one):
+        // without one the rows stay straight.
+        mFontArc = vectorFont(["RobotoCondensedRegular", "RobotoRegular"], mS * SIZE_TINY, null);
+        mCurved = mCurved && mFontArc != null;
 
         // The typeface picked, when the watch has a cut of it; else Bionic, else Roboto Condensed.
         // Swiss 721 and Sakkal Majalla are on few watches (not the fenix 8), Bionic not on all (FR970).
@@ -341,6 +347,7 @@ class DobaView extends WatchUi.WatchFace {
             name = cut(face);
         }
         mTimeFace = name != null ? name : FACES[face][0];
+        var bitmapTime = name == null;
         mTimeGrow = face == 7 ? 1.2 : 1.0;      // Sakkal Majalla's digits are small for their size
         mTimeDy = face == 6 ? -0.055 : 0.0;     // Pridi's sit low in their line
         mTimeHalf = [0.255, 0.29, 0.27, 0.29, 0.265, 0.28, 0.26, 0.2][face];
@@ -348,6 +355,11 @@ class DobaView extends WatchUi.WatchFace {
             mTimeGrow = 1.15;                   // Pridi as most watches cut it: smaller digits, sitting level
             mTimeDy = 0.022;
             mTimeHalf = 0.227;
+        }
+        if (bitmapTime) {
+            mTimeGrow = 1.0;
+            mTimeDy = 0.0;
+            mTimeHalf = 0.3;                    // the bitmap Roboto Condensed
         }
 
         // Shrink the time until HH:MM plus what stands beside it (seconds on the right,
@@ -366,11 +378,17 @@ class DobaView extends WatchUi.WatchFace {
             mTimeH = room / mTimeHalf;
         }
         for (var i = 0; i < 10; i++) {
-            mFontTime = vectorFont(mTimeFace, mTimeH, Graphics.FONT_NUMBER_THAI_HOT);
+            if (bitmapTime) {
+                var time = BitmapFonts.time(mTimeH, mS);     // one of its sizes
+                mFontTime = time[0];
+                mTimeH = time[1];
+            } else {
+                mFontTime = vectorFont(mTimeFace, mTimeH, Graphics.FONT_NUMBER_THAI_HOT);
+            }
             if (dc.getTextWidthInPixels("00:00", mFontTime) / 2 + beside <= safeHalf(mS * mYTime, mTimeH * 0.3)) {
                 break;
             }
-            mTimeH = mTimeH * 0.95;
+            mTimeH = bitmapTime ? mTimeH - 1 : mTimeH * 0.95;
         }
 
         // Press-and-hold targets: x range (offsets from center), row center, half height, action.
@@ -416,6 +434,11 @@ class DobaView extends WatchUi.WatchFace {
 
     function hasFace(face) {
         return cut(face) != null;
+    }
+
+    // A font of the data: the scalable one, or on watches without it the bitmap one of that size.
+    function dataFont(bitmap, face, size, resource, system) {
+        return bitmap && resource != null ? resource : vectorFont(face, size, system);
     }
 
     function vectorFont(face, size, fallback) {
@@ -506,7 +529,9 @@ class DobaView extends WatchUi.WatchFace {
             Demo.ready();
             return;      // always-on shows nothing
         }
-        dc.setAntiAlias(true);
+        if (dc has :setAntiAlias) {
+            dc.setAntiAlias(true);
+        }
         if (mDirty) {
             layout(dc);
         }
@@ -881,7 +906,7 @@ class DobaView extends WatchUi.WatchFace {
         var total = 0;
         for (var i = 0; i < parts.size(); i++) {
             var p = parts[i];
-            total += p[4] + dc.getTextWidthInPixels(p[2], mFontTiny);
+            total += p[4] + dc.getTextWidthInPixels(p[2], mFontArc);
             if (p[0] != null) {
                 total += 2 * r + r * 0.5;
             }
@@ -919,8 +944,8 @@ class DobaView extends WatchUi.WatchFace {
                 angle += sign * 2.5 * r * perPx;
             }
             dc.setColor(p[3], T);
-            dc.drawRadialText(mCx, cy, mFontTiny, p[2], Graphics.TEXT_JUSTIFY_LEFT, angle, base, dir);
-            angle += sign * dc.getTextWidthInPixels(p[2], mFontTiny) * perPx;
+            dc.drawRadialText(mCx, cy, mFontArc, p[2], Graphics.TEXT_JUSTIFY_LEFT, angle, base, dir);
+            angle += sign * dc.getTextWidthInPixels(p[2], mFontArc) * perPx;
         }
     }
 

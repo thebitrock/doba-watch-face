@@ -1,0 +1,15 @@
+info face="Roboto Condensed Bold" size=195 unicode=1 aa=1 padding=0,0,0,0 spacing=1,1
+common lineHeight=195 base=154 scaleW=646 scaleH=248 pages=1 packed=0
+page id=0 file="time1.png"
+chars count=11
+char id=48 x=0 y=0 width=84 height=123 xoffset=0 yoffset=33 xadvance=84 page=0 chnl=15
+char id=49 x=85 y=0 width=84 height=119 xoffset=0 yoffset=35 xadvance=84 page=0 chnl=15
+char id=50 x=170 y=0 width=84 height=121 xoffset=0 yoffset=33 xadvance=84 page=0 chnl=15
+char id=51 x=255 y=0 width=84 height=123 xoffset=0 yoffset=33 xadvance=84 page=0 chnl=15
+char id=52 x=340 y=0 width=84 height=119 xoffset=0 yoffset=35 xadvance=84 page=0 chnl=15
+char id=53 x=425 y=0 width=84 height=121 xoffset=0 yoffset=35 xadvance=84 page=0 chnl=15
+char id=54 x=510 y=0 width=84 height=122 xoffset=0 yoffset=34 xadvance=84 page=0 chnl=15
+char id=55 x=0 y=124 width=84 height=120 xoffset=0 yoffset=34 xadvance=84 page=0 chnl=15
+char id=56 x=85 y=124 width=84 height=123 xoffset=0 yoffset=33 xadvance=84 page=0 chnl=15
+char id=57 x=170 y=124 width=84 height=122 xoffset=0 yoffset=33 xadvance=84 page=0 chnl=15
+char id=58 x=255 y=124 width=46 height=92 xoffset=0 yoffset=63 xadvance=46 page=0 chnl=15

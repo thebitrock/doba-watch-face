@@ -155,7 +155,7 @@ Values: **on** · off
 
 #### Time typeface
 
-The typeface of the big time digits: bold and squared (Bionic), narrow (Roboto Condensed), classic (Swiss 721), round (Noto Sans), slab (Pridi) or with serifs (Sakkal Majalla). Swiss 721, Pridi and Sakkal Majalla are not on every watch: where one is missing, the time is drawn in Bionic (or in Roboto Condensed, on watches without Bionic).
+The typeface of the big time digits: bold and squared (Bionic), narrow (Roboto Condensed), classic (Swiss 721), round (Noto Sans), slab (Pridi) or with serifs (Sakkal Majalla). Swiss 721 and Sakkal Majalla are not on every watch: where one is missing, the time is drawn in Bionic (or in Roboto Condensed, on watches without Bionic).
 
 Values: **Bionic Bold** · Roboto Condensed Bold · Swiss 721 Bold · Roboto Condensed · Swiss 721 · Noto Sans · Pridi · Sakkal Majalla Bold
 

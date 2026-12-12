@@ -332,23 +332,30 @@ class DobaView extends WatchUi.WatchFace {
         // Text along an arc takes only a vector font: without one the rows stay straight.
         mCurved = mCurved && mFontTiny instanceof Graphics.VectorFont;
 
-        // The typeface picked, when the watch has it; else Bionic, else Roboto Condensed. Swiss 721,
-        // Pridi and Sakkal Majalla are on few watches (not the fenix 8), Bionic not on all (FR970).
+        // The typeface picked, when the watch has a cut of it; else Bionic, else Roboto Condensed.
+        // Swiss 721 and Sakkal Majalla are on few watches (not the fenix 8), Bionic not on all (FR970).
         var face = mTimeChoice;
-        if (!hasFace(face)) {
+        var name = cut(face);
+        if (name == null) {
             face = hasFace(0) ? 0 : 1;
+            name = cut(face);
         }
-        mTimeFace = FACES[face];
+        mTimeFace = name != null ? name : FACES[face][0];
         mTimeGrow = face == 7 ? 1.2 : 1.0;      // Sakkal Majalla's digits are small for their size
         mTimeDy = face == 6 ? -0.055 : 0.0;     // Pridi's sit low in their line
         mTimeHalf = [0.255, 0.29, 0.27, 0.29, 0.265, 0.28, 0.26, 0.2][face];
+        if (mTimeFace.equals("PridiRegular") || mTimeFace.equals("PridiSemiBoldGarmin")) {
+            mTimeGrow = 1.15;                   // Pridi as most watches cut it: smaller digits, sitting level
+            mTimeDy = 0.022;
+            mTimeHalf = 0.227;
+        }
 
         // Shrink the time until HH:MM plus what stands beside it (seconds on the right,
         // status icons on the left) stays inside the safe area.
         var beside = mS * 0.012 + dc.getTextWidthInPixels("00", mFontText);
         // The stock time has room to spare; an enlarged one, or another typeface, is held a
         // little further from the edge.
-        if (mTimeScale > 1.0 || !mTimeFace.equals("BionicBold")) {
+        if (mTimeScale > 1.0 || face != 0) {
             beside += mS * 0.02;
         }
         mTimeH = mS * timeSize * mTimeScale * mTimeGrow;
@@ -389,12 +396,26 @@ class DobaView extends WatchUi.WatchFace {
         }
     }
 
-    // The time typefaces, in the order of the setting.
-    const FACES = ["BionicBold", "RobotoCondensedBold", "Swiss721Bold", "RobotoCondensedRegular", "Swiss721Regular",
-                   "NotoSansSCMedium", "PridiRegularGarmin", "SakkalMajallaBold"];
+    // The time typefaces, in the order of the setting; each with the names watches give its cuts.
+    const FACES = [["BionicBold", "BionicSemiBold"], ["RobotoCondensedBold"], ["Swiss721Bold"],
+                   ["RobotoCondensedRegular"], ["Swiss721Regular"], ["NotoSansSCMedium"],
+                   ["PridiRegularGarmin", "PridiRegular", "PridiSemiBoldGarmin"], ["SakkalMajallaBold"]];
+
+    // The first cut of a typeface that the watch has, or null.
+    function cut(face) {
+        if (Graphics has :getVectorFont) {
+            var names = FACES[face];
+            for (var i = 0; i < names.size(); i++) {
+                if (Graphics.getVectorFont({:face => names[i], :size => 20}) != null) {
+                    return names[i];
+                }
+            }
+        }
+        return null;
+    }
 
     function hasFace(face) {
-        return (Graphics has :getVectorFont) && Graphics.getVectorFont({:face => FACES[face], :size => 20}) != null;
+        return cut(face) != null;
     }
 
     function vectorFont(face, size, fallback) {

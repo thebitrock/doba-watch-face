@@ -88,3 +88,9 @@ function testOwnStateInStorage(logger) {
     return Config.get(Opt.CHART_POS) == 2 && Application.Storage.getValue("chartPos") == 2
         && Config.get(Opt.THEME) == 5;
 }
+
+// Every watch in the manifest has a cut of Pridi, under one of three names.
+(:test)
+function testPridiOnEveryWatch(logger) {
+    return (new DobaView()).hasFace(6);
+}

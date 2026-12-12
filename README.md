@@ -264,7 +264,7 @@ Limits worth knowing:
 - The custom theme colour can only be typed on the phone.
 - How far back a chart goes depends on how much history the watch keeps for that sensor.
 - A watch without a sensor shows -- for its fields and an empty chart: the Forerunner 70 and vívoactive 6 count no floors, the vívoactive 6 has no barometer.
-- The face uses Garmin's own cuts of Swiss 721, Pridi and Sakkal Majalla, which are not on every watch (not on the fēnix 8 and 9, for one). Where the typeface you picked is missing, the time is drawn in Bionic, or in Roboto Condensed on watches without Bionic.
+- Swiss 721 and Sakkal Majalla are not on every watch (not on the fēnix 8 and 9, for one). Where the typeface you picked is missing, the time is drawn in Bionic, or in Roboto Condensed on watches without Bionic.
 - A MIP screen keeps the whole face while the watch sleeps, without the seconds; the always-on settings are for AMOLED watches and do not show in the menu on a MIP watch.
 
 ## Privacy and permissions

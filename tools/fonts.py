@@ -23,8 +23,9 @@ TEXT = {'Value': ('Bold', 0.08, ASCII), 'Compact': ('Bold', 0.068, ASCII), 'Larg
 TIME = [0.47, 0.43, 0.39, 0.36, 0.33, 0.31, 0.28, 0.25, 0.22]
 
 
-def draw(path, weight, height, chars):
-    """A BMFont pair: lineHeight = the font's ascent and descent = height, as a vector font's."""
+def draw(path, weight, height, chars, advance_of):
+    """A BMFont pair: lineHeight = the font's ascent and descent = height, as a vector font's.
+    advance_of rounds the advances."""
     ttf = os.path.join(FONTS, f'RobotoCondensed-{weight}.ttf')
     asc, desc = ImageFont.truetype(ttf, 1000).getmetrics()
     font = ImageFont.truetype(ttf, height * 1000 / (asc + desc))
@@ -36,7 +37,7 @@ def draw(path, weight, height, chars):
         w, h = max(right - left, 0), max(bottom - top, 0)
         if x + w + 1 > side:
             x, y, row = 0, y + row + 1, 0
-        glyphs.append((ch, x, y, w, h, left, base + top, round(font.getlength(ch))))
+        glyphs.append((ch, x, y, w, h, left, base + top, advance_of(font.getlength(ch))))
         x, row = x + w + 1, max(row, h)
     sheet = Image.new('L', (side, y + row + 1), 0)
     pen = ImageDraw.Draw(sheet)
@@ -65,7 +66,9 @@ def main():
         xml = []
         for name, weight, height, chars in fonts:
             file = name.lower()
-            draw(os.path.join(out, file), weight, height, chars)
+            # The values' advances round down: to the nearest, a row of them came out wider than in
+            # the vector font and too near the thick arcs.
+            draw(os.path.join(out, file), weight, height, chars, int if name in ('Value', 'Compact', 'Large') else round)
             xml.append(f'        <font id="{name}" filename="{file}.fnt" antialias="true"/>')
         with open(os.path.join(out, 'fonts.xml'), 'w') as f:
             f.write('<resources>\n    <fonts>\n' + '\n'.join(xml) + '\n    </fonts>\n</resources>\n')

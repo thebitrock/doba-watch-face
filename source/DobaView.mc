@@ -12,8 +12,8 @@ import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
 import Toybox.Weather;
 
-// Data-dense, configurable watch face for round AMOLED and MIP Garmin watches, 240 to 466 px
-// (manifest.xml). Everything is laid out in shares of the screen size.
+// Data-dense, configurable watch face for AMOLED and MIP Garmin watches, 218 to 466 px
+// (manifest.xml). Everything is laid out in shares of the screen width.
 //
 //          ── top arc (daylight / battery / body battery) ──
 //                  sunrise  sunset
@@ -148,6 +148,7 @@ class DobaView extends WatchUi.WatchFace {
     var mFontText = Graphics.FONT_XTINY;
     var mFontTiny = Graphics.FONT_XTINY;
     var mFontArc = null;       // scalable font of the rows bent along the arcs, when the watch has one
+    var mBitmap = false;       // the data is drawn with bitmap fonts (see Fonts.mc)
     var mZones = [];
     var mSleeping = false;
     var mLowPower = false;     // asleep this frame: redrawn once a minute
@@ -331,6 +332,7 @@ class DobaView extends WatchUi.WatchFace {
 
         // A watch without Roboto Condensed as a scalable font gets the bitmap ones (see Fonts.mc).
         var bitmap = !hasFace(1);
+        mBitmap = bitmap;
         mFontValueS = dataFont(bitmap, "RobotoCondensedBold", mS * SIZE_VALUE, BitmapFonts.value(), Graphics.FONT_SMALL);
         mFontValueC = dataFont(bitmap, "RobotoCondensedBold", mS * SIZE_COMPACT, BitmapFonts.compact(), Graphics.FONT_TINY);
         mFontValue = valueSize == SIZE_VALUE ? mFontValueS
@@ -797,7 +799,8 @@ class DobaView extends WatchUi.WatchFace {
         dc.drawText(left + 2 * r + gap, y, font, text, LEFT);
         if (unit != null) {
             dc.setColor(textColor == WHITE ? C_DIM : textColor, T);
-            dc.drawText(left + 2 * r + gap + tw + gap * 0.5, y + mS * 0.008, mFontTiny, unit, LEFT);
+            // a bitmap unit hangs a pixel lower than a vector one: by the arc ends that pixel counts
+            dc.drawText(left + 2 * r + gap + tw + gap * 0.5, y + mS * 0.008 - (mBitmap ? 1 : 0), mFontTiny, unit, LEFT);
         }
     }
 
@@ -998,7 +1001,7 @@ class DobaView extends WatchUi.WatchFace {
     // above the plot, since there is no room beside it.
     function drawChartPair(dc, chart, side) {
         var x = mCx + side * mS * mPairX;
-        var w = mS * mPairW;
+        var w = mS * mPairW - (mS < 240 ? 2 : 0);   // at 218 px the outer corner came 0.2 px too near the arc
         var color = chartTint(chart);
         var r = mS * 0.022;
         var y = mS * (mYChart - 0.033) + mOy;

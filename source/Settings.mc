@@ -6,9 +6,14 @@ import Toybox.WatchUi;
 // Opt, so it always matches what the phone shows (resources/settings/settings.xml).
 module SettingsUi {
 
-    function root() {
+    // burnIn: the screen needs an always-on frame (AMOLED). A MIP face stays whole while the watch
+    // sleeps, so it gets no always-on settings.
+    function root(burnIn) {
         var menu = new WatchUi.Menu2({:title => Rez.Strings.AppName});
         for (var group = 0; group < Opt.GROUPS; group++) {
+            if (!burnIn && Opt.groupKeys(group).indexOf(Opt.AOD) >= 0) {
+                continue;
+            }
             // negative ids are groups, the rest are option keys
             menu.addItem(new WatchUi.MenuItem(Opt.groupTitle(group), null, -1 - group, null));
         }
@@ -88,4 +93,15 @@ class ChoiceDelegate extends WatchUi.Menu2InputDelegate {
         mRow.setSubLabel(Opt.values(mKey)[index]);
         WatchUi.popView(WatchUi.SLIDE_RIGHT);
     }
+}
+
+// monkeyc -t builds it in; run with `monkeydo <prg> <device> -t`.
+(:test)
+function testNoAlwaysOnMenuWithoutBurnIn(logger) {
+    var aod = 0;
+    while (Opt.groupKeys(aod).indexOf(Opt.AOD) < 0) {
+        aod++;
+    }
+    // AMOLED lists the group, MIP (no burn-in, no always-on frame) does not
+    return SettingsUi.root(true).findItemById(-1 - aod) >= 0 && SettingsUi.root(false).findItemById(-1 - aod) == -1;
 }

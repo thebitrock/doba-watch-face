@@ -10,7 +10,7 @@ import Toybox.WatchUi;
 // through them by itself: one build and one start for the whole run.
 module Demo {
 
-    (:demo) var sCase = null;     // the case on screen: [id, flags (1 worst, 2 nice, 4 always-on, 8 live charts), options]
+    (:demo) var sCase = null;     // the case on screen: [id, flags (1 worst, 2 nice, 4 always-on, 8 live charts, 16 low power), options]
     (:demo) var sIndex = 0;
     (:demo) var sFrames = 0;      // frames drawn of this case
     (:demo) var sShownAt = 0;     // System.getTimer() when it reported itself
@@ -53,6 +53,15 @@ module Demo {
 
     (:demo) function aod() {
         return flag(4);
+    }
+
+    // The watch is in low power (asleep) regardless of its state.
+    (:live) function sleeping() {
+        return false;
+    }
+
+    (:demo) function sleeping() {
+        return flag(16);
     }
 
     // Fixed values instead of what the watch reports; in a "worst" case the longest

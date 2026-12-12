@@ -144,6 +144,7 @@ class DobaView extends WatchUi.WatchFace {
     var mFontTiny = Graphics.FONT_XTINY;
     var mZones = [];
     var mSleeping = false;
+    var mLowPower = false;     // asleep this frame: redrawn once a minute
 
     // What the face shows: read every frame, the slow part once a minute.
     var mD = new DobaData();
@@ -460,7 +461,8 @@ class DobaView extends WatchUi.WatchFace {
 
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
-        var asleep = (mSleeping && d.burnIn) || Demo.aod();
+        mLowPower = mSleeping || Demo.sleeping();
+        var asleep = (mLowPower && d.burnIn) || Demo.aod();   // MIP shows the whole face asleep
         if (asleep && mAod == 4) {
             Demo.ready();
             return;      // always-on shows nothing
@@ -1228,8 +1230,9 @@ class DobaView extends WatchUi.WatchFace {
             Icons.draw(dc, icons[i][0], mCx - half - r, top + i * step, r, icons[i][1]);
         }
 
-        // Seconds: not in always-on (it is redrawn once a minute) and not while saving battery.
-        if (mSeconds && !mSaving && mGain == 255) {
+        // Seconds: not while the watch sleeps (always-on, or a MIP face in low power: both are
+        // redrawn once a minute) and not while saving battery.
+        if (mSeconds && !mSaving && mGain == 255 && !mLowPower) {
             dc.setColor(C_TEXT, T);
             dc.drawText(x, y - mTimeH * 0.2, mFontText, d.sec.format("%02d"), LEFT);
         }

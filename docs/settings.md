@@ -387,13 +387,13 @@ What stays on the screen while the watch sleeps. Always On Display itself is swi
 
 #### Always-on shows
 
-More content costs a little more battery. Everything is dimmed and shifts every minute to protect the screen.
+AMOLED watches only. More content costs a little more battery. Everything is dimmed and shifts every minute to protect the screen.
 
 Values: Nothing (black screen) · Time only · Time and date · Time, date and fields · **Whole face, dimmed**
 
 #### Always-on brightness
 
-«Low» is easier on the battery and on the eyes at night.
+AMOLED watches only. «Low» is easier on the battery and on the eyes at night.
 
 Values: Low · **Medium**
 

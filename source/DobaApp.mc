@@ -1,5 +1,6 @@
 import Toybox.Application;
 import Toybox.Lang;
+import Toybox.System;
 import Toybox.WatchUi;
 
 class DobaApp extends Application.AppBase {
@@ -17,7 +18,7 @@ class DobaApp extends Application.AppBase {
 
     // On-watch settings, reached from the watch's own watch face menu.
     function getSettingsView() {
-        return [ SettingsUi.root(), new MenuDelegate() ];
+        return [ SettingsUi.root(System.getDeviceSettings().requiresBurnInProtection), new MenuDelegate() ];
     }
 
     // Settings were changed on the phone (Connect IQ / Garmin Connect).

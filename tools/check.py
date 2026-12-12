@@ -44,6 +44,7 @@ LANGS = {'eng': 4, 'rus': 15, 'ukr': 36}             # position in the simulator
 # aod = force the always-on frame, worst = longest plausible values everywhere,
 # nice = a believable day (the pictures of the documentation; see DOCS below),
 # live = the charts read the simulator's own history instead of fixed values (their loaders run),
+# sleep = the watch is in low power (on MIP the whole face, redrawn once a minute),
 # devices = sizes the case runs on (default: 47 only), lang = watch language (default: eng).
 # Other watches than the Epix sizes run the cases marked ALL (see runs_on).
 # Cases in another language go last: each language switch restarts the simulator.
@@ -166,6 +167,9 @@ CASES = [
     # Epix --compare would count its changes.
     {'name': 'charts-sensors', 'config': {'layout': 3, 'chart': 4, 'chart2': 5}, 'live': True, 'devices': []},
     {'name': 'charts-daily', 'config': {'layout': 3, 'chart': 6, 'chart2': 8}, 'live': True, 'devices': []},
+    # A MIP watch in low power: the whole face, but no seconds. (On AMOLED this is the always-on
+    # frame, which the aod cases cover on the Epix.)
+    {'name': 'sleep', 'config': {}, 'sleep': True, 'devices': []},
     {'name': 'worst-rus', 'config': {'layout': 1, 'slot1': 7, 'slot2': 4, 'slot3': 8, 'slot4': 10, 'slot5': 9,
                                      'slot6': 3}, 'worst': True, 'lang': 'rus', 'devices': ALL},
     {'name': 'worst-ukr', 'config': {'layout': 1, 'slot1': 7, 'slot2': 4, 'slot3': 8, 'slot4': 10, 'slot5': 9,
@@ -284,7 +288,7 @@ def write_preset(batch, ids):
     rows = []
     for case, case_id in zip(batch, ids):
         flags = ((1 if case.get('worst') else 0) | (2 if case.get('nice') else 0) | (4 if case.get('aod') else 0)
-                 | (8 if case.get('live') else 0))
+                 | (8 if case.get('live') else 0) | (16 if case.get('sleep') else 0))
         rows.append(f'    <jsonData id="case{len(rows)}">{json.dumps([case_id, flags, case["config"]])}</jsonData>\n')
     os.makedirs(os.path.join(ROOT, 'demo', 'resources'), exist_ok=True)
     with open(os.path.join(ROOT, 'demo', 'resources', 'cases.xml'), 'w') as f:
@@ -295,7 +299,7 @@ def write_preset(batch, ids):
                 'module DemoPreset {\n'
                 f'    const HOLD = {HOLD};\n'
                 f'    const FIRST_HOLD = {FIRST_HOLD};\n\n'
-                '    // [id, flags (1 worst, 2 nice, 4 always-on, 8 live charts), options that differ from the defaults]\n'
+                '    // [id, flags (1 worst, 2 nice, 4 always-on, 8 live charts, 16 low power), options that differ from the defaults]\n'
                 '    function load(index) {\n'
                 '        var cases = [' + ', '.join(f'Rez.JsonData.case{i}' for i in range(len(rows))) + '];\n'
                 '        return index < cases.size() ? Application.loadResource(cases[index]) : null;\n'

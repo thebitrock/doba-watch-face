@@ -263,14 +263,14 @@
     <string id="G_aod">Always-on</string>
     <string id="D_aod">Что остаётся на экране, пока часы спят. Сам Always On Display включается в настройках экрана часов.</string>
     <string id="T_aod">Always-on показывает</string>
-    <string id="P_aod">Чем больше содержимого, тем чуть выше расход заряда. Всё приглушено и каждую минуту смещается, чтобы беречь экран.</string>
+    <string id="P_aod">Только для часов AMOLED. Чем больше содержимого, тем чуть выше расход заряда. Всё приглушено и каждую минуту смещается, чтобы беречь экран.</string>
     <string id="V_aod_0">Время и дата</string>
     <string id="V_aod_1">Время, дата и поля</string>
     <string id="V_aod_2">Только время</string>
     <string id="V_aod_3">Весь циферблат, приглушённо</string>
     <string id="V_aod_4">Ничего (чёрный экран)</string>
     <string id="T_aodLevel">Яркость always-on</string>
-    <string id="P_aodLevel">«Низкая» бережёт заряд и глаза ночью.</string>
+    <string id="P_aodLevel">Только для часов AMOLED. «Низкая» бережёт заряд и глаза ночью.</string>
     <string id="V_aodLevel_0">Низкая</string>
     <string id="V_aodLevel_1">Средняя</string>
     <string id="G_status">Значки статуса</string>

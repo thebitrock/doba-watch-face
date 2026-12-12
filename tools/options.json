@@ -709,9 +709,9 @@
             ["Nothing (black screen)", "Ничего (чёрный экран)", "Нічого (чорний екран)"]
           ],
           "hint": [
-            "More content costs a little more battery. Everything is dimmed and shifts every minute to protect the screen.",
-            "Чем больше содержимого, тем чуть выше расход заряда. Всё приглушено и каждую минуту смещается, чтобы беречь экран.",
-            "Що більше вмісту, то трохи вища витрата заряду. Усе приглушено й щохвилини зміщується, щоб берегти екран."
+            "AMOLED watches only. More content costs a little more battery. Everything is dimmed and shifts every minute to protect the screen.",
+            "Только для часов AMOLED. Чем больше содержимого, тем чуть выше расход заряда. Всё приглушено и каждую минуту смещается, чтобы беречь экран.",
+            "Лише для годинників AMOLED. Що більше вмісту, то трохи вища витрата заряду. Усе приглушено й щохвилини зміщується, щоб берегти екран."
           ]
         },
         {
@@ -722,7 +722,7 @@
             ["Low", "Низкая", "Низька"],
             ["Medium", "Средняя", "Середня"]
           ],
-          "hint": ["«Low» is easier on the battery and on the eyes at night.", "«Низкая» бережёт заряд и глаза ночью.", "«Низька» береже заряд і очі вночі."]
+          "hint": ["AMOLED watches only. «Low» is easier on the battery and on the eyes at night.", "Только для часов AMOLED. «Низкая» бережёт заряд и глаза ночью.", "Лише для годинників AMOLED. «Низька» береже заряд і очі вночі."]
         }
       ],
       "about": [

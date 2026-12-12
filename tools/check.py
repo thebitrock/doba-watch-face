@@ -5,6 +5,9 @@ the luminance of always-on frames, and the memory in use.
 
 usage: tools/check.py OUT_DIR [--devices 47,42,51] [--only NAME[,NAME*]] [--compare DIR] [--where]
 
+--devices takes the Epix sizes (42, 47, 51), the classes in CLASSES (one watch per kind of
+screen and set of typefaces, e.g. mip260) or any device id of the SDK that the manifest lists.
+
 The cases are built into one test app per watch size and language (monkey.demo.jungle, fixed
 data, see source/Demo.mc), which walks through them by itself while this script grabs each
 frame; the pictures are measured in parallel. Two runs of the same code give identical
@@ -29,12 +32,19 @@ KEY = os.path.join(CIQ, 'developer_key.der')
 TMP = os.path.join(ROOT, 'build', 'check')          # under $HOME, so the toolbox sees it too
 DEVICES = {'42': 'epix2pro42mm', '47': 'epix2pro47mm', '51': 'epix2pro51mm'}
 ALL = ['47', '42', '51']
+# One watch for each kind of screen and set of typefaces the face supports; the others of a
+# class draw the same pictures. 'nobionic': without the stock time typeface.
+CLASSES = {'amoled360': 'fr265s', 'amoled390': 'fr170', 'amoled416': 'fenix843mm', 'amoled454': 'fenix847mm',
+           'amoled454nobionic': 'fr970', 'amoled466': 'fenix9pro51mm', 'mip240': 'fenix7s', 'mip260': 'fenix7',
+           'mip260nobionic': 'fenix8solar47mm', 'mip280': 'fenix7x', 'mip280nobionic': 'enduro3'}
+REPS = list(CLASSES)
 LANGS = {'eng': 4, 'rus': 15, 'ukr': 36}             # position in the simulator's language menu
 
 # name, option overrides (property key -> value; everything else is the default),
 # aod = force the always-on frame, worst = longest plausible values everywhere,
 # nice = a believable day (the pictures of the documentation; see DOCS below),
 # devices = sizes the case runs on (default: 47 only), lang = watch language (default: eng).
+# Other watches than the Epix sizes run the cases marked ALL (see runs_on).
 # Cases in another language go last: each language switch restarts the simulator.
 CASES = [
     {'name': 'default', 'config': {}, 'devices': ALL},
@@ -207,6 +217,27 @@ def selected(name, only):
     return any(name == o or (o.endswith('*') and name.startswith(o[:-1])) for o in only)
 
 
+def device_id(dev):
+    return DEVICES.get(dev) or CLASSES.get(dev) or dev
+
+
+def device_file(dev, name):
+    return json.load(open(os.path.join(CIQ, 'Devices', device_id(dev), name)))
+
+
+def runs_on(case, dev, only, mip):
+    """Whether a case runs on a watch. The Epix sizes run what the case lists. Any other watch
+    runs the cases marked ALL; those in another language (each switch restarts the simulator) and
+    those of the 47 mm only when named in --only in full. MIP watches have no always-on frame."""
+    if case.get('aod') and mip:
+        return False
+    if dev in DEVICES:
+        return dev in case.get('devices', ['47'])
+    if 'lang' in case or 'devices' not in case:
+        return case['name'] in only
+    return True
+
+
 def toolbox(cmd):
     return subprocess.run(['toolbox', 'run', '-c', 'garmin', 'bash', '-c', cmd],
                           capture_output=True, text=True)
@@ -298,7 +329,7 @@ def finish(xwd, png, size, loc, arc_scale):
 def run_batch(batch, dev, out_dir, pool, retry=True):
     """Builds one test app that holds the cases, lets it walk through them and grabs each.
     Returns the results in the order of the batch (the measurements as futures)."""
-    device = DEVICES[dev]
+    device = device_id(dev)
     ids = [f"{c['name']}-{dev}" for c in batch]
     ensure_simulator(batch[0].get('lang', 'eng'))
     write_preset(batch, ids)
@@ -314,7 +345,7 @@ def run_batch(batch, dev, out_dir, pool, retry=True):
     with open(log_path, 'w') as log:
         subprocess.Popen([f'{SDK}/bin/monkeydo', prg, device], stdout=log, stderr=subprocess.STDOUT,
                          start_new_session=True)
-    loc = json.load(open(os.path.join(CIQ, 'Devices', device, 'simulator.json')))['display']['location']
+    loc = device_file(dev, 'simulator.json')['display']['location']
     size = loc['width']
     grab = Grabber()
     results = []
@@ -325,7 +356,10 @@ def run_batch(batch, dev, out_dir, pool, retry=True):
         time.sleep(0.03)
         lines = open(log_path).read().splitlines()
         if any('Error:' in l or 'Exception' in l for l in lines):
-            sys.exit(f'{ids[k]}: the app crashed\n' + '\n'.join(lines))
+            # the rest of this batch would crash the same way: report it, go on with the next one
+            details = next((l for l in lines if 'Details:' in l), next(l for l in lines if 'Error:' in l or 'Exception' in l))
+            grab.close()
+            return results + [{'id': ids[k], 'crash': details.strip()}]
         at = next((i for i, l in enumerate(lines) if l.startswith(f'DOBA-DEMO {ids[k]} ')), None)
         if at is None:
             if time.time() > deadline or any('app crash' in l for l in lines):
@@ -417,11 +451,20 @@ def main():
     failed = False
     pool = concurrent.futures.ProcessPoolExecutor()
     for dev in args.devices.split(','):       # grouped by size: switching devices is slow
-        cases = [c for c in CASES if dev in c.get('devices', ['47']) and selected(c['name'], only)]
-        size = {'42': 390, '47': 416, '51': 454}[dev]
+        mip = device_file(dev, 'compiler.json')['displayType'] == 'mip'
+        cases = [c for c in CASES if runs_on(c, dev, only, mip) and selected(c['name'], only)]
+        if not cases:
+            print(f'{dev}: no case runs on this watch', flush=True)
+            failed = True
+            continue
+        size = device_file(dev, 'simulator.json')['display']['location']['width']
         for lang in LANGS:                     # ... and by language: a switch restarts the simulator
             batch = [c for c in cases if c.get('lang', 'eng') == lang]
             for res in run_batch(batch, dev, out_dir, pool) if batch else []:
+                if 'crash' in res:
+                    print(f"{res['id']:<18} CRASH {res['crash']}", flush=True)
+                    failed = True
+                    continue
                 arc, edge, luma, at = res['measure'].result()
                 notes = []
                 if res['aod']:

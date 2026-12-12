@@ -788,9 +788,12 @@ class DobaView extends WatchUi.WatchFace {
         }
         var dx = mS * X_COL;
         var room = safeHalf(mS * mRowY[row] + mOy, r * 1.2) - side;
-        // keep a little extra from the edge when the row can afford it
+        // keep a little extra from the edge: all of it when the row can afford it, else as much as it
+        // can (a wide row at the bottom of a 260 px screen came within 8 px of its edge otherwise)
         if (room - mS * 0.015 >= side + mid) {
             room -= mS * 0.015;
+        } else if (room > side + mid) {
+            room = side + mid;
         }
         if (room < dx) {
             dx = room;

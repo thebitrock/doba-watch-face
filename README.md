@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/img/hero.png" alt="Doba watch face in five arrangements: two rows and two charts, three rows and a chart, the default face with three rows and two charts, a big chart and night mode" width="100%"></p>
+<p align="center"><img src="docs/img/hero.png" alt="Doba on five watches: Forerunner 255S, Venu X1, Epix Pro with three rows and two charts, fēnix 8 and fēnix 7 in night mode" width="100%"></p>
 
 # Doba
 
@@ -39,7 +39,7 @@ Doba is a data-dense, deeply configurable watch face for Garmin watches with an 
 
 ## Screenshots
 
-All pictures on this page come from the Connect IQ simulator (Epix Pro 47 mm) with sample data.
+All pictures on this page come from the Connect IQ simulator (Epix Pro 47 mm, unless the banner shows another watch) with sample data.
 
 <table>
 <tr>

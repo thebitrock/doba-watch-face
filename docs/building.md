@@ -152,6 +152,10 @@ MIP watches have no always-on frame: their screen keeps the whole face while the
 
 ```bash
 tools/check.py /tmp/doba-doc --devices 47 --only 'doc-*'   # screenshots with sample data
+tools/check.py /tmp/doba-doc --devices fr255s --only doc-big-chart     # the other watches of the banner
+tools/check.py /tmp/doba-doc --devices venux1 --only doc-pair-rows     # (HERO in tools/docs.py)
+tools/check.py /tmp/doba-doc --devices fenix847mm --only doc-rows-chart
+tools/check.py /tmp/doba-doc --devices fenix7 --only doc-night
 tools/docs.py /tmp/doba-doc                                # docs/settings*.md, docs/img, store/
 ```
 

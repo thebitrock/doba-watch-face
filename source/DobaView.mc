@@ -97,7 +97,8 @@ class DobaView extends WatchUi.WatchFace {
     var mArcPen = ARC_PEN;     // thickness of the edge arcs, as a fraction of the screen
     var mArcSegments = false;  // arcs cut into segments
     var mCurved = false;       // the top row and the device row follow their arcs
-    var mPreset = 0;           // 0 full, 1 large fields, 2 minimal, 3 two charts, 4 big chart, 5 three rows, 6 three rows + chart, 7 two rows + two charts
+    var mPreset = 0;           // 0 full, 1 large fields, 2 minimal, 3 two charts, 4 big chart, 5 three rows, 6 three rows + chart,
+                               // 7 two rows + two charts, 8 three rows + two charts
     var mSeconds = true;
     var mAod = 0;              // always-on shows: 0 time and date, 1 also the first row of fields,
                                // 2 time only, 3 the whole face dimmed, 4 nothing
@@ -128,6 +129,8 @@ class DobaView extends WatchUi.WatchFace {
     var mShowSun = true;
     var mChartCount = 1;       // charts this layout shows side by side: 0, 1 or 2
     var mChartH = CHART_H;
+    var mPairW = CHART_PAIR_W; // width of each of two charts side by side,
+    var mPairX = CHART_PAIR_X; // ... centered this far from the middle
     var mYSun = Y_SUN;         // top row
     var mYDate = 0.225;
     var mYTime = 0.415;
@@ -234,6 +237,8 @@ class DobaView extends WatchUi.WatchFace {
         mShowSun = mTopRow != 4;
         mChartCount = 1;
         mChartH = CHART_H;
+        mPairW = CHART_PAIR_W;
+        mPairX = CHART_PAIR_X;
         mYDate = 0.225;
         mYTime = 0.415;
         mRowY = [0.60, 0.69];
@@ -293,6 +298,18 @@ class DobaView extends WatchUi.WatchFace {
             mChartCount = 2;
             mYChart = 0.72;
             mChartH = 0.083;
+        } else if (mPreset == 8) {
+            // Three rows and two charts: nine fields, then two low charts side by side under their
+            // headings, under the smallest time. The charts stay above the device row and, at their
+            // outer corners, the same distance from the bottom arc as everything else.
+            mYTime = 0.365;
+            timeSize = 0.31;
+            mRowY = [0.50, 0.574, 0.648];
+            mChartCount = 2;
+            mYChart = 0.758;
+            mChartH = 0.062;
+            mPairW = 0.23;     // so low, their outer corners come near the arc: narrower and closer
+            mPairX = 0.152;    // together, they keep 18 px from it even with thick arcs
         }
 
         // A column of four status icons is 0.235 of the screen tall: where the first row of
@@ -927,8 +944,8 @@ class DobaView extends WatchUi.WatchFace {
     // One of two charts side by side (side = -1 left, 1 right): a heading of icon and labels
     // above the plot, since there is no room beside it.
     function drawChartPair(dc, chart, side) {
-        var x = mCx + side * mS * CHART_PAIR_X;
-        var w = mS * CHART_PAIR_W;
+        var x = mCx + side * mS * mPairX;
+        var w = mS * mPairW;
         var color = chartTint(chart);
         var r = mS * 0.022;
         var y = mS * (mYChart - 0.033) + mOy;

@@ -49,8 +49,12 @@ LANGS = {'eng': 4, 'rus': 15, 'ukr': 36}             # position in the simulator
 # devices = sizes the case runs on (default: 47 only), lang = watch language (default: eng).
 # Other watches than the Epix sizes run the cases marked ALL (see runs_on).
 # Cases in another language go last: each language switch restarts the simulator.
+# The cases were written against the "Full" layout, the default until 1.6.0: they keep it (FORMER)
+# unless they name a layout. Only those marked 'defaults' show what a first install shows.
+FORMER = {'layout': 0}
 CASES = [
-    {'name': 'default', 'config': {}, 'devices': ALL},
+    {'name': 'default', 'config': {}, 'defaults': True, 'devices': ALL},
+    {'name': 'full', 'config': {}, 'devices': ALL},
     {'name': 'health', 'config': {'theme': 3, 'topArc': 2, 'bottomArc': 2, 'chart': 1,
                                   'slot4': 8, 'slot5': 7, 'slot6': 5}},
     {'name': 'large', 'config': {'theme': 2, 'layout': 1, 'slot1': 3, 'slot2': 4, 'slot3': 5,
@@ -91,6 +95,21 @@ CASES = [
      'worst': True, 'aod': True, 'devices': ALL},
     {'name': 'worst-aod-pair-rows', 'config': {'layout': 7, 'aod': 3, 'chart': 4, 'chart2': 5}, 'worst': True,
      'aod': True, 'devices': ALL},
+    # three rows and two charts (layout 8), the default since 1.6.0
+    {'name': 'rows-pair', 'config': {'layout': 8}, 'devices': ALL},
+    {'name': 'worst-rows-pair', 'config': {'layout': 8, 'chart': 4, 'chart2': 5, 'slot1': 3, 'slot2': 4, 'slot3': 5,
+                                           'slot4': 7, 'slot5': 8, 'slot6': 9, 'slot7': 18, 'slot8': 25, 'slot9': 19},
+     'worst': True, 'devices': ALL},
+    {'name': 'worst-rows-pair-b', 'config': {'layout': 8, 'arcText': 0, 'topRow': 1, 'arcWidth': 2, 'chart': 4,
+                                             'chart2': 5, 'chartLabels': 1, 'slot1': 20, 'slot2': 25, 'slot3': 30,
+                                             'slot4': 26, 'slot5': 28, 'slot6': 22, 'slot7': 19, 'slot8': 23,
+                                             'slot9': 18}, 'worst': True, 'devices': ALL},
+    {'name': 'worst-rows-pair-c', 'config': {'layout': 8, 'timeFont': 5, 'timeSize': 2, 'chartStyle': 2},
+     'worst': True, 'devices': ALL},
+    {'name': 'worst-aod-rows-pair', 'config': {'layout': 8, 'aod': 3, 'chart': 4, 'chart2': 5, 'slot1': 3,
+                                               'slot2': 4, 'slot3': 5, 'slot4': 7, 'slot5': 8, 'slot6': 9,
+                                               'slot7': 18, 'slot8': 25, 'slot9': 19},
+     'worst': True, 'aod': True, 'devices': ALL},
     {'name': 'fields-a', 'config': {'layout': 5, 'slot1': 14, 'slot2': 15, 'slot3': 16, 'slot4': 17, 'slot5': 18,
                                     'slot6': 19, 'slot7': 20, 'slot8': 21, 'slot9': 22}},
     {'name': 'fields-b', 'config': {'layout': 5, 'slot1': 23, 'slot2': 24, 'slot3': 25, 'slot4': 26, 'slot5': 27,
@@ -181,7 +200,8 @@ CASES = [
 # The pictures of the documentation (tools/docs.py crops them into docs/img). They run only
 # when asked for: tools/check.py OUT --only 'doc-*'
 DOCS = [
-    ('default', {}),
+    ('default', {}),                                        # what a first install shows
+    ('full', {}),
     ('two-charts', {'layout': 3, 'theme': 1}),
     ('big-chart', {'layout': 4, 'theme': 6, 'chartStyle': 2, 'chartColor': 1}),
     ('three-rows', {'layout': 5, 'theme': 3, 'slot4': 4, 'slot5': 3, 'slot6': 5, 'slot7': 14, 'slot8': 15, 'slot9': 9}),
@@ -214,7 +234,8 @@ DOCS = [
     ('aod-full', {'aod': 3}, True),
     ('aod-full-two-charts', {'aod': 3, 'layout': 3, 'theme': 1}, True),
 ]
-CASES += [{'name': 'doc-' + d[0], 'config': d[1], 'nice': True, 'aod': len(d) > 2} for d in DOCS]
+CASES += [{'name': 'doc-' + d[0], 'config': d[1], 'nice': True, 'aod': len(d) > 2, 'defaults': d[0] == 'default'}
+          for d in DOCS]
 # ... and one of each preset, as the options table defines them
 _PRESETS = json.load(open(os.path.join(ROOT, 'tools', 'options.json'), encoding='utf-8'))['presets']
 CASES += [{'name': 'doc-preset-' + name, 'config': {k: int(v) for k, v in _PRESETS[i].items()}, 'nice': True}
@@ -292,7 +313,8 @@ def write_preset(batch, ids):
     for case, case_id in zip(batch, ids):
         flags = ((1 if case.get('worst') else 0) | (2 if case.get('nice') else 0) | (4 if case.get('aod') else 0)
                  | (8 if case.get('live') else 0) | (16 if case.get('sleep') else 0))
-        rows.append(f'    <jsonData id="case{len(rows)}">{json.dumps([case_id, flags, case["config"]])}</jsonData>\n')
+        config = case['config'] if case.get('defaults') else {**FORMER, **case['config']}
+        rows.append(f'    <jsonData id="case{len(rows)}">{json.dumps([case_id, flags, config])}</jsonData>\n')
     os.makedirs(os.path.join(ROOT, 'demo', 'resources'), exist_ok=True)
     with open(os.path.join(ROOT, 'demo', 'resources', 'cases.xml'), 'w') as f:
         f.write('<resources>\n' + ''.join(rows) + '</resources>\n')

@@ -371,14 +371,17 @@ def run_batch(batch, dev, out_dir, pool, retry=True):
         lines = open(log_path).read().splitlines()
         if any('Error:' in l or 'Exception' in l for l in lines):
             grab.close()
-            if retry:
-                # once in a while the simulator fails right after a device switch: try again afresh
-                stop_simulator()
-                return results + run_batch(batch[k:], dev, out_dir, pool, retry=False)
-            # it crashes again: report it (the log goes beside the pictures), go on with the next batch
-            shutil.copy(log_path, os.path.join(out_dir, f'{ids[k]}-crash.log'))
             details = next((l for l in lines if 'Details:' in l), next(l for l in lines if 'Error:' in l or 'Exception' in l))
             at = next((l for l in lines if l.strip().startswith('- ')), '')
+            if retry:
+                # once in a while the simulator fails right after a device switch: say so, keep the log,
+                # and try the rest again afresh (with the cases still waiting for their picture)
+                shutil.copy(log_path, os.path.join(out_dir, f'{ids[k]}-crash-1.log'))
+                print(f"{ids[k]:<18} RETRY {details.strip()} {at.strip()}", flush=True)
+                stop_simulator()
+                return results + run_batch(batch[k:] + again, dev, out_dir, pool, retry=False)
+            # it crashes again: report it (the log goes beside the pictures), go on with the next batch
+            shutil.copy(log_path, os.path.join(out_dir, f'{ids[k]}-crash.log'))
             return results + [{'id': ids[k], 'crash': details.strip() + ' ' + at.strip()}]
         at = next((i for i, l in enumerate(lines) if l.startswith(f'DOBA-DEMO {ids[k]} ')), None)
         if at is None:
@@ -478,9 +481,11 @@ def main():
             failed = True
             continue
         size = device_file(dev, 'simulator.json')['display']['location']['width']
+        done = set()
         for lang in LANGS:                     # ... and by language: a switch restarts the simulator
             batch = [c for c in cases if c.get('lang', 'eng') == lang]
             for res in run_batch(batch, dev, out_dir, pool) if batch else []:
+                done.add(res['id'])
                 if 'crash' in res:
                     print(f"{res['id']:<18} CRASH {res['crash']}", flush=True)
                     failed = True
@@ -502,6 +507,11 @@ def main():
                         notes.append(f'{diff} px differ')
                         failed |= float(diff) > 0
                 print(f"{res['id']:<18} mem {res['mem']:5.1f}k  " + '  '.join(notes), flush=True)
+        # every case gets a line: one the app never showed (after a crash, say) is a failure too
+        for case in cases:
+            if f"{case['name']}-{dev}" not in done:
+                print(f"{case['name'] + '-' + dev:<18} MISSING", flush=True)
+                failed = True
     subprocess.run(['pkill', '-f', 'monkeydodeux.MonkeyDoDeux'])
     sys.exit(1 if failed else 0)
 

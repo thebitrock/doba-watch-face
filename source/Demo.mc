@@ -10,7 +10,7 @@ import Toybox.WatchUi;
 // through them by itself: one build and one start for the whole run.
 module Demo {
 
-    (:demo) var sCase = null;     // the case on screen: [id, flags (1 worst, 2 nice, 4 always-on), options]
+    (:demo) var sCase = null;     // the case on screen: [id, flags (1 worst, 2 nice, 4 always-on, 8 live charts, 16 low power), options]
     (:demo) var sIndex = 0;
     (:demo) var sFrames = 0;      // frames drawn of this case
     (:demo) var sShownAt = 0;     // System.getTimer() when it reported itself
@@ -53,6 +53,15 @@ module Demo {
 
     (:demo) function aod() {
         return flag(4);
+    }
+
+    // The watch is in low power (asleep) regardless of its state.
+    (:live) function sleeping() {
+        return false;
+    }
+
+    (:demo) function sleeping() {
+        return flag(16);
     }
 
     // Fixed values instead of what the watch reports; in a "worst" case the longest
@@ -186,12 +195,16 @@ module Demo {
         return flag(1) ? ["WED", 28, "MAY", 5] : ["SUN", 6, "DEC", 12];
     }
 
-    // [values, goals of the days or chance of rain of the hours] for a chart metric.
+    // [values, goals of the days or chance of rain of the hours] for a chart metric; null = read
+    // the watch (in a "live" case too, so that the loaders run on the simulator's history).
     (:live) function chart(type) {
         return null;
     }
 
     (:demo) function chart(type) {
+        if (flag(8)) {
+            return null;
+        }
         var worst = flag(1);
         if (type == Chart.FORECAST) {
             var temps = [-3, -3, -2, -1, 0, 1, 1, 0, -1, -2, -4, -5];

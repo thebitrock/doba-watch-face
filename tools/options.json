@@ -201,7 +201,7 @@
         {
           "key": "layout",
           "title": ["Layout", "Раскладка", "Розкладка"],
-          "default": 0,
+          "default": 8,
           "values": [
             ["Full", "Полная", "Повна"],
             ["Large fields", "Крупные поля", "Великі поля"],
@@ -210,12 +210,12 @@
             ["Big chart", "Большой график", "Великий графік"],
             ["Three rows", "Три строки", "Три рядки"],
             ["Three rows and a chart", "Три строки и график", "Три рядки й графік"],
-            ["Two rows and two charts", "Две строки и два графика", "Два рядки й два графіки"]
+            ["Two rows and two charts", "Две строки и два графика", "Два рядки й два графіки"], ["Three rows and two charts", "Три строки и два графика", "Три рядки й два графіки"]
           ],
           "hint": [
-            "How many fields and charts are on the face. Full: 6 fields and a chart. Large fields: 6 big fields. Minimal: a big time and 3 fields. Two charts, Big chart: 3 fields and charts. Three rows: 9 fields. Three rows and a chart, Two rows and two charts: the fullest, with a smaller time.",
-            "Сколько полей и графиков на циферблате. Полная: 6 полей и график. Крупные поля: 6 крупных полей. Минимал: крупное время и 3 поля. Два графика, Большой график: 3 поля и графики. Три строки: 9 полей. Три строки и график, Две строки и два графика: самые насыщенные, время в них меньше.",
-            "Скільки полів і графіків на циферблаті. Повна: 6 полів і графік. Великі поля: 6 великих полів. Мінімал: великий час і 3 поля. Два графіки, Великий графік: 3 поля і графіки. Три рядки: 9 полів. Три рядки й графік, Два рядки й два графіки: найнасиченіші, час у них менший."
+            "How many fields and charts are on the face. Full: 6 fields and a chart. Large fields: 6 big fields. Minimal: a big time and 3 fields. Two charts, Big chart: 3 fields and charts. Three rows: 9 fields. Three rows and a chart, Two rows and two charts: dense, with a smaller time. Three rows and two charts: the fullest, 9 fields and 2 charts.",
+            "Сколько полей и графиков на циферблате. Полная: 6 полей и график. Крупные поля: 6 крупных полей. Минимал: крупное время и 3 поля. Два графика, Большой график: 3 поля и графики. Три строки: 9 полей. Три строки и график, Две строки и два графика: насыщенные, время в них меньше. Три строки и два графика: самая насыщенная, 9 полей и 2 графика.",
+            "Скільки полів і графіків на циферблаті. Повна: 6 полів і графік. Великі поля: 6 великих полів. Мінімал: великий час і 3 поля. Два графіки, Великий графік: 3 поля і графіки. Три рядки: 9 полів. Три рядки й графік, Два рядки й два графіки: насичені, час у них менший. Три рядки й два графіки: найнасиченіша, 9 полів і 2 графіки."
           ]
         },
         {
@@ -284,7 +284,7 @@
             ["Pridi", "Pridi", "Pridi"],
             ["Sakkal Majalla Bold", "Sakkal Majalla Bold", "Sakkal Majalla Bold"]
           ],
-          "hint": ["The typeface of the big time digits: bold and squared (Bionic), narrow (Roboto Condensed), classic (Swiss 721), round (Noto Sans), slab (Pridi) or with serifs (Sakkal Majalla).", "Шрифт крупных цифр времени: жирный квадратный (Bionic), узкий (Roboto Condensed), классический (Swiss 721), округлый (Noto Sans), брусковый (Pridi) или с засечками (Sakkal Majalla).", "Шрифт великих цифр часу: жирний квадратний (Bionic), вузький (Roboto Condensed), класичний (Swiss 721), округлий (Noto Sans), брусковий (Pridi) або із засічками (Sakkal Majalla)."]
+          "hint": ["The typeface of the big time digits: bold and squared (Bionic), narrow (Roboto Condensed), classic (Swiss 721), round (Noto Sans), slab (Pridi) or with serifs (Sakkal Majalla). Not every watch has every typeface: where one is missing, the time is drawn in Bionic, or in Roboto Condensed on watches without Bionic.", "Шрифт крупных цифр времени: жирный квадратный (Bionic), узкий (Roboto Condensed), классический (Swiss 721), округлый (Noto Sans), брусковый (Pridi) или с засечками (Sakkal Majalla). Не на всех часах есть все шрифты: где нужного нет, время рисуется шрифтом Bionic, а если нет и его — Roboto Condensed.", "Шрифт великих цифр часу: жирний квадратний (Bionic), вузький (Roboto Condensed), класичний (Swiss 721), округлий (Noto Sans), брусковий (Pridi) або із засічками (Sakkal Majalla). Не на всіх годинниках є всі шрифти: де потрібного немає, час малюється шрифтом Bionic, а якщо немає і його — Roboto Condensed."]
         },
         {
           "key": "timeSize",
@@ -709,9 +709,9 @@
             ["Nothing (black screen)", "Ничего (чёрный экран)", "Нічого (чорний екран)"]
           ],
           "hint": [
-            "More content costs a little more battery. Everything is dimmed and shifts every minute to protect the screen.",
-            "Чем больше содержимого, тем чуть выше расход заряда. Всё приглушено и каждую минуту смещается, чтобы беречь экран.",
-            "Що більше вмісту, то трохи вища витрата заряду. Усе приглушено й щохвилини зміщується, щоб берегти екран."
+            "AMOLED watches only. More content costs a little more battery. Everything is dimmed and shifts every minute to protect the screen.",
+            "Только для часов AMOLED. Чем больше содержимого, тем чуть выше расход заряда. Всё приглушено и каждую минуту смещается, чтобы беречь экран.",
+            "Лише для годинників AMOLED. Що більше вмісту, то трохи вища витрата заряду. Усе приглушено й щохвилини зміщується, щоб берегти екран."
           ]
         },
         {
@@ -722,7 +722,7 @@
             ["Low", "Низкая", "Низька"],
             ["Medium", "Средняя", "Середня"]
           ],
-          "hint": ["«Low» is easier on the battery and on the eyes at night.", "«Низкая» бережёт заряд и глаза ночью.", "«Низька» береже заряд і очі вночі."]
+          "hint": ["AMOLED watches only. «Low» is easier on the battery and on the eyes at night.", "Только для часов AMOLED. «Низкая» бережёт заряд и глаза ночью.", "Лише для годинників AMOLED. «Низька» береже заряд і очі вночі."]
         }
       ],
       "about": [

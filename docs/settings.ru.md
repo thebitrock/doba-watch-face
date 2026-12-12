@@ -56,7 +56,7 @@
 
 <table>
 <tr>
-<td align="center" valign="top" width="220"><img src="img/default.png" width="200" alt=""><br>Все данные</td>
+<td align="center" valign="top" width="220"><img src="img/full.png" width="200" alt=""><br>Все данные</td>
 <td align="center" valign="top" width="220"><img src="img/preset-health.png" width="200" alt=""><br>Здоровье</td>
 <td align="center" valign="top" width="220"><img src="img/preset-active.png" width="200" alt=""><br>Активный день</td>
 <td align="center" valign="top" width="220"><img src="img/preset-minimal.png" width="200" alt=""><br>Минимал</td>
@@ -76,7 +76,7 @@
 
 <table>
 <tr>
-<td align="center" valign="top" width="220"><img src="img/default.png" width="200" alt=""><br>Полная</td>
+<td align="center" valign="top" width="220"><img src="img/full.png" width="200" alt=""><br>Полная</td>
 <td align="center" valign="top" width="220"><img src="img/large.png" width="200" alt=""><br>Крупные поля</td>
 <td align="center" valign="top" width="220"><img src="img/minimal.png" width="200" alt=""><br>Минимал</td>
 <td align="center" valign="top" width="220"><img src="img/two-charts.png" width="200" alt=""><br>Два графика</td>
@@ -86,6 +86,9 @@
 <td align="center" valign="top" width="220"><img src="img/three-rows.png" width="200" alt=""><br>Три строки</td>
 <td align="center" valign="top" width="220"><img src="img/rows-chart.png" width="200" alt=""><br>Три строки и график</td>
 <td align="center" valign="top" width="220"><img src="img/pair-rows.png" width="200" alt=""><br>Две строки и два графика</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="220"><img src="img/default.png" width="200" alt=""><br>Три строки и два графика</td>
 </tr>
 </table>
 
@@ -109,9 +112,9 @@
 
 #### Раскладка
 
-Сколько полей и графиков на циферблате. Полная: 6 полей и график. Крупные поля: 6 крупных полей. Минимал: крупное время и 3 поля. Два графика, Большой график: 3 поля и графики. Три строки: 9 полей. Три строки и график, Две строки и два графика: самые насыщенные, время в них меньше.
+Сколько полей и графиков на циферблате. Полная: 6 полей и график. Крупные поля: 6 крупных полей. Минимал: крупное время и 3 поля. Два графика, Большой график: 3 поля и графики. Три строки: 9 полей. Три строки и график, Две строки и два графика: насыщенные, время в них меньше. Три строки и два графика: самая насыщенная, 9 полей и 2 графика.
 
-Значения: **Полная** · Крупные поля · Минимал · Два графика · Большой график · Три строки · Три строки и график · Две строки и два графика
+Значения: Полная · Крупные поля · Минимал · Два графика · Большой график · Три строки · Три строки и график · Две строки и два графика · **Три строки и два графика**
 
 #### Верхняя строка (под верхней дугой)
 
@@ -152,7 +155,7 @@
 
 #### Шрифт времени
 
-Шрифт крупных цифр времени: жирный квадратный (Bionic), узкий (Roboto Condensed), классический (Swiss 721), округлый (Noto Sans), брусковый (Pridi) или с засечками (Sakkal Majalla).
+Шрифт крупных цифр времени: жирный квадратный (Bionic), узкий (Roboto Condensed), классический (Swiss 721), округлый (Noto Sans), брусковый (Pridi) или с засечками (Sakkal Majalla). Не на всех часах есть все шрифты: где нужного нет, время рисуется шрифтом Bionic, а если нет и его — Roboto Condensed.
 
 Значения: **Bionic Bold** · Roboto Condensed Bold · Swiss 721 Bold · Roboto Condensed · Swiss 721 · Noto Sans · Pridi · Sakkal Majalla Bold
 
@@ -387,13 +390,13 @@
 
 #### Always-on показывает
 
-Чем больше содержимого, тем чуть выше расход заряда. Всё приглушено и каждую минуту смещается, чтобы беречь экран.
+Только для часов AMOLED. Чем больше содержимого, тем чуть выше расход заряда. Всё приглушено и каждую минуту смещается, чтобы беречь экран.
 
 Значения: Ничего (чёрный экран) · Только время · Время и дата · Время, дата и поля · **Весь циферблат, приглушённо**
 
 #### Яркость always-on
 
-«Низкая» бережёт заряд и глаза ночью.
+Только для часов AMOLED. «Низкая» бережёт заряд и глаза ночью.
 
 Значения: Низкая · **Средняя**
 

@@ -46,6 +46,7 @@
             <listEntry value="5">@Strings.V_layout_5</listEntry>
             <listEntry value="6">@Strings.V_layout_6</listEntry>
             <listEntry value="7">@Strings.V_layout_7</listEntry>
+            <listEntry value="8">@Strings.V_layout_8</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.topRow" title="@Strings.T_topRow" prompt="@Strings.P_topRow">

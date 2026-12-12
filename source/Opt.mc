@@ -66,10 +66,10 @@ module Opt {
     const KEYS = ["preset", "theme", "icons", "layout", "topRow", "weatherExtra", "seconds", "timeFont", "timeSize", "minuteColor", "leadingZero", "dateFormat", "slot1", "slot2", "slot3", "slot4", "slot5", "slot6", "slot7", "slot8", "slot9", "showUnits", "stateColor", "tzOffset", "topArc", "bottomArc", "arcStyle", "arcWidth", "arcText", "chart", "chart2", "chart3", "chartSpan", "chartStyle", "chartColor", "chartLabels", "chartRotate", "aod", "aodLevel", "stPhone", "stLowBatt", "stDnd", "stSleep", "stAlarm", "stMove", "stCharging", "holdFields", "holdChart", "saver", "night", "chartPos"];
 
     // Default value of each option (booleans as 1 / 0).
-    const DEFAULTS = [0, 2, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 2, 4, 3, 5, 6, 7, 9, 1, 0, 12, 0, 0, 0, 0, 1, 0, 1, 3, 1, 0, 0, 0, 0, 3, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0];
+    const DEFAULTS = [0, 2, 0, 8, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 2, 4, 3, 5, 6, 7, 9, 1, 0, 12, 0, 0, 0, 0, 1, 0, 1, 3, 1, 0, 0, 0, 0, 3, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0];
 
     // Number of values of each option; 0 marks a boolean.
-    const SIZES = [6, 13, 2, 8, 5, 5, 0, 8, 3, 4, 0, 4, 33, 33, 33, 33, 33, 33, 33, 33, 33, 0, 0, 27, 7, 8, 2, 3, 2, 14, 14, 14, 4, 3, 3, 3, 4, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 3];
+    const SIZES = [6, 13, 2, 9, 5, 5, 0, 8, 3, 4, 0, 4, 33, 33, 33, 33, 33, 33, 33, 33, 33, 0, 0, 27, 7, 8, 2, 3, 2, 14, 14, 14, 4, 3, 3, 3, 4, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 3];
 
     function title(key) {
         return [Rez.Strings.T_preset, Rez.Strings.T_theme, Rez.Strings.T_icons, Rez.Strings.T_layout,
@@ -103,7 +103,8 @@ module Opt {
                 return [Rez.Strings.V_icons_0, Rez.Strings.V_icons_1];
             case LAYOUT:
                 return [Rez.Strings.V_layout_0, Rez.Strings.V_layout_1, Rez.Strings.V_layout_2, Rez.Strings.V_layout_3,
-                        Rez.Strings.V_layout_4, Rez.Strings.V_layout_5, Rez.Strings.V_layout_6, Rez.Strings.V_layout_7];
+                        Rez.Strings.V_layout_4, Rez.Strings.V_layout_5, Rez.Strings.V_layout_6, Rez.Strings.V_layout_7,
+                        Rez.Strings.V_layout_8];
             case TOP_ROW:
                 return [Rez.Strings.V_topRow_0, Rez.Strings.V_topRow_1, Rez.Strings.V_topRow_2, Rez.Strings.V_topRow_3,
                         Rez.Strings.V_topRow_4];

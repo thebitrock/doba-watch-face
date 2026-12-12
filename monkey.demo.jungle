@@ -2,4 +2,43 @@ project.manifest = manifest.xml
 # Test build: fixed data for reproducible screenshots (see source/Demo.mc, tools/check.py).
 base.sourcePath = source;demo
 base.resourcePath = $(base.resourcePath);demo/resources
-base.excludeAnnotations = live
+base.excludeAnnotations = live;bitmapfonts
+
+# Watches without Roboto Condensed as a scalable font: the bitmap fonts of their screen width
+# (tools/fonts.py, source/Fonts.mc).
+venu2.resourcePath = $(venu2.resourcePath);fonts/416
+venu2.excludeAnnotations = live;vectorfonts
+venu2plus.resourcePath = $(venu2plus.resourcePath);fonts/416
+venu2plus.excludeAnnotations = live;vectorfonts
+venu2s.resourcePath = $(venu2s.resourcePath);fonts/360
+venu2s.excludeAnnotations = live;vectorfonts
+venu3.resourcePath = $(venu3.resourcePath);fonts/454
+venu3.excludeAnnotations = live;vectorfonts
+venu3s.resourcePath = $(venu3s.resourcePath);fonts/390
+venu3s.excludeAnnotations = live;vectorfonts
+vivoactive5.resourcePath = $(vivoactive5.resourcePath);fonts/390
+vivoactive5.excludeAnnotations = live;vectorfonts
+approachs50.resourcePath = $(approachs50.resourcePath);fonts/390
+approachs50.excludeAnnotations = live;vectorfonts
+descentg2.resourcePath = $(descentg2.resourcePath);fonts/390
+descentg2.excludeAnnotations = live;vectorfonts
+d2airx10.resourcePath = $(d2airx10.resourcePath);fonts/416
+d2airx10.excludeAnnotations = live;vectorfonts
+instinct3amoled45mm.resourcePath = $(instinct3amoled45mm.resourcePath);fonts/390
+instinct3amoled45mm.excludeAnnotations = live;vectorfonts
+instinct3amoled50mm.resourcePath = $(instinct3amoled50mm.resourcePath);fonts/416
+instinct3amoled50mm.excludeAnnotations = live;vectorfonts
+instinctcrossoveramoled.resourcePath = $(instinctcrossoveramoled.resourcePath);fonts/390
+instinctcrossoveramoled.excludeAnnotations = live;vectorfonts
+fr255.resourcePath = $(fr255.resourcePath);fonts/260
+fr255.excludeAnnotations = live;vectorfonts
+fr255m.resourcePath = $(fr255m.resourcePath);fonts/260
+fr255m.excludeAnnotations = live;vectorfonts
+fr255s.resourcePath = $(fr255s.resourcePath);fonts/218
+fr255s.excludeAnnotations = live;vectorfonts
+fr255sm.resourcePath = $(fr255sm.resourcePath);fonts/218
+fr255sm.excludeAnnotations = live;vectorfonts
+venusq2.resourcePath = $(venusq2.resourcePath);fonts/320
+venusq2.excludeAnnotations = live;vectorfonts
+venusq2m.resourcePath = $(venusq2m.resourcePath);fonts/320
+venusq2m.excludeAnnotations = live;vectorfonts

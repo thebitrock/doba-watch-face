@@ -14,6 +14,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG = os.path.join(ROOT, 'docs', 'img')
@@ -118,11 +119,11 @@ T = {
 # The pictures shown under each group: (picture, caption). A caption is a text triple, or
 # ('layout', n) / ('preset', n) / ('aod', n) to take the name of that value from the options.
 PICTURES = {
-    'presets': [('default', ('preset', 1)), ('preset-health', ('preset', 2)), ('preset-active', ('preset', 3)),
+    'presets': [('full', ('preset', 1)), ('preset-health', ('preset', 2)), ('preset-active', ('preset', 3)),
                 ('preset-minimal', ('preset', 4))],
-    'look': [('default', ('layout', 0)), ('large', ('layout', 1)), ('minimal', ('layout', 2)),
+    'look': [('full', ('layout', 0)), ('large', ('layout', 1)), ('minimal', ('layout', 2)),
              ('two-charts', ('layout', 3)), ('big-chart', ('layout', 4)), ('three-rows', ('layout', 5)),
-             ('rows-chart', ('layout', 6)), ('pair-rows', ('layout', 7))],
+             ('rows-chart', ('layout', 6)), ('pair-rows', ('layout', 7)), ('default', ('layout', 8))],
     'time': [('look-custom', ['Roboto Condensed Bold, white minutes, date «SUN 06.12»',
                               'Roboto Condensed Bold, белые минуты, дата «SUN 06.12»',
                               'Roboto Condensed Bold, білі хвилини, дата «SUN 06.12»']),
@@ -266,11 +267,23 @@ def settings_guide(spec, lang):
 
 # ----------------------------------------------------------------------------- pictures
 
-def face(shots, name, out):
-    """The round screen of a screenshot, everything outside it transparent."""
-    c = SIZE / 2 - 0.5
-    magick(os.path.join(shots, f'doc-{name}-47.png'), '-crop', f'{SIZE}x{SIZE}+12+12', '+repage', '-alpha', 'set',
-           '(', '-size', f'{SIZE}x{SIZE}', 'xc:none', '-fill', 'white', '-draw', f'circle {c},{c} {c},1', ')',
+def screen_size(dev):
+    """Width and height of a watch screen: '47' is the watch of the guide's pictures."""
+    if dev == '47':
+        return SIZE, SIZE
+    path = os.path.expanduser(f'~/.Garmin/ConnectIQ/Devices/{dev}/simulator.json')
+    location = json.load(open(path))['display']['location']
+    return location['width'], location['height']
+
+
+def face(shots, name, out, dev='47'):
+    """The screen of a screenshot, everything outside it transparent: a circle, or on a rectangular
+    screen a rectangle with round corners."""
+    w, h = screen_size(dev)
+    c = w / 2 - 0.5
+    shape = f'circle {c},{c} {c},1' if w == h else f'roundrectangle 0,0 {w - 1},{h - 1} {w * 0.2},{w * 0.2}'
+    magick(os.path.join(shots, f'doc-{name}-{dev}.png'), '-crop', f'{w}x{h}+12+12', '+repage', '-alpha', 'set',
+           '(', '-size', f'{w}x{h}', 'xc:none', '-fill', 'white', '-draw', shape, ')',
            '-compose', 'DstIn', '-composite', '-strip', out)
 
 
@@ -310,21 +323,59 @@ def anatomy(out):
     magick(*args, *draw, '-strip', out)
 
 
-def hero(out):
-    """1440x720 banner: five faces, the name and what is inside."""
-    faces = []   # the outer faces first: each one tucks under its inner neighbour
-    for name, diameter, dx in (('big-chart', 190, -590), ('night', 190, 590), ('pair-rows', 290, -360),
-                               ('rows-chart', 290, 360), ('default', 420, 0)):
-        faces += [*watch(name, diameter), '-gravity', 'center', '-geometry', f'{dx:+d}+28', '-compose', 'over',
-                  '-composite']
-    magick('-size', '1440x720', 'xc:#0e0e10', *faces,
-           '-gravity', 'north', '-stroke', 'none', '-font', FONT, '-fill', '#f2f2f2', '-pointsize', '64',
-           '-kerning', '6', '-annotate', '+0+22', 'DOBA', '-kerning', '0',
-           '-font', FONT_TEXT, '-fill', '#a8a8ad', '-pointsize', '27', '-annotate', '+0+98',
-           'Data-dense, deeply configurable watch face for Garmin Epix Pro (Gen 2)',
-           '-gravity', 'south', '-fill', '#8c8c92', '-pointsize', '23', '-annotate', '+0+30',
-           '8 layouts  ·  33 data fields  ·  13 charts  ·  12 themes  ·  always-on  ·  night mode',
-           '-strip', out)
+# The watches of the banner, the outer ones first: each tucks under its inner neighbour.
+# (screenshot case, watch, width of the screen on the banner, offset from the middle)
+HERO = [('big-chart', 'fr255s', 180, -590), ('night', 'fenix7', 180, 590), ('pair-rows', 'venux1', 270, -365),
+        ('rows-chart', 'fenix847mm', 280, 365), ('default', '47', 400, 0)]
+
+
+def body(screen, width, dev):
+    """Magick arguments for a watch around a screen: a plain case and its buttons (our own drawing,
+    not Garmin's artwork), as one layer."""
+    w, h = screen_size(dev)
+    height = round(width * h / w)
+    rim, knob = round(width * 0.06), round(width * 0.035)
+    full_w, full_h = width + 2 * (rim + knob), height + 2 * (rim + knob)
+    cx, cy = full_w / 2 - 0.5, full_h / 2 - 0.5
+    buttons = ['-stroke', '#4a4a52', '-strokewidth', str(knob * 2), '-fill', 'none']
+    if w == h:
+        r = width / 2 + rim
+        for start, stop in ((-37, -23), (23, 37), (143, 157), (173, 187), (203, 217)):   # two right, three left
+            buttons += ['-draw', f'ellipse {cx},{cy} {r},{r} {start},{stop}']
+        case = f'circle {cx},{cy} {cx},{cy - r}'
+        glass = f'circle {cx},{cy} {cx},{cy - width / 2 - 2}'
+    else:
+        right = cx + width / 2 + rim
+        for y in (cy - height * 0.2, cy + height * 0.08):
+            buttons += ['-draw', f'line {right},{y} {right},{y + height * 0.13}']
+        corner = width * 0.2 + rim
+        case = (f'roundrectangle {cx - width / 2 - rim},{cy - height / 2 - rim} '
+                f'{cx + width / 2 + rim},{cy + height / 2 + rim} {corner},{corner}')
+        glass = (f'roundrectangle {cx - width / 2 - 2},{cy - height / 2 - 2} '
+                 f'{cx + width / 2 + 2},{cy + height / 2 + 2} {width * 0.2},{width * 0.2}')
+    return ['(', '-size', f'{full_w}x{full_h}', 'xc:none', *buttons, '-fill', '#1d1d21', '-stroke', '#4a4a52',
+            '-strokewidth', '2', '-draw', case, '-fill', '#000000', '-stroke', '#2c2c33', '-draw', glass,
+            '-stroke', 'none', '(', screen, '-resize', f'{width}x{height}', ')',
+            '-gravity', 'center', '-compose', 'over', '-composite', ')']
+
+
+def hero(shots, out):
+    """1440x720 banner: five watches, the name and what is inside."""
+    with tempfile.TemporaryDirectory() as tmp:
+        watches = []
+        for case, dev, width, dx in HERO:
+            screen = os.path.join(tmp, f'{dev}.png')
+            face(shots, case, screen, dev)
+            watches += [*body(screen, width, dev), '-gravity', 'center', '-geometry', f'{dx:+d}+30',
+                        '-compose', 'over', '-composite']
+        magick('-size', '1440x720', 'xc:#0e0e10', *watches,
+               '-gravity', 'north', '-stroke', 'none', '-font', FONT, '-fill', '#f2f2f2', '-pointsize', '64',
+               '-kerning', '6', '-annotate', '+0+22', 'DOBA', '-kerning', '0',
+               '-font', FONT_TEXT, '-fill', '#a8a8ad', '-pointsize', '27', '-annotate', '+0+98',
+               'Data-dense, deeply configurable watch face for Garmin AMOLED and MIP watches',
+               '-gravity', 'south', '-fill', '#8c8c92', '-pointsize', '23', '-annotate', '+0+22',
+               '9 layouts  ·  33 data fields  ·  13 charts  ·  12 themes  ·  always-on  ·  night mode',
+               '-strip', out)
 
 
 def cover(out):
@@ -348,9 +399,9 @@ def main():
         for name in names:
             face(shots, name, os.path.join(IMG, f'{name}.png'))
         anatomy(os.path.join(IMG, 'anatomy.png'))
-        hero(os.path.join(IMG, 'hero.png'))
+        hero(shots, os.path.join(IMG, 'hero.png'))
         os.makedirs(STORE, exist_ok=True)
-        hero(os.path.join(STORE, 'hero-1440x720.png'))
+        hero(shots, os.path.join(STORE, 'hero-1440x720.png'))
         cover(os.path.join(STORE, 'cover-500.png'))
         for i, name in enumerate(['default', 'rows-chart', 'pair-rows', 'big-chart', 'night'], 1):
             store_shot(name, os.path.join(STORE, f'screen-{i}-{name}.png'))

@@ -5,6 +5,9 @@ the luminance of always-on frames, and the memory in use.
 
 usage: tools/check.py OUT_DIR [--devices 47,42,51] [--only NAME[,NAME*]] [--compare DIR] [--where]
 
+--devices takes the Epix sizes (42, 47, 51), the classes in CLASSES (one watch per kind of
+screen and set of typefaces, e.g. mip260) or any device id of the SDK that the manifest lists.
+
 The cases are built into one test app per watch size and language (monkey.demo.jungle, fixed
 data, see source/Demo.mc), which walks through them by itself while this script grabs each
 frame; the pictures are measured in parallel. Two runs of the same code give identical
@@ -18,6 +21,7 @@ import concurrent.futures
 import json
 import math
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -29,15 +33,32 @@ KEY = os.path.join(CIQ, 'developer_key.der')
 TMP = os.path.join(ROOT, 'build', 'check')          # under $HOME, so the toolbox sees it too
 DEVICES = {'42': 'epix2pro42mm', '47': 'epix2pro47mm', '51': 'epix2pro51mm'}
 ALL = ['47', '42', '51']
+# One watch for each kind of screen and set of typefaces the face supports; the others of a
+# class draw the same pictures. 'nobionic': without the stock time typeface.
+CLASSES = {'amoled360': 'fr265s', 'amoled390': 'fr170', 'amoled416': 'fenix843mm', 'amoled454': 'fenix847mm',
+           'amoled454nobionic': 'fr970', 'amoled466': 'fenix9pro51mm', 'mip240': 'fenix7s', 'mip260': 'fenix7',
+           'mip260nobionic': 'fenix8solar47mm', 'mip280': 'fenix7x', 'mip280nobionic': 'enduro3',
+           # without scalable Roboto Condensed: the bitmap fonts of source/Fonts.mc
+           'bitmap218': 'fr255s', 'bitmap260': 'fr255', 'bitmap360': 'venu2s', 'bitmap390': 'vivoactive5',
+           'bitmap416': 'venu2', 'bitmap454': 'venu3',
+           'rect320': 'venusq2', 'rect448': 'venux1'}   # rectangular screens
+REPS = list(CLASSES)
 LANGS = {'eng': 4, 'rus': 15, 'ukr': 36}             # position in the simulator's language menu
 
 # name, option overrides (property key -> value; everything else is the default),
 # aod = force the always-on frame, worst = longest plausible values everywhere,
 # nice = a believable day (the pictures of the documentation; see DOCS below),
+# live = the charts read the simulator's own history instead of fixed values (their loaders run),
+# sleep = the watch is in low power (on MIP the whole face, redrawn once a minute),
 # devices = sizes the case runs on (default: 47 only), lang = watch language (default: eng).
+# Other watches than the Epix sizes run the cases marked ALL (see runs_on).
 # Cases in another language go last: each language switch restarts the simulator.
+# The cases were written against the "Full" layout, the default until 1.6.0: they keep it (FORMER)
+# unless they name a layout. Only those marked 'defaults' show what a first install shows.
+FORMER = {'layout': 0}
 CASES = [
-    {'name': 'default', 'config': {}, 'devices': ALL},
+    {'name': 'default', 'config': {}, 'defaults': True, 'devices': ALL},
+    {'name': 'full', 'config': {}, 'devices': ALL},
     {'name': 'health', 'config': {'theme': 3, 'topArc': 2, 'bottomArc': 2, 'chart': 1,
                                   'slot4': 8, 'slot5': 7, 'slot6': 5}},
     {'name': 'large', 'config': {'theme': 2, 'layout': 1, 'slot1': 3, 'slot2': 4, 'slot3': 5,
@@ -78,6 +99,21 @@ CASES = [
      'worst': True, 'aod': True, 'devices': ALL},
     {'name': 'worst-aod-pair-rows', 'config': {'layout': 7, 'aod': 3, 'chart': 4, 'chart2': 5}, 'worst': True,
      'aod': True, 'devices': ALL},
+    # three rows and two charts (layout 8), the default since 1.6.0
+    {'name': 'rows-pair', 'config': {'layout': 8}, 'devices': ALL},
+    {'name': 'worst-rows-pair', 'config': {'layout': 8, 'chart': 4, 'chart2': 5, 'slot1': 3, 'slot2': 4, 'slot3': 5,
+                                           'slot4': 7, 'slot5': 8, 'slot6': 9, 'slot7': 18, 'slot8': 25, 'slot9': 19},
+     'worst': True, 'devices': ALL},
+    {'name': 'worst-rows-pair-b', 'config': {'layout': 8, 'arcText': 0, 'topRow': 1, 'arcWidth': 2, 'chart': 4,
+                                             'chart2': 5, 'chartLabels': 1, 'slot1': 20, 'slot2': 25, 'slot3': 30,
+                                             'slot4': 26, 'slot5': 28, 'slot6': 22, 'slot7': 19, 'slot8': 23,
+                                             'slot9': 18}, 'worst': True, 'devices': ALL},
+    {'name': 'worst-rows-pair-c', 'config': {'layout': 8, 'timeFont': 5, 'timeSize': 2, 'chartStyle': 2},
+     'worst': True, 'devices': ALL},
+    {'name': 'worst-aod-rows-pair', 'config': {'layout': 8, 'aod': 3, 'chart': 4, 'chart2': 5, 'slot1': 3,
+                                               'slot2': 4, 'slot3': 5, 'slot4': 7, 'slot5': 8, 'slot6': 9,
+                                               'slot7': 18, 'slot8': 25, 'slot9': 19},
+     'worst': True, 'aod': True, 'devices': ALL},
     {'name': 'fields-a', 'config': {'layout': 5, 'slot1': 14, 'slot2': 15, 'slot3': 16, 'slot4': 17, 'slot5': 18,
                                     'slot6': 19, 'slot7': 20, 'slot8': 21, 'slot9': 22}},
     {'name': 'fields-b', 'config': {'layout': 5, 'slot1': 23, 'slot2': 24, 'slot3': 25, 'slot4': 26, 'slot5': 27,
@@ -150,6 +186,15 @@ CASES = [
     {'name': 'worst-night-aod', 'config': {'night': 3, 'aod': 3}, 'worst': True, 'aod': True},
     {'name': 'worst-status', 'config': {'stMove': 1, 'stPhone': 0, 'holdFields': 0}, 'worst': True},
     {'name': 'worst-no-status', 'config': {'stPhone': 0, 'stDnd': 0, 'stSleep': 0, 'stAlarm': 0}, 'worst': True},
+    # What the watch lacks must not crash the face (fr70 has no floors, vivoactive6 no barometer).
+    # Every watch but the Epix sizes runs them: the simulator's history is not fixed, so on the
+    # Epix --compare would count its changes.
+    {'name': 'charts-sensors', 'config': {'layout': 3, 'chart': 4, 'chart2': 5}, 'live': True, 'devices': []},
+    {'name': 'charts-daily', 'config': {'layout': 3, 'chart': 6, 'chart2': 8}, 'live': True, 'devices': []},
+    # A MIP watch in low power: the whole face, but no seconds. (On AMOLED this is the always-on
+    # frame, which the aod cases cover on the Epix.)
+    {'name': 'sleep', 'config': {}, 'sleep': True, 'devices': []},
+    {'name': 'sleep-ref', 'config': {'seconds': 0}, 'sleep': True, 'devices': []},   # must be the same picture
     {'name': 'worst-rus', 'config': {'layout': 1, 'slot1': 7, 'slot2': 4, 'slot3': 8, 'slot4': 10, 'slot5': 9,
                                      'slot6': 3}, 'worst': True, 'lang': 'rus', 'devices': ALL},
     {'name': 'worst-ukr', 'config': {'layout': 1, 'slot1': 7, 'slot2': 4, 'slot3': 8, 'slot4': 10, 'slot5': 9,
@@ -160,7 +205,8 @@ CASES = [
 # The pictures of the documentation (tools/docs.py crops them into docs/img). They run only
 # when asked for: tools/check.py OUT --only 'doc-*'
 DOCS = [
-    ('default', {}),
+    ('default', {}),                                        # what a first install shows
+    ('full', {}),
     ('two-charts', {'layout': 3, 'theme': 1}),
     ('big-chart', {'layout': 4, 'theme': 6, 'chartStyle': 2, 'chartColor': 1}),
     ('three-rows', {'layout': 5, 'theme': 3, 'slot4': 4, 'slot5': 3, 'slot6': 5, 'slot7': 14, 'slot8': 15, 'slot9': 9}),
@@ -193,7 +239,8 @@ DOCS = [
     ('aod-full', {'aod': 3}, True),
     ('aod-full-two-charts', {'aod': 3, 'layout': 3, 'theme': 1}, True),
 ]
-CASES += [{'name': 'doc-' + d[0], 'config': d[1], 'nice': True, 'aod': len(d) > 2} for d in DOCS]
+CASES += [{'name': 'doc-' + d[0], 'config': d[1], 'nice': True, 'aod': len(d) > 2, 'defaults': d[0] == 'default'}
+          for d in DOCS]
 # ... and one of each preset, as the options table defines them
 _PRESETS = json.load(open(os.path.join(ROOT, 'tools', 'options.json'), encoding='utf-8'))['presets']
 CASES += [{'name': 'doc-preset-' + name, 'config': {k: int(v) for k, v in _PRESETS[i].items()}, 'nice': True}
@@ -202,9 +249,34 @@ CASES += [{'name': 'doc-preset-' + name, 'config': {k: int(v) for k, v in _PRESE
 
 def selected(name, only):
     """A case runs when named (a trailing * matches a prefix); unnamed, all but the doc pictures."""
+    if name == 'sleep-ref' and selected('sleep', only):
+        return True
     if not only:
         return not name.startswith('doc-')
     return any(name == o or (o.endswith('*') and name.startswith(o[:-1])) for o in only)
+
+
+def device_id(dev):
+    return DEVICES.get(dev) or CLASSES.get(dev) or dev
+
+
+def device_file(dev, name):
+    return json.load(open(os.path.join(CIQ, 'Devices', device_id(dev), name)))
+
+
+def runs_on(case, dev, only, mip):
+    """Whether a case runs on a watch. The Epix sizes run what the case lists. Any other watch
+    runs the cases marked ALL; those in another language (each switch restarts the simulator) and
+    those of the 47 mm only when named in --only in full. MIP watches have no always-on frame."""
+    if case.get('aod') and mip:
+        return False
+    if case.get('sleep') and not mip:
+        return False                           # on AMOLED that is the always-on frame
+    if dev in DEVICES:
+        return dev in case.get('devices', ['47'])
+    if 'lang' in case or 'devices' not in case:
+        return case['name'] in only
+    return True
 
 
 def toolbox(cmd):
@@ -246,8 +318,10 @@ def write_preset(batch, ids):
     resource each, so that only the case on screen takes memory; demo/DemoPreset.mc loads them."""
     rows = []
     for case, case_id in zip(batch, ids):
-        flags = (1 if case.get('worst') else 0) | (2 if case.get('nice') else 0) | (4 if case.get('aod') else 0)
-        rows.append(f'    <jsonData id="case{len(rows)}">{json.dumps([case_id, flags, case["config"]])}</jsonData>\n')
+        flags = ((1 if case.get('worst') else 0) | (2 if case.get('nice') else 0) | (4 if case.get('aod') else 0)
+                 | (8 if case.get('live') else 0) | (16 if case.get('sleep') else 0))
+        config = case['config'] if case.get('defaults') else {**FORMER, **case['config']}
+        rows.append(f'    <jsonData id="case{len(rows)}">{json.dumps([case_id, flags, config])}</jsonData>\n')
     os.makedirs(os.path.join(ROOT, 'demo', 'resources'), exist_ok=True)
     with open(os.path.join(ROOT, 'demo', 'resources', 'cases.xml'), 'w') as f:
         f.write('<resources>\n' + ''.join(rows) + '</resources>\n')
@@ -257,7 +331,7 @@ def write_preset(batch, ids):
                 'module DemoPreset {\n'
                 f'    const HOLD = {HOLD};\n'
                 f'    const FIRST_HOLD = {FIRST_HOLD};\n\n'
-                '    // [id, flags (1 worst, 2 nice, 4 always-on), options that differ from the defaults]\n'
+                '    // [id, flags (1 worst, 2 nice, 4 always-on, 8 live charts, 16 low power), options that differ from the defaults]\n'
                 '    function load(index) {\n'
                 '        var cases = [' + ', '.join(f'Rez.JsonData.case{i}' for i in range(len(rows))) + '];\n'
                 '        return index < cases.size() ? Application.loadResource(cases[index]) : null;\n'
@@ -285,20 +359,21 @@ class Grabber:
         self.proc.wait(timeout=10)
 
 
-def finish(xwd, png, size, loc, arc_scale):
+def finish(xwd, png, loc, arc_scale):
     """Runs in a worker: crops the screen out of the grab and measures it."""
     # with the window parked at (2,40) the screen starts at the device image offset + (4,86)
+    w, h = loc['width'], loc['height']
     subprocess.run(['magick', f'xwd:{xwd}', '-crop',
-                    f"{size + 24}x{size + 24}+{loc['x'] + 4 - 12}+{loc['y'] + 86 - 12}", '+repage', png],
+                    f"{w + 24}x{h + 24}+{loc['x'] + 4 - 12}+{loc['y'] + 86 - 12}", '+repage', png],
                    check=True)
     os.remove(xwd)
-    return measure(png, size, arc_scale)
+    return measure(png, w, arc_scale, h)
 
 
 def run_batch(batch, dev, out_dir, pool, retry=True):
     """Builds one test app that holds the cases, lets it walk through them and grabs each.
     Returns the results in the order of the batch (the measurements as futures)."""
-    device = DEVICES[dev]
+    device = device_id(dev)
     ids = [f"{c['name']}-{dev}" for c in batch]
     ensure_simulator(batch[0].get('lang', 'eng'))
     write_preset(batch, ids)
@@ -314,8 +389,7 @@ def run_batch(batch, dev, out_dir, pool, retry=True):
     with open(log_path, 'w') as log:
         subprocess.Popen([f'{SDK}/bin/monkeydo', prg, device], stdout=log, stderr=subprocess.STDOUT,
                          start_new_session=True)
-    loc = json.load(open(os.path.join(CIQ, 'Devices', device, 'simulator.json')))['display']['location']
-    size = loc['width']
+    loc = device_file(dev, 'simulator.json')['display']['location']
     grab = Grabber()
     results = []
     again = []                                 # cases the app had left before their picture was taken
@@ -325,7 +399,19 @@ def run_batch(batch, dev, out_dir, pool, retry=True):
         time.sleep(0.03)
         lines = open(log_path).read().splitlines()
         if any('Error:' in l or 'Exception' in l for l in lines):
-            sys.exit(f'{ids[k]}: the app crashed\n' + '\n'.join(lines))
+            grab.close()
+            details = next((l for l in lines if 'Details:' in l), next(l for l in lines if 'Error:' in l or 'Exception' in l))
+            at = next((l for l in lines if l.strip().startswith('- ')), '')
+            if retry:
+                # once in a while the simulator fails right after a device switch: say so, keep the log,
+                # and try the rest again afresh (with the cases still waiting for their picture)
+                shutil.copy(log_path, os.path.join(out_dir, f'{ids[k]}-crash-1.log'))
+                print(f"{ids[k]:<18} RETRY {details.strip()} {at.strip()}", flush=True)
+                stop_simulator()
+                return results + run_batch(batch[k:] + again, dev, out_dir, pool, retry=False)
+            # it crashes again: report it (the log goes beside the pictures), go on with the next batch
+            shutil.copy(log_path, os.path.join(out_dir, f'{ids[k]}-crash.log'))
+            return results + [{'id': ids[k], 'crash': details.strip() + ' ' + at.strip()}]
         at = next((i for i, l in enumerate(lines) if l.startswith(f'DOBA-DEMO {ids[k]} ')), None)
         if at is None:
             if time.time() > deadline or any('app crash' in l for l in lines):
@@ -345,7 +431,7 @@ def run_batch(batch, dev, out_dir, pool, retry=True):
             png = os.path.join(out_dir, f'{ids[k]}.png')
             arc_scale = [1.0, 0.6, 1.5][batch[k]['config'].get('arcWidth', 0)]
             results.append({'id': ids[k], 'png': png, 'mem': int(used) / 1024, 'aod': bool(batch[k].get('aod')),
-                            'measure': pool.submit(finish, xwd, png, size, loc, arc_scale)})
+                            'measure': pool.submit(finish, xwd, png, loc, arc_scale)})
         k += 1
         deadline = time.time() + 30
     grab.close()
@@ -361,13 +447,16 @@ def run_batch(batch, dev, out_dir, pool, retry=True):
     return sorted(results, key=lambda r: order[r['id']])
 
 
-def measure(png, size, arc_scale=1.0):
+def measure(png, size, arc_scale=1.0, height=None):
     """Smallest distance (px) from content to an arc and to the screen edge, the mean luminance
     inside the screen as a percentage (what the always-on budget limits), and where the point
     closest to an arc is."""
     raw = subprocess.run(['magick', png, '-depth', '8', 'rgb:-'], capture_output=True, check=True).stdout
     side = size + 24
+    # a rectangular screen shows the round face in its middle: measure against that circle
+    height = height or size
     c = 12 + size / 2
+    cy = 12 + height / 2
     radius = size / 2
     pen = size * 0.02 * arc_scale
     arc_r = radius - pen / 2 - 1
@@ -376,8 +465,8 @@ def measure(png, size, arc_scale=1.0):
     min_arc = min_edge = 999.0
     luma = 0.0
     at = None
-    for y in range(side):
-        dy = y - c
+    for y in range(height + 24):
+        dy = y - cy
         for x in range(side):
             i = (y * side + x) * 3
             r, g, b = raw[i], raw[i + 1], raw[i + 2]
@@ -417,11 +506,22 @@ def main():
     failed = False
     pool = concurrent.futures.ProcessPoolExecutor()
     for dev in args.devices.split(','):       # grouped by size: switching devices is slow
-        cases = [c for c in CASES if dev in c.get('devices', ['47']) and selected(c['name'], only)]
-        size = {'42': 390, '47': 416, '51': 454}[dev]
+        mip = device_file(dev, 'compiler.json')['displayType'] == 'mip'
+        cases = [c for c in CASES if runs_on(c, dev, only, mip) and selected(c['name'], only)]
+        if not cases:
+            print(f'{dev}: no case runs on this watch', flush=True)
+            failed = True
+            continue
+        size = device_file(dev, 'simulator.json')['display']['location']['width']
+        done = set()
         for lang in LANGS:                     # ... and by language: a switch restarts the simulator
             batch = [c for c in cases if c.get('lang', 'eng') == lang]
             for res in run_batch(batch, dev, out_dir, pool) if batch else []:
+                done.add(res['id'])
+                if 'crash' in res:
+                    print(f"{res['id']:<18} CRASH {res['crash']}", flush=True)
+                    failed = True
+                    continue
                 arc, edge, luma, at = res['measure'].result()
                 notes = []
                 if res['aod']:
@@ -439,6 +539,19 @@ def main():
                         notes.append(f'{diff} px differ')
                         failed |= float(diff) > 0
                 print(f"{res['id']:<18} mem {res['mem']:5.1f}k  " + '  '.join(notes), flush=True)
+        # a sleeping face is the day face without the seconds: compare it with one that has them off
+        if f'sleep-{dev}' in done and f'sleep-ref-{dev}' in done:
+            a, b = (os.path.join(out_dir, f'{n}-{dev}.png') for n in ('sleep', 'sleep-ref'))
+            diff = subprocess.run(['magick', 'compare', '-metric', 'AE', a, b, 'null:'],
+                                  capture_output=True, text=True).stderr.split()[0]
+            if float(diff) > 0:
+                print(f"{'sleep-' + dev:<18} {diff} px differ from the face without seconds", flush=True)
+                failed = True
+        # every case gets a line: one the app never showed (after a crash, say) is a failure too
+        for case in cases:
+            if f"{case['name']}-{dev}" not in done:
+                print(f"{case['name'] + '-' + dev:<18} MISSING", flush=True)
+                failed = True
     subprocess.run(['pkill', '-f', 'monkeydodeux.MonkeyDoDeux'])
     sys.exit(1 if failed else 0)
 

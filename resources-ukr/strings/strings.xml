@@ -121,7 +121,7 @@
     <string id="V_icons_0">Кольорові</string>
     <string id="V_icons_1">У колір теми</string>
     <string id="T_layout">Розкладка</string>
-    <string id="P_layout">Скільки полів і графіків на циферблаті. Повна: 6 полів і графік. Великі поля: 6 великих полів. Мінімал: великий час і 3 поля. Два графіки, Великий графік: 3 поля і графіки. Три рядки: 9 полів. Три рядки й графік, Два рядки й два графіки: найнасиченіші, час у них менший.</string>
+    <string id="P_layout">Скільки полів і графіків на циферблаті. Повна: 6 полів і графік. Великі поля: 6 великих полів. Мінімал: великий час і 3 поля. Два графіки, Великий графік: 3 поля і графіки. Три рядки: 9 полів. Три рядки й графік, Два рядки й два графіки: насичені, час у них менший. Три рядки й два графіки: найнасиченіша, 9 полів і 2 графіки.</string>
     <string id="V_layout_0">Повна</string>
     <string id="V_layout_1">Великі поля</string>
     <string id="V_layout_2">Мінімал</string>
@@ -130,6 +130,7 @@
     <string id="V_layout_5">Три рядки</string>
     <string id="V_layout_6">Три рядки й графік</string>
     <string id="V_layout_7">Два рядки й два графіки</string>
+    <string id="V_layout_8">Три рядки й два графіки</string>
     <string id="T_topRow">Верхній рядок (під верхньою дугою)</string>
     <string id="P_topRow">Що показує маленький рядок у самому верху. У розкладці «Мінімал» його немає.</string>
     <string id="V_topRow_0">Схід і захід</string>
@@ -148,7 +149,7 @@
     <string id="D_time">Як пишуться час і дата.</string>
     <string id="T_seconds">Показувати секунди</string>
     <string id="T_timeFont">Шрифт часу</string>
-    <string id="P_timeFont">Шрифт великих цифр часу: жирний квадратний (Bionic), вузький (Roboto Condensed), класичний (Swiss 721), округлий (Noto Sans), брусковий (Pridi) або із засічками (Sakkal Majalla).</string>
+    <string id="P_timeFont">Шрифт великих цифр часу: жирний квадратний (Bionic), вузький (Roboto Condensed), класичний (Swiss 721), округлий (Noto Sans), брусковий (Pridi) або із засічками (Sakkal Majalla). Не на всіх годинниках є всі шрифти: де потрібного немає, час малюється шрифтом Bionic, а якщо немає і його — Roboto Condensed.</string>
     <string id="V_timeFont_0">Bionic Bold</string>
     <string id="V_timeFont_1">Roboto Condensed Bold</string>
     <string id="V_timeFont_2">Swiss 721 Bold</string>
@@ -263,14 +264,14 @@
     <string id="G_aod">Always-on</string>
     <string id="D_aod">Що лишається на екрані, поки годинник спить. Сам Always On Display вмикається в налаштуваннях екрана годинника.</string>
     <string id="T_aod">Always-on показує</string>
-    <string id="P_aod">Що більше вмісту, то трохи вища витрата заряду. Усе приглушено й щохвилини зміщується, щоб берегти екран.</string>
+    <string id="P_aod">Лише для годинників AMOLED. Що більше вмісту, то трохи вища витрата заряду. Усе приглушено й щохвилини зміщується, щоб берегти екран.</string>
     <string id="V_aod_0">Час і дата</string>
     <string id="V_aod_1">Час, дата і поля</string>
     <string id="V_aod_2">Лише час</string>
     <string id="V_aod_3">Увесь циферблат, приглушено</string>
     <string id="V_aod_4">Нічого (чорний екран)</string>
     <string id="T_aodLevel">Яскравість always-on</string>
-    <string id="P_aodLevel">«Низька» береже заряд і очі вночі.</string>
+    <string id="P_aodLevel">Лише для годинників AMOLED. «Низька» береже заряд і очі вночі.</string>
     <string id="V_aodLevel_0">Низька</string>
     <string id="V_aodLevel_1">Середня</string>
     <string id="G_status">Значки стану</string>

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.0 (2026-12-13)
+
+- New layout "Three rows and two charts": nine fields over two favourite charts side by side, under the smallest time. It is the new default: a first install starts with it. Your own settings are kept, so if your watch keeps its old layout after the update, choose this one in the settings; the former default is "Layout: Full".
+- Doba runs on many more Garmin watches: AMOLED and MIP watches with Connect IQ 4.2.1, 73 device types in Connect IQ instead of three. Besides the Epix Pro (Gen 2), that is the epix (Gen 2), fēnix 7, 8 and 9 (with the fēnix 8 Pro MicroLED), fēnix E, Enduro 2, 3 and 4, MARQ (Gen 2 and 3), D2 Mach 1 and 2, Forerunner 70, 165, 170, 265, 570, 955, 965 and 970, Venu 4, vívoactive 6, Approach S70 and S72, and Descent Mk3; with bitmap fonts of its own (Roboto Condensed), Venu 2 and 3, vívoactive 5, Forerunner 255, the Instinct AMOLED watches, Approach S50, Descent G2 and D2 Air X10; and the rectangular Venu Sq 2 and Venu X1, with the round face in the middle. Instinct 3 Solar and Instinct E are left out: a watch face there gets too little memory. The list with screen sizes is in the README.
+- On a watch without a sensor, its fields show -- and its chart stays empty. Before, reading floors, recovery time or the barometer on a watch that lacks them would have stopped the face.
+- Not every watch has every typeface. Where the one you picked is missing, the time is drawn in Bionic, or in Roboto Condensed where Bionic is missing too, at the right size.
+- Pridi and Bionic are found under the other names the newer watches use (Bionic SemiBold on the Enduro and the solar fēnix).
+- MIP screens (fēnix 7, fēnix 8 Solar, fēnix 9 Pro Solar, Enduro, Forerunner 955) keep the whole face while the watch sleeps; the seconds hide then, as they would stand still for a minute. The always-on settings are for AMOLED watches and are left out of the on-watch menu on MIP.
+- For developers: `tools/check.py --devices` takes classes of screens (`amoled360`, `mip260`, `bitmap416`, `rect320`…) or any device id; a crash is reported and the run goes on.
+
 ## 1.5.2 (2026-12-12)
 
 - Fixed: "Unable to update your settings" on a second save from the Connect IQ app. The phone settings are now one list without groups: Garmin's phone apps keep only the first save of a setting inside a group after an install (their forum bug "Bug in editing settings groups"). Your settings are kept. `DOBA_SETTINGS_GROUPS=1 ./build.sh` builds with the groups, for when Garmin fixes it.

@@ -121,7 +121,7 @@
     <string id="V_icons_0">Coloured</string>
     <string id="V_icons_1">Theme colour</string>
     <string id="T_layout">Layout</string>
-    <string id="P_layout">How many fields and charts are on the face. Full: 6 fields and a chart. Large fields: 6 big fields. Minimal: a big time and 3 fields. Two charts, Big chart: 3 fields and charts. Three rows: 9 fields. Three rows and a chart, Two rows and two charts: the fullest, with a smaller time.</string>
+    <string id="P_layout">How many fields and charts are on the face. Full: 6 fields and a chart. Large fields: 6 big fields. Minimal: a big time and 3 fields. Two charts, Big chart: 3 fields and charts. Three rows: 9 fields. Three rows and a chart, Two rows and two charts: dense, with a smaller time. Three rows and two charts: the fullest, 9 fields and 2 charts.</string>
     <string id="V_layout_0">Full</string>
     <string id="V_layout_1">Large fields</string>
     <string id="V_layout_2">Minimal</string>
@@ -130,6 +130,7 @@
     <string id="V_layout_5">Three rows</string>
     <string id="V_layout_6">Three rows and a chart</string>
     <string id="V_layout_7">Two rows and two charts</string>
+    <string id="V_layout_8">Three rows and two charts</string>
     <string id="T_topRow">Top row (under the top arc)</string>
     <string id="P_topRow">What the small row at the very top shows. The Minimal layout has no such row.</string>
     <string id="V_topRow_0">Sunrise and sunset</string>
@@ -148,7 +149,7 @@
     <string id="D_time">How the time and the date are written.</string>
     <string id="T_seconds">Show seconds</string>
     <string id="T_timeFont">Time typeface</string>
-    <string id="P_timeFont">The typeface of the big time digits: bold and squared (Bionic), narrow (Roboto Condensed), classic (Swiss 721), round (Noto Sans), slab (Pridi) or with serifs (Sakkal Majalla).</string>
+    <string id="P_timeFont">The typeface of the big time digits: bold and squared (Bionic), narrow (Roboto Condensed), classic (Swiss 721), round (Noto Sans), slab (Pridi) or with serifs (Sakkal Majalla). Not every watch has every typeface: where one is missing, the time is drawn in Bionic, or in Roboto Condensed on watches without Bionic.</string>
     <string id="V_timeFont_0">Bionic Bold</string>
     <string id="V_timeFont_1">Roboto Condensed Bold</string>
     <string id="V_timeFont_2">Swiss 721 Bold</string>
@@ -263,14 +264,14 @@
     <string id="G_aod">Always-on</string>
     <string id="D_aod">What stays on the screen while the watch sleeps. Always On Display itself is switched on in the watch's display settings.</string>
     <string id="T_aod">Always-on shows</string>
-    <string id="P_aod">More content costs a little more battery. Everything is dimmed and shifts every minute to protect the screen.</string>
+    <string id="P_aod">AMOLED watches only. More content costs a little more battery. Everything is dimmed and shifts every minute to protect the screen.</string>
     <string id="V_aod_0">Time and date</string>
     <string id="V_aod_1">Time, date and fields</string>
     <string id="V_aod_2">Time only</string>
     <string id="V_aod_3">Whole face, dimmed</string>
     <string id="V_aod_4">Nothing (black screen)</string>
     <string id="T_aodLevel">Always-on brightness</string>
-    <string id="P_aodLevel">«Low» is easier on the battery and on the eyes at night.</string>
+    <string id="P_aodLevel">AMOLED watches only. «Low» is easier on the battery and on the eyes at night.</string>
     <string id="V_aodLevel_0">Low</string>
     <string id="V_aodLevel_1">Medium</string>
     <string id="G_status">Status icons</string>

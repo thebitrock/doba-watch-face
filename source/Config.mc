@@ -88,3 +88,10 @@ function testOwnStateInStorage(logger) {
     return Config.get(Opt.CHART_POS) == 2 && Application.Storage.getValue("chartPos") == 2
         && Config.get(Opt.THEME) == 5;
 }
+
+// Every watch with scalable Roboto Condensed has a cut of Pridi too, under one of three names.
+(:test)
+function testPridiOnEveryWatch(logger) {
+    var view = new DobaView();
+    return !view.hasFace(1) || view.hasFace(6);
+}

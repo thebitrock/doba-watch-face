@@ -6,10 +6,10 @@ Doba is a Connect IQ watch face written in Monkey C, with a few Python scripts a
 
 ## What you need
 
-- **Connect IQ SDK 9.x**, installed with the SDK Manager, including the devices *epix Pro (Gen 2)* 42, 47 and 51 mm. The scripts read the SDK location from `~/.Garmin/ConnectIQ/current-sdk.cfg`, which the SDK Manager writes.
+- **Connect IQ SDK 9.x**, installed with the SDK Manager, including the devices of `manifest.xml` (for the checks at least the *epix Pro (Gen 2)* 42, 47 and 51 mm and the watches in `CLASSES` of `tools/check.py`). The scripts read the SDK location from `~/.Garmin/ConnectIQ/current-sdk.cfg`, which the SDK Manager writes.
 - **A developer key** at `~/.Garmin/ConnectIQ/developer_key.der` (or set `CIQ_KEY` to its path). The SDK documentation explains how to generate one.
 - **Java**, which `monkeyc` runs on.
-- **Python 3** for the scripts in `tools/`. No packages beyond the standard library.
+- **Python 3** for the scripts in `tools/`. No packages beyond the standard library, except Pillow for `tools/fonts.py` (only needed to redraw the bitmap fonts).
 - For the layout checks only: **ImageMagick 7** (`magick`), `Xvfb`, `openbox`, `xdotool` and `xwd`.
 
 ## Build
@@ -21,7 +21,7 @@ Doba is a Connect IQ watch face written in Monkey C, with a few Python scripts a
 | Output | What it is |
 |---|---|
 | `bin/Doba-epix2pro42mm.prg`, `…47mm.prg`, `…51mm.prg` | One program per watch size, to copy into `GARMIN/Apps` on a watch |
-| `bin/Doba.iq` | The package for the public Connect IQ Store listing |
+| `bin/Doba.iq` | The package for the public Connect IQ Store listing, for every watch in `manifest.xml` |
 | `bin/Doba-beta.iq` | The same code under the beta listing's app id |
 
 To try a build in the simulator:
@@ -103,7 +103,7 @@ In code, read a setting with `Config.get(Opt.CHART_STYLE)`: the constant is the 
 
 1. Append its name to `lists.fields` in `tools/options.json`, and its position to `orders.fields`.
 2. Append it to the `enum` in `source/Fields.mc`, and add its entry to `value()`, `icon()`, `color()` and `complication()`.
-3. If it needs a new source, read it in `source/Data.mc` (`readFast()` runs every frame, `readSlow()` once a minute) and give it fixed values in `Demo.apply()`.
+3. If it needs a new source, read it in `source/Data.mc` (`readFast()` runs every frame, `readSlow()` once a minute) and give it fixed values in `Demo.apply()`. Not every watch has every sensor: if the source is missing from the `<device>.api.debug.xml` of any watch in the manifest, ask first (`act has :floorsClimbed`), or the face stops on that watch. The compiler does not warn about it.
 4. A new icon goes into `source/Icons.mc`; icons are drawn from primitives inside a box of half-size `r`.
 
 ### Adding a chart metric
@@ -118,10 +118,11 @@ The rule of the face is that nothing touches the arcs, the edge of the screen or
 - A row that does not fit goes down a size tier (`rowFit`, `rowTier`), moves its side columns inwards, and at last drops its units.
 - Rows give up their least important part first: the chance of rain, the days of battery, the week number.
 
-`tools/check.py` verifies the result instead of trusting the arithmetic. It builds the test variant of the face (`monkey.demo.jungle`), in which `source/Demo.mc` replaces the watch's data with fixed values. One test app per watch size holds all the cases and walks through them by itself in the simulator, on a hidden display; the script grabs each frame and measures the pictures in parallel. The whole matrix, about 110 frames on three sizes, takes five minutes:
+`tools/check.py` verifies the result instead of trusting the arithmetic. It builds the test variant of the face (`monkey.demo.jungle`), in which `source/Demo.mc` replaces the watch's data with fixed values. One test app per watch size holds all the cases and walks through them by itself in the simulator, on a hidden display; the script grabs each frame and measures the pictures in parallel. The whole matrix, about 110 frames on the three Epix sizes, takes five minutes:
 
 ```bash
 tools/check.py /tmp/doba-check                      # everything, three sizes
+tools/check.py /tmp/doba-classes --devices amoled360,amoled390,amoled416,amoled454,amoled454nobionic,amoled466,mip240,mip260,mip260nobionic,mip280,mip280nobionic,bitmap218,bitmap260,bitmap360,bitmap390,bitmap416,bitmap454,rect320,rect448 --only 'worst*,aod*,sleep,charts-*,default'
 tools/check.py /tmp/doba-check --devices 47 --only worst,worst-large --where
 tools/check.py /tmp/doba-new --compare /tmp/doba-check   # count differing pixels against an earlier run
 ```
@@ -135,18 +136,26 @@ worst-aod-full-47  mem  75.5k  luma 6.8%
 
 The memory is that of the test app, about 3 kB above the watch build. A run fails when content comes closer than 18 px to an arc or 12 px to the edge (on the 416 px screen; the same share on the others), when an always-on frame is brighter than 8 %, or, with `--compare`, when any pixel differs. The `worst-*` cases use the longest plausible value everywhere: a new layout or field is not done until those pass on all three sizes.
 
+Watches without Roboto Condensed as a scalable font (`bitmap218` to `bitmap454`) draw with the fonts in `fonts/<screen width>/`, which `tools/fonts.py` renders in the sizes `DobaView` asks for; the jungle files add them to those watches' resources and leave out the stubs (`source/Fonts.mc`). Rectangular screens (`rect320`, `rect448`) show the round face in the middle.
+
+The other watches are checked one per class: a watch for each screen size and display type, and for each set of typefaces (`CLASSES` in `tools/check.py`: `mip260nobionic` is a 260 px MIP watch without the Bionic typeface). The other watches of a class draw the same pictures. On those watches the cases marked `ALL` run; always-on cases are left out on MIP, which has no always-on frame, and `sleep` (low power: the whole face without seconds) runs on MIP only. The `charts-*` cases let the charts read the simulator's own history, so that their loaders run on watches that lack a sensor. The class run above, about 550 frames, takes twenty minutes. `--devices` also takes any device id of the manifest. When the app crashes, the batch is tried once more on a fresh simulator; a crash that comes back is reported with the line it happened at, and its log is saved beside the pictures.
+
 Because the test data are fixed, two runs of the same code give identical pictures. That makes refactoring safe: compare against a run from before the change and expect `0 px differ`.
 
 The simulator needs a display. On a Linux desktop without one, or when the SDK's libraries do not match the system (it wants `libwebkit2gtk-4.0`), run it in a container; the scripts expect a toolbox named `garmin` and start `Xvfb` and `openbox` there themselves.
 
 ## Always-on
 
-AMOLED watches blank an always-on frame whose luminance is above about 10 %, and still pixels burn in. `drawAlwaysOn()` therefore draws with a dimmed palette (`palette()`, `shade()`), leaves the arcs out and shifts everything by a few pixels each minute. The brightness factors in `loadConfig()` (`mAodGain`) are chosen so that the fullest frame stays under 8 % in the checks; if you add content to the always-on frame, run the `worst-aod-*` cases.
+MIP watches have no always-on frame: their screen keeps the whole face while the watch sleeps and is redrawn once a minute, so the face leaves the seconds out then (`mLowPower`) and the on-watch menu leaves out the always-on settings (`requiresBurnInProtection`). AMOLED watches blank an always-on frame whose luminance is above about 10 %, and still pixels burn in. `drawAlwaysOn()` therefore draws with a dimmed palette (`palette()`, `shade()`), leaves the arcs out and shifts everything by a few pixels each minute. The brightness factors in `loadConfig()` (`mAodGain`) are chosen so that the fullest frame stays under 8 % in the checks; if you add content to the always-on frame, run the `worst-aod-*` cases.
 
 ## Documentation and store images
 
 ```bash
 tools/check.py /tmp/doba-doc --devices 47 --only 'doc-*'   # screenshots with sample data
+tools/check.py /tmp/doba-doc --devices fr255s --only doc-big-chart     # the other watches of the banner
+tools/check.py /tmp/doba-doc --devices venux1 --only doc-pair-rows     # (HERO in tools/docs.py)
+tools/check.py /tmp/doba-doc --devices fenix847mm --only doc-rows-chart
+tools/check.py /tmp/doba-doc --devices fenix7 --only doc-night
 tools/docs.py /tmp/doba-doc                                # docs/settings*.md, docs/img, store/
 ```
 
@@ -155,10 +164,10 @@ tools/docs.py /tmp/doba-doc                                # docs/settings*.md, 
 ## Releasing
 
 1. Update `CHANGELOG.md`.
-2. Run the full check matrix; it must end without failures.
+2. Run the full check matrix and the class run (see above); both must end without failures.
 3. `./build.sh`.
 4. Upload `bin/Doba-beta.iq` to the beta listing to try it on a watch, then `bin/Doba.iq` to the public listing.
-5. Tag the commit and attach the three `.prg` files to the GitHub release.
+5. Tag the commit and attach the three `.prg` files to the GitHub release (only the Epix Pro ones: other watches install from the store).
 
 The texts of the store listing are in `store/`: `description.en.txt` for the default (English) tab and `description.ru.txt` for the Russian one. The store offers no Ukrainian tab, so `description.uk.txt` goes into the default tab right after the English text; together they stay within the limit of 4000 characters.
 

@@ -12,7 +12,8 @@ import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
 import Toybox.Weather;
 
-// Data-dense, configurable watch face for Epix Pro (Gen 2), all three sizes.
+// Data-dense, configurable watch face for AMOLED and MIP Garmin watches, 218 to 466 px
+// (manifest.xml). Everything is laid out in shares of the screen width.
 //
 //          ── top arc (daylight / battery / body battery) ──
 //                  sunrise  sunset
@@ -79,7 +80,8 @@ class DobaView extends WatchUi.WatchFace {
     // Options (see loadConfig)
     var mThemeColor = 0xFFFFFF;
     var mMono = false;         // icons, arcs and chart in the theme color
-    var mTimeFace = "BionicBold";
+    var mTimeChoice = 0;       // the typeface picked in the settings
+    var mTimeFace = "BionicBold";   // ... and the one drawn: the watch may lack the one picked
     var mTimeScale = 1.0;      // of the layout's time size
     var mMaxStatus = 4;        // status icons that fit between the date and the first row of fields
     var mTimeGrow = 1.0;       // what the typeface needs to look as large as the others
@@ -95,7 +97,8 @@ class DobaView extends WatchUi.WatchFace {
     var mArcPen = ARC_PEN;     // thickness of the edge arcs, as a fraction of the screen
     var mArcSegments = false;  // arcs cut into segments
     var mCurved = false;       // the top row and the device row follow their arcs
-    var mPreset = 0;           // 0 full, 1 large fields, 2 minimal, 3 two charts, 4 big chart, 5 three rows, 6 three rows + chart, 7 two rows + two charts
+    var mPreset = 0;           // 0 full, 1 large fields, 2 minimal, 3 two charts, 4 big chart, 5 three rows, 6 three rows + chart,
+                               // 7 two rows + two charts, 8 three rows + two charts
     var mSeconds = true;
     var mAod = 0;              // always-on shows: 0 time and date, 1 also the first row of fields,
                                // 2 time only, 3 the whole face dimmed, 4 nothing
@@ -126,13 +129,16 @@ class DobaView extends WatchUi.WatchFace {
     var mShowSun = true;
     var mChartCount = 1;       // charts this layout shows side by side: 0, 1 or 2
     var mChartH = CHART_H;
+    var mPairW = CHART_PAIR_W; // width of each of two charts side by side,
+    var mPairX = CHART_PAIR_X; // ... centered this far from the middle
     var mYSun = Y_SUN;         // top row
     var mYDate = 0.225;
     var mYTime = 0.415;
     var mYChart = 0.74;        // chart top edge
     var mYDevice = 0.885;
     var mRowY = [0.60, 0.69];
-    var mOy = 0;               // burn-in nudge of the rows, px (the same nudge moves mCx)
+    var mY0 = 0;               // top of the round face on a screen taller than it is wide, px
+    var mOy = 0;               // mY0, plus the burn-in nudge while always-on draws the rows
     var mIconR = 0.03;         // icon half-size in the data rows
     var mTimeH = 100;
     var mFontTime = Graphics.FONT_NUMBER_THAI_HOT;
@@ -141,8 +147,11 @@ class DobaView extends WatchUi.WatchFace {
     var mFontValueC = Graphics.FONT_TINY;      // compact value size, the last resort of a tight row
     var mFontText = Graphics.FONT_XTINY;
     var mFontTiny = Graphics.FONT_XTINY;
+    var mFontArc = null;       // scalable font of the rows bent along the arcs, when the watch has one
+    var mBitmap = false;       // the data is drawn with bitmap fonts (see Fonts.mc)
     var mZones = [];
     var mSleeping = false;
+    var mLowPower = false;     // asleep this frame: redrawn once a minute
 
     // What the face shows: read every frame, the slow part once a minute.
     var mD = new DobaData();
@@ -165,12 +174,7 @@ class DobaView extends WatchUi.WatchFace {
         mThemeColor = theme == 12 ? Config.customColor()
             : [0xFFFFFF, 0x4FD8FF, 0xFFC24A, 0x5DE08A, 0xFF5A4D, 0xFF8A3D, 0xFF6FB5, 0xB18CFF, 0x5B9DFF, 0x7DE8C8,
                0xFFE14A, 0xC9CED6][theme];
-        var face = Config.get(Opt.TIME_FONT);
-        mTimeFace = ["BionicBold", "RobotoCondensedBold", "Swiss721Bold", "RobotoCondensedRegular", "Swiss721Regular",
-                     "NotoSansSCMedium", "PridiRegularGarmin", "SakkalMajallaBold"][face];
-        mTimeGrow = face == 7 ? 1.2 : 1.0;      // Sakkal Majalla's digits are small for their size
-        mTimeDy = face == 6 ? -0.055 : 0.0;     // Pridi's sit low in their line
-        mTimeHalf = [0.255, 0.29, 0.27, 0.29, 0.265, 0.28, 0.26, 0.2][face];
+        mTimeChoice = Config.get(Opt.TIME_FONT);
         mTimeScale = [1.0, 0.86, 1.1][Config.get(Opt.TIME_SIZE)];
         mMinuteColor = Config.get(Opt.MINUTE_COLOR);
         mLeadingZero = Config.get(Opt.LEADING_ZERO) == 1;
@@ -179,7 +183,7 @@ class DobaView extends WatchUi.WatchFace {
         mWeatherExtra = Config.get(Opt.WEATHER_EXTRA);
         mArcPen = ARC_PEN * [1.0, 0.6, 1.5][Config.get(Opt.ARC_WIDTH)];
         mArcSegments = Config.get(Opt.ARC_STYLE) == 1;
-        mCurved = Config.get(Opt.ARC_TEXT) == 1 && (Graphics has :getVectorFont);
+        mCurved = Config.get(Opt.ARC_TEXT) == 1;   // layout() also needs a vector font for it
         mGain = -1;      // palette() works the colours out again
         mMono = Config.get(Opt.ICONS) == 1;
         mPreset = Config.get(Opt.LAYOUT);
@@ -231,11 +235,16 @@ class DobaView extends WatchUi.WatchFace {
         mDirty = false;
         mS = dc.getWidth();
         mCx = mS / 2;
+        // A rectangular screen (Venu Sq 2, Venu X1) shows the round face in its middle.
+        mY0 = (dc.getHeight() - mS) / 2;
+        mOy = mY0;
 
         // Full: sun row, two rows of fields, chart.
         mShowSun = mTopRow != 4;
         mChartCount = 1;
         mChartH = CHART_H;
+        mPairW = CHART_PAIR_W;
+        mPairX = CHART_PAIR_X;
         mYDate = 0.225;
         mYTime = 0.415;
         mRowY = [0.60, 0.69];
@@ -295,6 +304,18 @@ class DobaView extends WatchUi.WatchFace {
             mChartCount = 2;
             mYChart = 0.72;
             mChartH = 0.083;
+        } else if (mPreset == 8) {
+            // Three rows and two charts: nine fields, then two low charts side by side under their
+            // headings, under the smallest time. The charts stay above the device row and, at their
+            // outer corners, the same distance from the bottom arc as everything else.
+            mYTime = 0.365;
+            timeSize = 0.31;
+            mRowY = [0.50, 0.574, 0.648];
+            mChartCount = 2;
+            mYChart = 0.758;
+            mChartH = 0.062;
+            mPairW = 0.23;     // so low, their outer corners come near the arc: narrower and closer
+            mPairX = 0.152;    // together, they keep 18 px from it even with thick arcs
         }
 
         // A column of four status icons is 0.235 of the screen tall: where the first row of
@@ -309,18 +330,50 @@ class DobaView extends WatchUi.WatchFace {
             mYSun = Y_SUN;
         }
 
-        mFontValueS = vectorFont("RobotoCondensedBold", mS * SIZE_VALUE, Graphics.FONT_SMALL);
-        mFontValueC = vectorFont("RobotoCondensedBold", mS * SIZE_COMPACT, Graphics.FONT_TINY);
-        mFontValue = valueSize == SIZE_VALUE ? mFontValueS : vectorFont("RobotoCondensedBold", mS * valueSize, Graphics.FONT_SMALL);
-        mFontText = vectorFont("RobotoCondensedRegular", mS * SIZE_TEXT, Graphics.FONT_XTINY);
-        mFontTiny = vectorFont("RobotoCondensedRegular", mS * SIZE_TINY, Graphics.FONT_XTINY);
+        // A watch without Roboto Condensed as a scalable font gets the bitmap ones (see Fonts.mc).
+        var bitmap = !hasFace(1);
+        mBitmap = bitmap;
+        mFontValueS = dataFont(bitmap, "RobotoCondensedBold", mS * SIZE_VALUE, BitmapFonts.value(), Graphics.FONT_SMALL);
+        mFontValueC = dataFont(bitmap, "RobotoCondensedBold", mS * SIZE_COMPACT, BitmapFonts.compact(), Graphics.FONT_TINY);
+        mFontValue = valueSize == SIZE_VALUE ? mFontValueS
+            : dataFont(bitmap, "RobotoCondensedBold", mS * valueSize, BitmapFonts.large(), Graphics.FONT_SMALL);
+        mFontText = dataFont(bitmap, "RobotoCondensedRegular", mS * SIZE_TEXT, BitmapFonts.text(), Graphics.FONT_XTINY);
+        mFontTiny = dataFont(bitmap, "RobotoCondensedRegular", mS * SIZE_TINY, BitmapFonts.tiny(), Graphics.FONT_XTINY);
+        // Text along an arc takes only a scalable font (Venu 3 has Roboto, not the condensed one):
+        // without one the rows stay straight.
+        mFontArc = vectorFont(["RobotoCondensedRegular", "RobotoRegular"], mS * SIZE_TINY, null);
+        mCurved = mCurved && mFontArc != null;
+
+        // The typeface picked, when the watch has a cut of it; else Bionic, else Roboto Condensed.
+        // Swiss 721 and Sakkal Majalla are on few watches (not the fenix 8), Bionic not on all (FR970).
+        var face = mTimeChoice;
+        var name = cut(face);
+        if (name == null) {
+            face = hasFace(0) ? 0 : 1;
+            name = cut(face);
+        }
+        mTimeFace = name != null ? name : FACES[face][0];
+        var bitmapTime = name == null;
+        mTimeGrow = face == 7 ? 1.2 : 1.0;      // Sakkal Majalla's digits are small for their size
+        mTimeDy = face == 6 ? -0.055 : 0.0;     // Pridi's sit low in their line
+        mTimeHalf = [0.255, 0.29, 0.27, 0.29, 0.265, 0.28, 0.26, 0.2][face];
+        if (mTimeFace.equals("PridiRegular") || mTimeFace.equals("PridiSemiBoldGarmin")) {
+            mTimeGrow = 1.15;                   // Pridi as most watches cut it: smaller digits, sitting level
+            mTimeDy = 0.022;
+            mTimeHalf = 0.227;
+        }
+        if (bitmapTime) {
+            mTimeGrow = 1.0;
+            mTimeDy = 0.0;
+            mTimeHalf = 0.3;                    // the bitmap Roboto Condensed
+        }
 
         // Shrink the time until HH:MM plus what stands beside it (seconds on the right,
         // status icons on the left) stays inside the safe area.
         var beside = mS * 0.012 + dc.getTextWidthInPixels("00", mFontText);
         // The stock time has room to spare; an enlarged one, or another typeface, is held a
         // little further from the edge.
-        if (mTimeScale > 1.0 || !mTimeFace.equals("BionicBold")) {
+        if (mTimeScale > 1.0 || face != 0) {
             beside += mS * 0.02;
         }
         mTimeH = mS * timeSize * mTimeScale * mTimeGrow;
@@ -331,11 +384,17 @@ class DobaView extends WatchUi.WatchFace {
             mTimeH = room / mTimeHalf;
         }
         for (var i = 0; i < 10; i++) {
-            mFontTime = vectorFont(mTimeFace, mTimeH, Graphics.FONT_NUMBER_THAI_HOT);
-            if (dc.getTextWidthInPixels("00:00", mFontTime) / 2 + beside <= safeHalf(mS * mYTime, mTimeH * 0.3)) {
+            if (bitmapTime) {
+                var time = BitmapFonts.time(mTimeH, mS);     // one of its sizes
+                mFontTime = time[0];
+                mTimeH = time[1];
+            } else {
+                mFontTime = vectorFont(mTimeFace, mTimeH, Graphics.FONT_NUMBER_THAI_HOT);
+            }
+            if (dc.getTextWidthInPixels("00:00", mFontTime) / 2 + beside <= safeHalf(mY0 + mS * mYTime, mTimeH * 0.3)) {
                 break;
             }
-            mTimeH = mTimeH * 0.95;
+            mTimeH = bitmapTime ? mTimeH - 1 : mTimeH * 0.95;
         }
 
         // Press-and-hold targets: x range (offsets from center), row center, half height, action.
@@ -361,6 +420,33 @@ class DobaView extends WatchUi.WatchFace {
         }
     }
 
+    // The time typefaces, in the order of the setting; each with the names watches give its cuts.
+    const FACES = [["BionicBold", "BionicSemiBold"], ["RobotoCondensedBold"], ["Swiss721Bold"],
+                   ["RobotoCondensedRegular"], ["Swiss721Regular"], ["NotoSansSCMedium"],
+                   ["PridiRegularGarmin", "PridiRegular", "PridiSemiBoldGarmin"], ["SakkalMajallaBold"]];
+
+    // The first cut of a typeface that the watch has, or null.
+    function cut(face) {
+        if (Graphics has :getVectorFont) {
+            var names = FACES[face];
+            for (var i = 0; i < names.size(); i++) {
+                if (Graphics.getVectorFont({:face => names[i], :size => 20}) != null) {
+                    return names[i];
+                }
+            }
+        }
+        return null;
+    }
+
+    function hasFace(face) {
+        return cut(face) != null;
+    }
+
+    // A font of the data: the scalable one, or on watches without it the bitmap one of that size.
+    function dataFont(bitmap, face, size, resource, system) {
+        return bitmap && resource != null ? resource : vectorFont(face, size, system);
+    }
+
     function vectorFont(face, size, fallback) {
         if (Graphics has :getVectorFont) {
             var f = Graphics.getVectorFont({:face => face, :size => size.toNumber()});
@@ -372,7 +458,7 @@ class DobaView extends WatchUi.WatchFace {
     }
 
     function zone(x1, x2, y, half, action) {
-        return [mCx + x1 * mS, (y - half) * mS, mCx + x2 * mS, (y + half) * mS, action];
+        return [mCx + x1 * mS, mY0 + (y - half) * mS, mCx + x2 * mS, mY0 + (y + half) * mS, action];
     }
 
     // Half-width a row centered on yc may use, given its half-height (all in px).
@@ -380,7 +466,7 @@ class DobaView extends WatchUi.WatchFace {
     // between the arcs it runs almost to the screen edge.
     function safeHalf(yc, halfH) {
         var c = mS / 2;
-        var dy = yc - c;
+        var dy = yc - mY0 - c;
         if (dy < 0) {
             dy = -dy;
         }
@@ -443,12 +529,15 @@ class DobaView extends WatchUi.WatchFace {
 
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
-        var asleep = (mSleeping && d.burnIn) || Demo.aod();
+        mLowPower = mSleeping || Demo.sleeping();
+        var asleep = (mLowPower && d.burnIn) || Demo.aod();   // MIP shows the whole face asleep
         if (asleep && mAod == 4) {
             Demo.ready();
             return;      // always-on shows nothing
         }
-        dc.setAntiAlias(true);
+        if (dc has :setAntiAlias) {
+            dc.setAntiAlias(true);
+        }
         if (mDirty) {
             layout(dc);
         }
@@ -535,17 +624,17 @@ class DobaView extends WatchUi.WatchFace {
             // The whole face but the arcs: at the edge they cannot be nudged, and a line that
             // stays put is what burns in.
             mCx += shift;
-            mOy = shift;
+            mOy = mY0 + shift;
             drawFace(dc, timeStr, dateStr, shown, first);
             mCx -= shift;
-            mOy = 0;
+            mOy = mY0;
             return;
         }
         dc.setColor(mTint, T);
-        dc.drawText(mCx + shift, mS * mYTime + shift + mTimeH * mTimeDy, mFontTime, timeStr, CENTER);
+        dc.drawText(mCx + shift, mY0 + mS * mYTime + shift + mTimeH * mTimeDy, mFontTime, timeStr, CENTER);
         if (mAod != 2) {
             dc.setColor(C_AOD_DIM, T);
-            dc.drawText(mCx + shift, mS * mYDate + shift, mFontText, dateStr, CENTER);
+            dc.drawText(mCx + shift, mY0 + mS * mYDate + shift, mFontText, dateStr, CENTER);
         }
         if (mAod == 1) {
             var vals = rowValues(0);
@@ -710,7 +799,8 @@ class DobaView extends WatchUi.WatchFace {
         dc.drawText(left + 2 * r + gap, y, font, text, LEFT);
         if (unit != null) {
             dc.setColor(textColor == WHITE ? C_DIM : textColor, T);
-            dc.drawText(left + 2 * r + gap + tw + gap * 0.5, y + mS * 0.008, mFontTiny, unit, LEFT);
+            // a bitmap unit hangs a pixel lower than a vector one: by the arc ends that pixel counts
+            dc.drawText(left + 2 * r + gap + tw + gap * 0.5, y + mS * 0.008 - (mBitmap ? 1 : 0), mFontTiny, unit, LEFT);
         }
     }
 
@@ -751,9 +841,12 @@ class DobaView extends WatchUi.WatchFace {
         }
         var dx = mS * X_COL;
         var room = safeHalf(mS * mRowY[row] + mOy, r * 1.2) - side;
-        // keep a little extra from the edge when the row can afford it
+        // keep a little extra from the edge: all of it when the row can afford it, else as much as it
+        // can (a wide row at the bottom of a 260 px screen came within 8 px of its edge otherwise)
         if (room - mS * 0.015 >= side + mid) {
             room -= mS * 0.015;
+        } else if (room > side + mid) {
+            room = side + mid;
         }
         if (room < dx) {
             dx = room;
@@ -820,7 +913,7 @@ class DobaView extends WatchUi.WatchFace {
         var total = 0;
         for (var i = 0; i < parts.size(); i++) {
             var p = parts[i];
-            total += p[4] + dc.getTextWidthInPixels(p[2], mFontTiny);
+            total += p[4] + dc.getTextWidthInPixels(p[2], mFontArc);
             if (p[0] != null) {
                 total += 2 * r + r * 0.5;
             }
@@ -858,8 +951,8 @@ class DobaView extends WatchUi.WatchFace {
                 angle += sign * 2.5 * r * perPx;
             }
             dc.setColor(p[3], T);
-            dc.drawRadialText(mCx, cy, mFontTiny, p[2], Graphics.TEXT_JUSTIFY_LEFT, angle, base, dir);
-            angle += sign * dc.getTextWidthInPixels(p[2], mFontTiny) * perPx;
+            dc.drawRadialText(mCx, cy, mFontArc, p[2], Graphics.TEXT_JUSTIFY_LEFT, angle, base, dir);
+            angle += sign * dc.getTextWidthInPixels(p[2], mFontArc) * perPx;
         }
     }
 
@@ -907,8 +1000,8 @@ class DobaView extends WatchUi.WatchFace {
     // One of two charts side by side (side = -1 left, 1 right): a heading of icon and labels
     // above the plot, since there is no room beside it.
     function drawChartPair(dc, chart, side) {
-        var x = mCx + side * mS * CHART_PAIR_X;
-        var w = mS * CHART_PAIR_W;
+        var x = mCx + side * mS * mPairX;
+        var w = mS * mPairW - (mS < 240 ? 2 : 0);   // at 218 px the outer corner came 0.2 px too near the arc
         var color = chartTint(chart);
         var r = mS * 0.022;
         var y = mS * (mYChart - 0.033) + mOy;
@@ -943,7 +1036,7 @@ class DobaView extends WatchUi.WatchFace {
             }
             var a = Math.toRadians(dayAngle(d.daySeconds()));
             var mx = mCx + r * Math.cos(a);
-            var my = mCx - r * Math.sin(a);
+            var my = mY0 + mCx - r * Math.sin(a);
             var dot = mS * ARC_PEN;
             dc.setColor(Graphics.COLOR_BLACK, T);
             dc.fillCircle(mx, my, dot * 1.2);
@@ -1012,7 +1105,7 @@ class DobaView extends WatchUi.WatchFace {
         var dir = sweep < 0 ? Graphics.ARC_CLOCKWISE : Graphics.ARC_COUNTER_CLOCKWISE;
         if (!mArcSegments) {
             if (sweep * sign >= 0.5) {   // start == end would draw a full circle
-                dc.drawArc(mCx, mCx, r, dir, start, start + sweep);
+                dc.drawArc(mCx, mY0 + mCx, r, dir, start, start + sweep);
             }
             return;
         }
@@ -1029,7 +1122,7 @@ class DobaView extends WatchUi.WatchFace {
                 b = to;
             }
             if (b - a >= 0.5) {
-                dc.drawArc(mCx, mCx, r, dir, origin + sign * a, origin + sign * b);
+                dc.drawArc(mCx, mY0 + mCx, r, dir, origin + sign * a, origin + sign * b);
             }
         }
     }
@@ -1211,8 +1304,9 @@ class DobaView extends WatchUi.WatchFace {
             Icons.draw(dc, icons[i][0], mCx - half - r, top + i * step, r, icons[i][1]);
         }
 
-        // Seconds: not in always-on (it is redrawn once a minute) and not while saving battery.
-        if (mSeconds && !mSaving && mGain == 255) {
+        // Seconds: not while the watch sleeps (always-on, or a MIP face in low power: both are
+        // redrawn once a minute) and not while saving battery.
+        if (mSeconds && !mSaving && mGain == 255 && !mLowPower) {
             dc.setColor(C_TEXT, T);
             dc.drawText(x, y - mTimeH * 0.2, mFontText, d.sec.format("%02d"), LEFT);
         }

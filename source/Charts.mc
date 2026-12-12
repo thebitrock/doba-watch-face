@@ -325,6 +325,13 @@ class Chart {
     // The plot in the box (x0, y0, w, h) on a baseline. style: 0 bars, 1 line, 2 filled line.
     // s = screen size, the unit of the line thickness. track = baseline colour. plain = one
     // colour only (night, always-on): no zone colours, and the rain in the chart's colour.
+    // The width of a bar in a slot bw px wide: the gap between bars is what is left. At least one
+    // pixel: two charts on a 240-280 px screen have slots under 2 px, and no bar showed there.
+    function barWidth(bw, n) {
+        var thick = bw - (n > 10 ? 1.5 : bw * 0.25);
+        return thick < 1 ? 1 : thick;
+    }
+
     function plot(dc, x0, y0, w, h, s, color, track, style, plain) {
         var T = Graphics.COLOR_TRANSPARENT;
         dc.setColor(track, T);
@@ -335,7 +342,7 @@ class Chart {
         var zoned = plain ? null : tones;
         var n = heights.size();
         var bw = w / n;
-        var gap = n > 10 ? 1.5 : bw * 0.25;
+        var thick = barWidth(bw, n);
 
         if (type == FORECAST) {
             // chance of rain as bars behind the temperature line
@@ -343,7 +350,7 @@ class Chart {
                 dc.setColor(Fields.dim(plain ? color : Fields.C_BLUE), T);
                 for (var k = 0; k < n; k++) {
                     if (rain[k] > 0) {
-                        dc.fillRectangle(x0 + k * bw, y0 + h - h * rain[k], bw - gap, h * rain[k]);
+                        dc.fillRectangle(x0 + k * bw, y0 + h - h * rain[k], thick, h * rain[k]);
                     }
                 }
             }
@@ -358,7 +365,7 @@ class Chart {
                     if (zoned != null) {
                         dc.setColor(zoned[i] != null ? zoned[i] : color, T);
                     }
-                    dc.fillRectangle(x0 + i * bw, y0 + h - bh, bw - gap, bh);
+                    dc.fillRectangle(x0 + i * bw, y0 + h - bh, thick, bh);
                 }
             }
             return;
@@ -400,4 +407,12 @@ class Chart {
             }
         }
     }
+}
+
+// monkeyc -t builds it in; run with `monkeydo <prg> <device> -t`.
+(:test)
+function testBarsShowInTheSmallestPairOfCharts(logger) {
+    var chart = new Chart();
+    // 32 bars in one of two charts on a 240 px screen: 0.23 of the screen wide
+    return chart.barWidth(0.23 * 240 / 32, 32) >= 1;
 }

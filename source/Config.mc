@@ -12,7 +12,8 @@ module Config {
         if (demo != null) {
             return demo;
         }
-        var v = Application.Properties.getValue(Opt.KEYS[key]);
+        var v = key == Opt.CHART_POS ? Application.Storage.getValue(Opt.KEYS[key])
+                                     : Application.Properties.getValue(Opt.KEYS[key]);
         if (v instanceof Lang.Boolean) {
             return v ? 1 : 0;
         }
@@ -63,7 +64,27 @@ module Config {
         set(Opt.PRESET, 0);
     }
 
+    // The face's own state (Opt's hidden option) goes to Storage, not to the properties: those belong
+    // to the phone settings, and a property without a setting can be lost when the phone saves them.
     function set(key, value) {
-        Application.Properties.setValue(Opt.KEYS[key], Opt.SIZES[key] == 0 ? value == 1 : value);
+        if (key == Opt.CHART_POS) {
+            Application.Storage.setValue(Opt.KEYS[key], value);
+        } else {
+            Application.Properties.setValue(Opt.KEYS[key], Opt.SIZES[key] == 0 ? value == 1 : value);
+        }
     }
+}
+
+// monkeyc -t builds it in; run with `monkeydo <prg> <device> -t`.
+(:test)
+function testOwnStateInStorage(logger) {
+    Config.set(Opt.CHART_POS, 2);
+    Config.set(Opt.THEME, 5);
+    try {
+        Application.Properties.getValue("chartPos");
+        return false;                       // still a property
+    } catch (e) {
+    }
+    return Config.get(Opt.CHART_POS) == 2 && Application.Storage.getValue("chartPos") == 2
+        && Config.get(Opt.THEME) == 5;
 }

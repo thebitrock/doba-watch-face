@@ -50,6 +50,5 @@
     <property id="holdChart" type="boolean">true</property>
     <property id="saver" type="number">1</property>
     <property id="night" type="number">0</property>
-    <property id="chartPos" type="number">0</property>
     <property id="customColor" type="string">FF8800</property>
 </properties>

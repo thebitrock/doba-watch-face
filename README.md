@@ -109,7 +109,7 @@ On a phone set to Ukrainian the Connect IQ app shows the settings in English: Ga
 
 **On the watch:** hold **MENU** → **Watch Face** → **Doba** → **Customize**. The same settings as on the phone, except the custom colour, which has to be typed.
 
-The settings are split into nine groups, in the order you would go through them: Quick start, Look, Time and date, Data fields, Arcs, Charts, Always-on, Status icons and Behaviour. In the Connect IQ app every group has a short description, and a setting with a list of values shows an explanation when you open it; switches say what they do in their names.
+The settings are split into nine groups, in the order you would go through them: Quick start, Look, Time and date, Data fields, Arcs, Charts, Always-on, Status icons and Behaviour. The watch menu keeps the groups; the Connect IQ app shows the same settings as one list in that order (Garmin's app loses saves inside groups). A setting with a list of values shows an explanation when you open it; switches say what they do in their names.
 
 Not sure where to start? **Quick start → Apply a preset** sets a whole arrangement at once (All data, Health, Active day, Minimal) and keeps your theme and always-on choices. **Reset all settings** in the same list takes everything back to the defaults.
 

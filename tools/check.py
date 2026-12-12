@@ -190,6 +190,7 @@ CASES = [
     # A MIP watch in low power: the whole face, but no seconds. (On AMOLED this is the always-on
     # frame, which the aod cases cover on the Epix.)
     {'name': 'sleep', 'config': {}, 'sleep': True, 'devices': []},
+    {'name': 'sleep-ref', 'config': {'seconds': 0}, 'sleep': True, 'devices': []},   # must be the same picture
     {'name': 'worst-rus', 'config': {'layout': 1, 'slot1': 7, 'slot2': 4, 'slot3': 8, 'slot4': 10, 'slot5': 9,
                                      'slot6': 3}, 'worst': True, 'lang': 'rus', 'devices': ALL},
     {'name': 'worst-ukr', 'config': {'layout': 1, 'slot1': 7, 'slot2': 4, 'slot3': 8, 'slot4': 10, 'slot5': 9,
@@ -244,6 +245,8 @@ CASES += [{'name': 'doc-preset-' + name, 'config': {k: int(v) for k, v in _PRESE
 
 def selected(name, only):
     """A case runs when named (a trailing * matches a prefix); unnamed, all but the doc pictures."""
+    if name == 'sleep-ref' and selected('sleep', only):
+        return True
     if not only:
         return not name.startswith('doc-')
     return any(name == o or (o.endswith('*') and name.startswith(o[:-1])) for o in only)
@@ -529,6 +532,14 @@ def main():
                         notes.append(f'{diff} px differ')
                         failed |= float(diff) > 0
                 print(f"{res['id']:<18} mem {res['mem']:5.1f}k  " + '  '.join(notes), flush=True)
+        # a sleeping face is the day face without the seconds: compare it with one that has them off
+        if f'sleep-{dev}' in done and f'sleep-ref-{dev}' in done:
+            a, b = (os.path.join(out_dir, f'{n}-{dev}.png') for n in ('sleep', 'sleep-ref'))
+            diff = subprocess.run(['magick', 'compare', '-metric', 'AE', a, b, 'null:'],
+                                  capture_output=True, text=True).stderr.split()[0]
+            if float(diff) > 0:
+                print(f"{'sleep-' + dev:<18} {diff} px differ from the face without seconds", flush=True)
+                failed = True
         # every case gets a line: one the app never showed (after a crash, say) is a failure too
         for case in cases:
             if f"{case['name']}-{dev}" not in done:

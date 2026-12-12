@@ -21,6 +21,7 @@ import concurrent.futures
 import json
 import math
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -241,6 +242,8 @@ def runs_on(case, dev, only, mip):
     those of the 47 mm only when named in --only in full. MIP watches have no always-on frame."""
     if case.get('aod') and mip:
         return False
+    if case.get('sleep') and not mip:
+        return False                           # on AMOLED that is the always-on frame
     if dev in DEVICES:
         return dev in case.get('devices', ['47'])
     if 'lang' in case or 'devices' not in case:
@@ -367,10 +370,16 @@ def run_batch(batch, dev, out_dir, pool, retry=True):
         time.sleep(0.03)
         lines = open(log_path).read().splitlines()
         if any('Error:' in l or 'Exception' in l for l in lines):
-            # the rest of this batch would crash the same way: report it, go on with the next one
-            details = next((l for l in lines if 'Details:' in l), next(l for l in lines if 'Error:' in l or 'Exception' in l))
             grab.close()
-            return results + [{'id': ids[k], 'crash': details.strip()}]
+            if retry:
+                # once in a while the simulator fails right after a device switch: try again afresh
+                stop_simulator()
+                return results + run_batch(batch[k:], dev, out_dir, pool, retry=False)
+            # it crashes again: report it (the log goes beside the pictures), go on with the next batch
+            shutil.copy(log_path, os.path.join(out_dir, f'{ids[k]}-crash.log'))
+            details = next((l for l in lines if 'Details:' in l), next(l for l in lines if 'Error:' in l or 'Exception' in l))
+            at = next((l for l in lines if l.strip().startswith('- ')), '')
+            return results + [{'id': ids[k], 'crash': details.strip() + ' ' + at.strip()}]
         at = next((i for i, l in enumerate(lines) if l.startswith(f'DOBA-DEMO {ids[k]} ')), None)
         if at is None:
             if time.time() > deadline or any('app crash' in l for l in lines):

@@ -4,7 +4,7 @@
 
 **English** · [Русский](README.ru.md) · [Українська](README.uk.md)
 
-Doba is a data-dense, deeply configurable watch face for Garmin watches with a round AMOLED or MIP screen: the Epix Pro, fēnix 7, 8 and 9, Forerunner, Venu 4, MARQ and more (see [Compatibility](#compatibility)). It shows the day at a glance: time, date, weather, daylight, up to nine data fields, history charts and the battery. Almost every part of it can be changed, on the phone or on the watch itself.
+Doba is a data-dense, deeply configurable watch face for Garmin watches with an AMOLED or MIP screen: the Epix Pro, fēnix 7, 8 and 9, Forerunner, Venu, vívoactive, MARQ and more (see [Compatibility](#compatibility)). It shows the day at a glance: time, date, weather, daylight, up to nine data fields, history charts and the battery. Almost every part of it can be changed, on the phone or on the watch itself.
 
 *Doba* (доба) is Ukrainian for a full day and night, which is what the top arc draws.
 
@@ -246,13 +246,16 @@ Both kinds of hold can be switched off under **Behaviour**.
 
 | Screen | Watches |
 |---|---|
-| AMOLED 360 × 360 | Forerunner 265S |
-| AMOLED 390 × 390 | Epix Pro (Gen 2) 42 mm, MARQ (Gen 2), Approach S70 42 mm, Descent Mk3 43 mm, Forerunner 70, 165, 170 and 570 42 mm, Venu 4 41 mm, vívoactive 6 |
-| AMOLED 416 × 416 | Epix Pro (Gen 2) 47 mm, epix (Gen 2), quatix 7 Pro and Sapphire, D2 Mach 1, fēnix 8 43 mm, fēnix 9 and 9 Pro 43 mm, fēnix E, Forerunner 265, Approach S72 43 mm |
-| AMOLED 454 × 454 | Epix Pro (Gen 2) 51 mm, D2 Mach 1 Pro, tactix 7 AMOLED Edition, fēnix 8 47 and 51 mm, fēnix 8 Pro (MicroLED too), tactix 8, quatix 8, fēnix 9 47 and 51 mm, fēnix 9 Pro 47 mm, MARQ (Gen 3), D2 Mach 2 and 2 Pro, D2 Air X15, Forerunner 570 47 mm, 965 and 970, Venu 4 45 mm, Approach S70 and S72 47 mm, Descent Mk3i 51 mm |
+| AMOLED 360 × 360 | Forerunner 265S, Venu 2S |
+| AMOLED 390 × 390 | Epix Pro (Gen 2) 42 mm, MARQ (Gen 2), Approach S70 42 mm, Approach S50, Descent Mk3 43 mm, Descent G2, Forerunner 70, 165, 170 and 570 42 mm, Venu 3S, Venu 4 41 mm, vívoactive 5 and 6, Instinct 3 AMOLED 45 mm, Instinct Crossover AMOLED |
+| AMOLED 416 × 416 | Epix Pro (Gen 2) 47 mm, epix (Gen 2), quatix 7 Pro and Sapphire, D2 Mach 1, fēnix 8 43 mm, fēnix 9 and 9 Pro 43 mm, fēnix E, Forerunner 265, Approach S72 43 mm, Venu 2 and 2 Plus, D2 Air X10, Instinct 3 AMOLED 50 mm |
+| AMOLED 454 × 454 | Epix Pro (Gen 2) 51 mm, D2 Mach 1 Pro, tactix 7 AMOLED Edition, fēnix 8 47 and 51 mm, fēnix 8 Pro (MicroLED too), tactix 8, quatix 8, fēnix 9 47 and 51 mm, fēnix 9 Pro 47 mm, MARQ (Gen 3), D2 Mach 2 and 2 Pro, D2 Air X15, Forerunner 570 47 mm, 965 and 970, Venu 3, Venu 4 45 mm, Approach S70 and S72 47 mm, Descent Mk3i 51 mm |
 | AMOLED 466 × 466 | fēnix 9 Pro 51 mm |
+| AMOLED 320 × 360 | Venu Sq 2 and Sq 2 Music |
+| AMOLED 448 × 486 | Venu X1 |
+| MIP 218 × 218 | Forerunner 255S and 255S Music |
 | MIP 240 × 240 | fēnix 7S and 7S Pro |
-| MIP 260 × 260 | fēnix 7 and 7 Pro, quatix 7, fēnix 8 Solar 47 mm, fēnix 9 Pro Solar 47 mm, Forerunner 955 |
+| MIP 260 × 260 | fēnix 7 and 7 Pro, quatix 7, fēnix 8 Solar 47 mm, fēnix 9 Pro Solar 47 mm, Forerunner 255 and 255 Music, Forerunner 955 |
 | MIP 280 × 280 | fēnix 7X and 7X Pro, tactix 7, Enduro 2, 3 and 4, fēnix 8 Solar 51 mm, tactix 8 Solar, fēnix 9 Pro Solar 51 mm |
 
 Doba needs Connect IQ API level 4.2.1 or later. Every layout is checked with the longest plausible values on the three Epix sizes and on one watch of each screen in the table (see [docs/building.md](docs/building.md)). Doba is tried on a real Epix Pro 47 mm; on the other watches it has run in the simulator only, so please report anything that looks wrong.
@@ -265,6 +268,9 @@ Limits worth knowing:
 - How far back a chart goes depends on how much history the watch keeps for that sensor.
 - A watch without a sensor shows -- for its fields and an empty chart: the Forerunner 70 and vívoactive 6 count no floors, the vívoactive 6 has no barometer.
 - Swiss 721 and Sakkal Majalla are not on every watch (not on the fēnix 8 and 9, for one). Where the typeface you picked is missing, the time is drawn in Bionic, or in Roboto Condensed on watches without Bionic.
+- Venu 2 and 3, vívoactive 5, Forerunner 255, the Instinct AMOLED watches, Approach S50, Descent G2 and D2 Air X10 have no scalable Roboto Condensed: Doba draws with its own bitmap copy of it. There the rows along the arcs are straight (not on Venu 3), and the time is drawn in Roboto Condensed unless the watch has the typeface you picked (on Venu 3, Noto Sans and Pridi).
+- A rectangular screen (Venu Sq 2, Venu X1) shows the round face in its middle.
+- Instinct 3 Solar and Instinct E are not supported: a watch face there gets 64 KB of memory, and Doba needs about 80 KB.
 - A MIP screen keeps the whole face while the watch sleeps, without the seconds; the always-on settings are for AMOLED watches and do not show in the menu on a MIP watch.
 
 ## Privacy and permissions
@@ -309,6 +315,6 @@ Bug reports and pull requests are welcome. Please run the checks before sending 
 
 ## Licence
 
-[MIT](LICENSE). The watch face draws its own icons and uses the fonts built into the watch.
+[MIT](LICENSE). The watch face draws its own icons and uses the fonts built into the watch; on watches without them it carries bitmap copies of Roboto Condensed ([Apache 2.0](fonts/LICENSE.txt)).
 
 Doba is an independent project and is not affiliated with or endorsed by Garmin. Garmin, Epix, Connect IQ and Body Battery are trademarks of Garmin Ltd. or its subsidiaries. The idea of a data-dense face owes a nod to the long-standing "Data Lover" watch face.

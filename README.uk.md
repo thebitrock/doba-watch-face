@@ -4,7 +4,7 @@
 
 [English](README.md) · [Русский](README.ru.md) · **Українська**
 
-Doba — насичений даними циферблат із глибокими налаштуваннями для годинників Garmin із круглим екраном AMOLED або MIP: Epix Pro, fēnix 7, 8 і 9, Forerunner, Venu 4, MARQ та інших (див. [Сумісність](#сумісність)). Він показує добу цілком: час, дату, погоду, світловий день, до дев'яти полів даних, графіки історії та заряд. Майже кожну його частину можна змінити — з телефона або просто на годиннику.
+Doba — насичений даними циферблат із глибокими налаштуваннями для годинників Garmin з екраном AMOLED або MIP: Epix Pro, fēnix 7, 8 і 9, Forerunner, Venu, vívoactive, MARQ та інших (див. [Сумісність](#сумісність)). Він показує добу цілком: час, дату, погоду, світловий день, до дев'яти полів даних, графіки історії та заряд. Майже кожну його частину можна змінити — з телефона або просто на годиннику.
 
 Назва говорить сама за себе: верхня дуга малює добу — від півночі до півночі.
 
@@ -246,13 +246,16 @@ Doba — насичений даними циферблат із глибоки�
 
 | Екран | Годинники |
 |---|---|
-| AMOLED 360 × 360 | Forerunner 265S |
-| AMOLED 390 × 390 | Epix Pro (Gen 2) 42 мм, MARQ (Gen 2), Approach S70 42 мм, Descent Mk3 43 мм, Forerunner 70, 165, 170 і 570 42 мм, Venu 4 41 мм, vívoactive 6 |
-| AMOLED 416 × 416 | Epix Pro (Gen 2) 47 мм, epix (Gen 2), quatix 7 Pro і Sapphire, D2 Mach 1, fēnix 8 43 мм, fēnix 9 і 9 Pro 43 мм, fēnix E, Forerunner 265, Approach S72 43 мм |
-| AMOLED 454 × 454 | Epix Pro (Gen 2) 51 мм, D2 Mach 1 Pro, tactix 7 AMOLED Edition, fēnix 8 47 і 51 мм, fēnix 8 Pro (і MicroLED), tactix 8, quatix 8, fēnix 9 47 і 51 мм, fēnix 9 Pro 47 мм, MARQ (Gen 3), D2 Mach 2 і 2 Pro, D2 Air X15, Forerunner 570 47 мм, 965 і 970, Venu 4 45 мм, Approach S70 і S72 47 мм, Descent Mk3i 51 мм |
+| AMOLED 360 × 360 | Forerunner 265S, Venu 2S |
+| AMOLED 390 × 390 | Epix Pro (Gen 2) 42 мм, MARQ (Gen 2), Approach S70 42 мм, Approach S50, Descent Mk3 43 мм, Descent G2, Forerunner 70, 165, 170 і 570 42 мм, Venu 3S, Venu 4 41 мм, vívoactive 5 і 6, Instinct 3 AMOLED 45 мм, Instinct Crossover AMOLED |
+| AMOLED 416 × 416 | Epix Pro (Gen 2) 47 мм, epix (Gen 2), quatix 7 Pro і Sapphire, D2 Mach 1, fēnix 8 43 мм, fēnix 9 і 9 Pro 43 мм, fēnix E, Forerunner 265, Approach S72 43 мм, Venu 2 і 2 Plus, D2 Air X10, Instinct 3 AMOLED 50 мм |
+| AMOLED 454 × 454 | Epix Pro (Gen 2) 51 мм, D2 Mach 1 Pro, tactix 7 AMOLED Edition, fēnix 8 47 і 51 мм, fēnix 8 Pro (і MicroLED), tactix 8, quatix 8, fēnix 9 47 і 51 мм, fēnix 9 Pro 47 мм, MARQ (Gen 3), D2 Mach 2 і 2 Pro, D2 Air X15, Forerunner 570 47 мм, 965 і 970, Venu 3, Venu 4 45 мм, Approach S70 і S72 47 мм, Descent Mk3i 51 мм |
 | AMOLED 466 × 466 | fēnix 9 Pro 51 мм |
+| AMOLED 320 × 360 | Venu Sq 2 і Sq 2 Music |
+| AMOLED 448 × 486 | Venu X1 |
+| MIP 218 × 218 | Forerunner 255S і 255S Music |
 | MIP 240 × 240 | fēnix 7S і 7S Pro |
-| MIP 260 × 260 | fēnix 7 і 7 Pro, quatix 7, fēnix 8 Solar 47 мм, fēnix 9 Pro Solar 47 мм, Forerunner 955 |
+| MIP 260 × 260 | fēnix 7 і 7 Pro, quatix 7, fēnix 8 Solar 47 мм, fēnix 9 Pro Solar 47 мм, Forerunner 255 і 255 Music, Forerunner 955 |
 | MIP 280 × 280 | fēnix 7X і 7X Pro, tactix 7, Enduro 2, 3 і 4, fēnix 8 Solar 51 мм, tactix 8 Solar, fēnix 9 Pro Solar 51 мм |
 
 Doba потребує Connect IQ API рівня 4.2.1 або новішого. Кожна розкладка перевіряється з найдовшими правдоподібними значеннями на трьох розмірах Epix і на одному годиннику кожного екрана з таблиці (див. [docs/building.md](docs/building.md)). На справжньому годиннику Doba випробувано на Epix Pro 47 мм; на інших він поки працював лише в симуляторі, тож, будь ласка, повідомляйте, якщо щось виглядає не так.
@@ -265,6 +268,9 @@ Doba потребує Connect IQ API рівня 4.2.1 або новішого. �
 - Глибина графіка залежить від того, скільки історії годинник зберігає для цього датчика.
 - Якщо в годинника немає датчика, його поля показують --, а графік порожній: Forerunner 70 і vívoactive 6 не рахують поверхи, у vívoactive 6 немає барометра.
 - Swiss 721 і Sakkal Majalla є не на всіх годинниках (наприклад, їх немає на fēnix 8 і 9). Якщо вибраного шрифту немає, час малюється шрифтом Bionic, а на годинниках без Bionic — Roboto Condensed.
+- У Venu 2 і 3, vívoactive 5, Forerunner 255, Instinct AMOLED, Approach S50, Descent G2 і D2 Air X10 немає масштабованого Roboto Condensed: Doba малює власною растровою копією цього шрифту. Рядки біля дуг там прямі (крім Venu 3), а час — у Roboto Condensed, якщо в годинника немає вибраного шрифту (на Venu 3 є Noto Sans і Pridi).
+- Прямокутний екран (Venu Sq 2, Venu X1) показує круглий циферблат посередині.
+- Instinct 3 Solar та Instinct E не підтримуються: циферблату там дістається 64 КБ пам'яті, а Doba потрібно близько 80 КБ.
 - Екран MIP показує весь циферблат і під час сну годинника, лише без секунд; налаштування always-on — для годинників AMOLED, у меню годинника MIP їх немає.
 
 ## Приватність і дозволи
@@ -309,6 +315,6 @@ Doba не має доступу до інтернету й не має заст�
 
 ## Ліцензія
 
-[MIT](LICENSE). Циферблат малює власні значки й використовує шрифти, вбудовані в годинник.
+[MIT](LICENSE). Циферблат малює власні значки й використовує шрифти, вбудовані в годинник; на годинниках без них він несе растрові копії Roboto Condensed ([Apache 2.0](fonts/LICENSE.txt)).
 
 Doba — незалежний проєкт, він не пов'язаний із Garmin і не схвалений нею. Garmin, Epix, Connect IQ і Body Battery — торговельні марки Garmin Ltd. або її дочірніх компаній. Ідея насиченого даними циферблата — уклін давньому циферблату «Data Lover».

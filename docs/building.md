@@ -9,7 +9,7 @@ Doba is a Connect IQ watch face written in Monkey C, with a few Python scripts a
 - **Connect IQ SDK 9.x**, installed with the SDK Manager, including the devices of `manifest.xml` (for the checks at least the *epix Pro (Gen 2)* 42, 47 and 51 mm and the watches in `CLASSES` of `tools/check.py`). The scripts read the SDK location from `~/.Garmin/ConnectIQ/current-sdk.cfg`, which the SDK Manager writes.
 - **A developer key** at `~/.Garmin/ConnectIQ/developer_key.der` (or set `CIQ_KEY` to its path). The SDK documentation explains how to generate one.
 - **Java**, which `monkeyc` runs on.
-- **Python 3** for the scripts in `tools/`. No packages beyond the standard library.
+- **Python 3** for the scripts in `tools/`. No packages beyond the standard library, except Pillow for `tools/fonts.py` (only needed to redraw the bitmap fonts).
 - For the layout checks only: **ImageMagick 7** (`magick`), `Xvfb`, `openbox`, `xdotool` and `xwd`.
 
 ## Build
@@ -122,7 +122,7 @@ The rule of the face is that nothing touches the arcs, the edge of the screen or
 
 ```bash
 tools/check.py /tmp/doba-check                      # everything, three sizes
-tools/check.py /tmp/doba-classes --devices amoled360,amoled390,amoled416,amoled454,amoled454nobionic,amoled466,mip240,mip260,mip260nobionic,mip280,mip280nobionic --only 'worst*,aod*,sleep,charts-*,default'
+tools/check.py /tmp/doba-classes --devices amoled360,amoled390,amoled416,amoled454,amoled454nobionic,amoled466,mip240,mip260,mip260nobionic,mip280,mip280nobionic,bitmap218,bitmap260,bitmap360,bitmap390,bitmap416,bitmap454,rect320,rect448 --only 'worst*,aod*,sleep,charts-*,default'
 tools/check.py /tmp/doba-check --devices 47 --only worst,worst-large --where
 tools/check.py /tmp/doba-new --compare /tmp/doba-check   # count differing pixels against an earlier run
 ```
@@ -136,7 +136,9 @@ worst-aod-full-47  mem  75.5k  luma 6.8%
 
 The memory is that of the test app, about 3 kB above the watch build. A run fails when content comes closer than 18 px to an arc or 12 px to the edge (on the 416 px screen; the same share on the others), when an always-on frame is brighter than 8 %, or, with `--compare`, when any pixel differs. The `worst-*` cases use the longest plausible value everywhere: a new layout or field is not done until those pass on all three sizes.
 
-The other watches are checked one per class: a watch for each screen size and display type, and for each set of typefaces (`CLASSES` in `tools/check.py`: `mip260nobionic` is a 260 px MIP watch without the Bionic typeface). The other watches of a class draw the same pictures. On those watches the cases marked `ALL` run; always-on cases are left out on MIP, which has no always-on frame, and `sleep` (low power: the whole face without seconds) runs on MIP only. The `charts-*` cases let the charts read the simulator's own history, so that their loaders run on watches that lack a sensor. The class run above, about 300 frames, takes ten minutes. `--devices` also takes any device id of the manifest. When the app crashes, the batch is tried once more on a fresh simulator; a crash that comes back is reported with the line it happened at, and its log is saved beside the pictures.
+Watches without Roboto Condensed as a scalable font (`bitmap218` to `bitmap454`) draw with the fonts in `fonts/<screen width>/`, which `tools/fonts.py` renders in the sizes `DobaView` asks for; the jungle files add them to those watches' resources and leave out the stubs (`source/Fonts.mc`). Rectangular screens (`rect320`, `rect448`) show the round face in the middle.
+
+The other watches are checked one per class: a watch for each screen size and display type, and for each set of typefaces (`CLASSES` in `tools/check.py`: `mip260nobionic` is a 260 px MIP watch without the Bionic typeface). The other watches of a class draw the same pictures. On those watches the cases marked `ALL` run; always-on cases are left out on MIP, which has no always-on frame, and `sleep` (low power: the whole face without seconds) runs on MIP only. The `charts-*` cases let the charts read the simulator's own history, so that their loaders run on watches that lack a sensor. The class run above, about 550 frames, takes twenty minutes. `--devices` also takes any device id of the manifest. When the app crashes, the batch is tried once more on a fresh simulator; a crash that comes back is reported with the line it happened at, and its log is saved beside the pictures.
 
 Because the test data are fixed, two runs of the same code give identical pictures. That makes refactoring safe: compare against a run from before the change and expect `0 px differ`.
 

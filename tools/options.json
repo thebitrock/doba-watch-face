@@ -5,7 +5,7 @@
     "Texts are [English, Russian, Ukrainian]. An option's stored value is the index of the chosen",
     "entry of 'values' (or a boolean for type bool). Property keys must never be renamed: stored",
     "settings of installed copies are matched by key, and values are only ever appended to a list.",
-    "'hidden' are stored values with no entry in the settings (state the face keeps for itself).",
+    "'hidden' is state the face keeps for itself: no property and no setting, it lives in Storage.",
     "'order' lists an option's values in the order to show them, when that is not their stored order;",
     "'orders' does the same for every option that takes its values from a shared list.",
     "'presets' are what each value of the 'preset' option sets (by key); 'defaults' = everything back",

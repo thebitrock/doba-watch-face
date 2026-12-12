@@ -13,7 +13,7 @@ The pictures of the watch face come from the Connect IQ simulator (Epix Pro 47 m
 1. Open the **Connect IQ** app (the watch must be connected).
 2. Tap your watch at the top, then **My Watch Faces**.
 3. Tap **Doba**, then **Settings**.
-4. The settings are split into nine groups. Tap a setting to see its explanation and choose a value.
+4. The settings come as one list, in the order of the groups below. Tap a setting to see its explanation and choose a value.
 5. Tap **Save** (or go back): the watch face changes at once.
 
 The phone settings work for a copy installed from the Connect IQ Store. A copy installed by cable is set up from the watch.

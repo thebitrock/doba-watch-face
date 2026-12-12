@@ -80,14 +80,14 @@ Every setting is described once, in `tools/options.json`:
 ]}
 ```
 
-Texts are `[English, Russian, Ukrainian]`. Every option also has a `hint` and every group an `about`: the phone app shows them as the prompt of a setting and the description of a group, and the settings guide prints them. From this table `tools/gen.py` writes the app properties, the phone settings (`settings.xml`), the strings of the three languages and `source/Opt.mc`, which the on-watch menu and `Config` are built on. The phone and the watch therefore always show the same options.
+Texts are `[English, Russian, Ukrainian]`. Every option also has a `hint` and every group an `about`: the phone app shows a hint as the prompt of a setting (its settings are one list without groups, see `SETTINGS_GROUPS` in `tools/gen.py`), and the settings guide prints both. From this table `tools/gen.py` writes the app properties, the phone settings (`settings.xml`), the strings of the three languages and `source/Opt.mc`, which the on-watch menu and `Config` are built on. The phone and the watch therefore always show the same options.
 
 Rules that keep installed copies working:
 
 - **Never rename a `key`.** Stored settings are matched by key.
 - **Only append to a list of values.** A stored value is the index of the chosen entry. To show values in another order, give the option an `"order"`.
 - A boolean is `"type": "bool"`; a text typed on the phone is `"type": "text"` (it gets no entry in the on-watch menu).
-- `"hidden"` entries are values the face stores for itself, with no entry in the settings.
+- `"hidden"` entries are values the face stores for itself. They get no property and no setting: `Config` keeps them in `Application.Storage`, so that the phone settings never carry them (a unit test in `source/Config.mc` checks it: build with `monkeyc -t`, run with `monkeydo <prg> <device> -t`).
 
 In code, read a setting with `Config.get(Opt.CHART_STYLE)`: the constant is the key in upper snake case.
 

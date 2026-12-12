@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.2 (2026-12-12)
+
+- Fixed: "Unable to update your settings" on a second save from the Connect IQ app. The phone settings are now one list without groups: Garmin's phone apps keep only the first save of a setting inside a group after an install (their forum bug "Bug in editing settings groups"). Your settings are kept. `DOBA_SETTINGS_GROUPS=1 ./build.sh` builds with the groups, for when Garmin fixes it.
+
+## 1.5.1 (2026-12-08)
+
+- Which favourite chart is on screen is now kept in the app's storage instead of an app property. It was the one property without a phone setting, and the face rewrote it every time the phone saved the settings. Garmin's forum has reports of such properties being lost on a phone save, and a read or write of a lost property stops the face. It did not cure the "Unable to update your settings" error on a second save; 1.5.2 does.
+
 ## 1.5.0 (2026-12-07)
 
 - Two new layouts. "Three rows and a chart" puts nine fields above a low chart; "Two rows and two charts" puts two favourite charts side by side under six fields. Both have a smaller time, and at most three status icons beside it.

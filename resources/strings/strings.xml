@@ -148,7 +148,7 @@
     <string id="D_time">How the time and the date are written.</string>
     <string id="T_seconds">Show seconds</string>
     <string id="T_timeFont">Time typeface</string>
-    <string id="P_timeFont">The typeface of the big time digits: bold and squared (Bionic), narrow (Roboto Condensed), classic (Swiss 721), round (Noto Sans), slab (Pridi) or with serifs (Sakkal Majalla).</string>
+    <string id="P_timeFont">The typeface of the big time digits: bold and squared (Bionic), narrow (Roboto Condensed), classic (Swiss 721), round (Noto Sans), slab (Pridi) or with serifs (Sakkal Majalla). Swiss 721, Pridi and Sakkal Majalla are not on every watch: where one is missing, the time is drawn in Bionic (or in Roboto Condensed, on watches without Bionic).</string>
     <string id="V_timeFont_0">Bionic Bold</string>
     <string id="V_timeFont_1">Roboto Condensed Bold</string>
     <string id="V_timeFont_2">Swiss 721 Bold</string>

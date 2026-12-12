@@ -79,7 +79,8 @@ class DobaView extends WatchUi.WatchFace {
     // Options (see loadConfig)
     var mThemeColor = 0xFFFFFF;
     var mMono = false;         // icons, arcs and chart in the theme color
-    var mTimeFace = "BionicBold";
+    var mTimeChoice = 0;       // the typeface picked in the settings
+    var mTimeFace = "BionicBold";   // ... and the one drawn: the watch may lack the one picked
     var mTimeScale = 1.0;      // of the layout's time size
     var mMaxStatus = 4;        // status icons that fit between the date and the first row of fields
     var mTimeGrow = 1.0;       // what the typeface needs to look as large as the others
@@ -165,12 +166,7 @@ class DobaView extends WatchUi.WatchFace {
         mThemeColor = theme == 12 ? Config.customColor()
             : [0xFFFFFF, 0x4FD8FF, 0xFFC24A, 0x5DE08A, 0xFF5A4D, 0xFF8A3D, 0xFF6FB5, 0xB18CFF, 0x5B9DFF, 0x7DE8C8,
                0xFFE14A, 0xC9CED6][theme];
-        var face = Config.get(Opt.TIME_FONT);
-        mTimeFace = ["BionicBold", "RobotoCondensedBold", "Swiss721Bold", "RobotoCondensedRegular", "Swiss721Regular",
-                     "NotoSansSCMedium", "PridiRegularGarmin", "SakkalMajallaBold"][face];
-        mTimeGrow = face == 7 ? 1.2 : 1.0;      // Sakkal Majalla's digits are small for their size
-        mTimeDy = face == 6 ? -0.055 : 0.0;     // Pridi's sit low in their line
-        mTimeHalf = [0.255, 0.29, 0.27, 0.29, 0.265, 0.28, 0.26, 0.2][face];
+        mTimeChoice = Config.get(Opt.TIME_FONT);
         mTimeScale = [1.0, 0.86, 1.1][Config.get(Opt.TIME_SIZE)];
         mMinuteColor = Config.get(Opt.MINUTE_COLOR);
         mLeadingZero = Config.get(Opt.LEADING_ZERO) == 1;
@@ -179,7 +175,7 @@ class DobaView extends WatchUi.WatchFace {
         mWeatherExtra = Config.get(Opt.WEATHER_EXTRA);
         mArcPen = ARC_PEN * [1.0, 0.6, 1.5][Config.get(Opt.ARC_WIDTH)];
         mArcSegments = Config.get(Opt.ARC_STYLE) == 1;
-        mCurved = Config.get(Opt.ARC_TEXT) == 1 && (Graphics has :getVectorFont);
+        mCurved = Config.get(Opt.ARC_TEXT) == 1;   // layout() also needs a vector font for it
         mGain = -1;      // palette() works the colours out again
         mMono = Config.get(Opt.ICONS) == 1;
         mPreset = Config.get(Opt.LAYOUT);
@@ -314,6 +310,19 @@ class DobaView extends WatchUi.WatchFace {
         mFontValue = valueSize == SIZE_VALUE ? mFontValueS : vectorFont("RobotoCondensedBold", mS * valueSize, Graphics.FONT_SMALL);
         mFontText = vectorFont("RobotoCondensedRegular", mS * SIZE_TEXT, Graphics.FONT_XTINY);
         mFontTiny = vectorFont("RobotoCondensedRegular", mS * SIZE_TINY, Graphics.FONT_XTINY);
+        // Text along an arc takes only a vector font: without one the rows stay straight.
+        mCurved = mCurved && mFontTiny instanceof Graphics.VectorFont;
+
+        // The typeface picked, when the watch has it; else Bionic, else Roboto Condensed. Swiss 721,
+        // Pridi and Sakkal Majalla are on few watches (not the fenix 8), Bionic not on all (FR970).
+        var face = mTimeChoice;
+        if (!hasFace(face)) {
+            face = hasFace(0) ? 0 : 1;
+        }
+        mTimeFace = FACES[face];
+        mTimeGrow = face == 7 ? 1.2 : 1.0;      // Sakkal Majalla's digits are small for their size
+        mTimeDy = face == 6 ? -0.055 : 0.0;     // Pridi's sit low in their line
+        mTimeHalf = [0.255, 0.29, 0.27, 0.29, 0.265, 0.28, 0.26, 0.2][face];
 
         // Shrink the time until HH:MM plus what stands beside it (seconds on the right,
         // status icons on the left) stays inside the safe area.
@@ -359,6 +368,14 @@ class DobaView extends WatchUi.WatchFace {
                 mZones.add(zone(x - 0.14, x + 0.14, mRowY[row], 0.047, Fields.complication(mSlots[row * 3 + col])));
             }
         }
+    }
+
+    // The time typefaces, in the order of the setting.
+    const FACES = ["BionicBold", "RobotoCondensedBold", "Swiss721Bold", "RobotoCondensedRegular", "Swiss721Regular",
+                   "NotoSansSCMedium", "PridiRegularGarmin", "SakkalMajallaBold"];
+
+    function hasFace(face) {
+        return (Graphics has :getVectorFont) && Graphics.getVectorFont({:face => FACES[face], :size => 20}) != null;
     }
 
     function vectorFont(face, size, fallback) {

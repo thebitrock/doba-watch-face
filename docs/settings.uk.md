@@ -154,7 +154,7 @@
 
 #### Шрифт часу (Time typeface)
 
-Шрифт великих цифр часу: жирний квадратний (Bionic), вузький (Roboto Condensed), класичний (Swiss 721), округлий (Noto Sans), брусковий (Pridi) або із засічками (Sakkal Majalla).
+Шрифт великих цифр часу: жирний квадратний (Bionic), вузький (Roboto Condensed), класичний (Swiss 721), округлий (Noto Sans), брусковий (Pridi) або із засічками (Sakkal Majalla). Swiss 721, Pridi і Sakkal Majalla є не на всіх годинниках: де їх немає, час малюється шрифтом Bionic (або Roboto Condensed, якщо немає і його).
 
 Значення: **Bionic Bold (Bionic Bold)** · Roboto Condensed Bold (Roboto Condensed Bold) · Swiss 721 Bold (Swiss 721 Bold) · Roboto Condensed (Roboto Condensed) · Swiss 721 (Swiss 721) · Noto Sans (Noto Sans) · Pridi (Pridi) · Sakkal Majalla Bold (Sakkal Majalla Bold)
 

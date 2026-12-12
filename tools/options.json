@@ -284,7 +284,7 @@
             ["Pridi", "Pridi", "Pridi"],
             ["Sakkal Majalla Bold", "Sakkal Majalla Bold", "Sakkal Majalla Bold"]
           ],
-          "hint": ["The typeface of the big time digits: bold and squared (Bionic), narrow (Roboto Condensed), classic (Swiss 721), round (Noto Sans), slab (Pridi) or with serifs (Sakkal Majalla).", "Шрифт крупных цифр времени: жирный квадратный (Bionic), узкий (Roboto Condensed), классический (Swiss 721), округлый (Noto Sans), брусковый (Pridi) или с засечками (Sakkal Majalla).", "Шрифт великих цифр часу: жирний квадратний (Bionic), вузький (Roboto Condensed), класичний (Swiss 721), округлий (Noto Sans), брусковий (Pridi) або із засічками (Sakkal Majalla)."]
+          "hint": ["The typeface of the big time digits: bold and squared (Bionic), narrow (Roboto Condensed), classic (Swiss 721), round (Noto Sans), slab (Pridi) or with serifs (Sakkal Majalla). Swiss 721, Pridi and Sakkal Majalla are not on every watch: where one is missing, the time is drawn in Bionic (or in Roboto Condensed, on watches without Bionic).", "Шрифт крупных цифр времени: жирный квадратный (Bionic), узкий (Roboto Condensed), классический (Swiss 721), округлый (Noto Sans), брусковый (Pridi) или с засечками (Sakkal Majalla). Swiss 721, Pridi и Sakkal Majalla есть не на всех часах: где их нет, время рисуется шрифтом Bionic (или Roboto Condensed, если нет и его).", "Шрифт великих цифр часу: жирний квадратний (Bionic), вузький (Roboto Condensed), класичний (Swiss 721), округлий (Noto Sans), брусковий (Pridi) або із засічками (Sakkal Majalla). Swiss 721, Pridi і Sakkal Majalla є не на всіх годинниках: де їх немає, час малюється шрифтом Bionic (або Roboto Condensed, якщо немає і його)."]
         },
         {
           "key": "timeSize",

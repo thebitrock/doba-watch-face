@@ -148,7 +148,7 @@
     <string id="D_time">Как пишутся время и дата.</string>
     <string id="T_seconds">Показывать секунды</string>
     <string id="T_timeFont">Шрифт времени</string>
-    <string id="P_timeFont">Шрифт крупных цифр времени: жирный квадратный (Bionic), узкий (Roboto Condensed), классический (Swiss 721), округлый (Noto Sans), брусковый (Pridi) или с засечками (Sakkal Majalla).</string>
+    <string id="P_timeFont">Шрифт крупных цифр времени: жирный квадратный (Bionic), узкий (Roboto Condensed), классический (Swiss 721), округлый (Noto Sans), брусковый (Pridi) или с засечками (Sakkal Majalla). Swiss 721, Pridi и Sakkal Majalla есть не на всех часах: где их нет, время рисуется шрифтом Bionic (или Roboto Condensed, если нет и его).</string>
     <string id="V_timeFont_0">Bionic Bold</string>
     <string id="V_timeFont_1">Roboto Condensed Bold</string>
     <string id="V_timeFont_2">Swiss 721 Bold</string>

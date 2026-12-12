@@ -113,13 +113,15 @@ class DobaData {
         stepGoal = act.stepGoal;
         distance = act.distance;
         calories = act.calories;
-        floors = act.floorsClimbed;
-        floorGoal = act.floorsClimbedGoal;
+        // Not every watch counts floors or recovery time (FR70, vivoactive 6, Venu 3): reading a
+        // field the watch lacks stops the face, so each of those is asked for first.
+        floors = (act has :floorsClimbed) ? act.floorsClimbed : null;
+        floorGoal = (act has :floorsClimbedGoal) ? act.floorsClimbedGoal : null;
         minutes = act.activeMinutesWeek != null ? act.activeMinutesWeek.total : null;
         minuteGoal = act.activeMinutesWeekGoal;
-        recovery = act.timeToRecovery;
+        recovery = (act has :timeToRecovery) ? act.timeToRecovery : null;
         respiration = act.respirationRate;
-        climbed = act.metersClimbed;
+        climbed = (act has :metersClimbed) ? act.metersClimbed : null;
         moveBar = act.moveBarLevel != null ? act.moveBarLevel : 0;
         sleepMode = (act has :isSleepMode) && act.isSleepMode == true;
         heartRate = readHeartRate();
@@ -129,10 +131,11 @@ class DobaData {
         // Body Battery pauses off the wrist: fall back to the last known value of the past 4 h.
         bodyBattery = latest(SensorHistory.getBodyBatteryHistory({:period => new Time.Duration(14400)}));
         stress = latest(SensorHistory.getStressHistory({:period => 5}));
-        altitude = latest(SensorHistory.getElevationHistory({:period => 3}));
+        // ... and not every watch has a barometer (vivoactive 6)
+        altitude = (SensorHistory has :getElevationHistory) ? latest(SensorHistory.getElevationHistory({:period => 3})) : null;
         spo2 = latest(SensorHistory.getOxygenSaturationHistory({:period => 1}));
-        sensorTemp = latest(SensorHistory.getTemperatureHistory({:period => 1}));
-        var pa = latest(SensorHistory.getPressureHistory({:period => 1}));
+        sensorTemp = (SensorHistory has :getTemperatureHistory) ? latest(SensorHistory.getTemperatureHistory({:period => 1})) : null;
+        var pa = (SensorHistory has :getPressureHistory) ? latest(SensorHistory.getPressureHistory({:period => 1})) : null;
         pressure = pa != null ? pa / 100 : null;
 
         temp = null;
@@ -152,7 +155,7 @@ class DobaData {
             precip = weather.precipitationChance;
             feelsLike = weather.feelsLikeTemperature;
             humidity = weather.relativeHumidity;
-            uv = weather.uvIndex;
+            uv = (weather has :uvIndex) ? weather.uvIndex : null;
             high = weather.highTemperature;
             low = weather.lowTemperature;
         }

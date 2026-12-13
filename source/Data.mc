@@ -165,6 +165,14 @@ class DobaData {
         var complications = Toybox has :Complications;
         sunrise = complications ? complicationValue(Complications.COMPLICATION_TYPE_SUNRISE) : null;
         sunset = complications ? complicationValue(Complications.COMPLICATION_TYPE_SUNSET) : null;
+        if (!complications && weather != null && (Weather has :getSunrise)) {
+            var where = weather.observationLocationPosition;     // where the forecast is for
+            if (where != null) {
+                var now = Time.now();
+                sunrise = sinceMidnight(Weather.getSunrise(where, now));
+                sunset = sinceMidnight(Weather.getSunset(where, now));
+            }
+        }
 
         var profile = UserProfile.getProfile();
         sleepFrom = profile.sleepTime != null ? profile.sleepTime.value() : null;
@@ -186,6 +194,11 @@ class DobaData {
             return sample.heartRate;
         }
         return null;
+    }
+
+    // A moment as seconds since local midnight, the way the sun complications give it.
+    function sinceMidnight(moment) {
+        return moment != null ? (moment.value() - Time.today().value() + 86400) % 86400 : null;
     }
 
     // Current value of a native complication (sunrise/sunset: seconds since local midnight).

@@ -37,7 +37,8 @@ TIME = [0.47, 0.43, 0.39, 0.36, 0.33, 0.31, 0.28, 0.25, 0.22]
 
 def draw(path, weight, height, chars, advance_of, mono):
     """A BMFont pair: lineHeight = the font's ascent and descent = height, as a vector font's.
-    advance_of rounds the advances; mono draws without antialiasing, hinted to whole pixels."""
+    advance_of rounds the advances; mono draws without antialiasing, hinted to whole pixels.
+    Returns the advance of each character."""
     ttf = os.path.join(FONTS, f'RobotoCondensed-{weight}.ttf')
     asc, desc = ImageFont.truetype(ttf, 1000).getmetrics()
     font = ImageFont.truetype(ttf, height * 1000 / (asc + desc))
@@ -68,6 +69,7 @@ def draw(path, weight, height, chars, advance_of, mono):
         for ch, gx, gy, w, h, left, yoff, advance in glyphs:
             f.write(f'char id={ord(ch)} x={gx} y={gy} width={w} height={h} xoffset={left} yoffset={yoff} '
                     f'xadvance={advance} page=0 chnl=15\n')
+    return {ch: advance for ch, _, _, _, _, _, _, advance in glyphs}
 
 
 def main():
@@ -77,7 +79,7 @@ def main():
         # heights as DobaView asks a vector font for them: the data ones cut off, the time's rounded
         fonts = [(name, weight, int(width * share), chars) for name, (weight, share, chars) in TEXT.items()]
         fonts += [(f'Time{i}', 'Bold', round(width * share), '0123456789:') for i, share in enumerate(TIME)]
-        xml = []
+        xml, widths = [], []
         for name, weight, height, chars in fonts:
             file = name.lower()
             # The values' advances round down: to the nearest, a row of them came out wider than in
@@ -87,12 +89,16 @@ def main():
             mono = lite or (width <= 260 and name in ('Text', 'Tiny'))
             if lite and chars != '0123456789:':
                 chars = {'Text': SHORT_TEXT, 'Tiny': SHORT_TINY}.get(name, NUMBERS)
-            draw(os.path.join(out, file), weight, height, chars, int if name in ('Value', 'Compact', 'Large') else round,
-                 mono)
+            advances = draw(os.path.join(out, file), weight, height, chars,
+                            int if name in ('Value', 'Compact', 'Large') else round, mono)
+            if name.startswith('Time'):
+                widths.append(sum(advances[ch] for ch in '00:00'))
             smooth = 'false' if lite else 'true'
             xml.append(f'        <font id="{name}" filename="{file}.fnt" antialias="{smooth}"/>')
         with open(os.path.join(out, 'fonts.xml'), 'w') as f:
-            f.write('<resources>\n    <fonts>\n' + '\n'.join(xml) + '\n    </fonts>\n</resources>\n')
+            # the width of "00:00" at each time size: the layout picks one without loading them all
+            f.write('<resources>\n    <fonts>\n' + '\n'.join(xml) + '\n    </fonts>\n'
+                    f'    <jsonData id="TimeWidths">{widths}</jsonData>\n</resources>\n')
         print(os.path.basename(out), 'fonts', len(fonts))
 
 

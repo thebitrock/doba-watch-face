@@ -15,4 +15,5 @@
         <font id="Time7" filename="time7.fnt" antialias="true"/>
         <font id="Time8" filename="time8.fnt" antialias="true"/>
     </fonts>
+    <jsonData id="TimeWidths">[386, 350, 318, 295, 268, 254, 227, 204, 182]</jsonData>
 </resources>

@@ -108,3 +108,15 @@ function testNothingTheWatchCanNeverShow(logger) {
     var sun = (Toybox has :Complications) || ((Toybox has :Weather) && (Toybox.Weather has :getSunrise));
     return ok && (sun || view.mTopRow >= 2);
 }
+
+// Coming back to the face keeps the charts' history on screen; new settings let go of it, or a
+// 96 KB watch would hold the old history while it loads the new layout.
+(:test)
+function testOnlyNewSettingsDropTheHistory(logger) {
+    var view = new DobaView();
+    view.mCharts[0].vals = [1];
+    view.loadConfig();
+    var kept = view.mCharts[0].vals != null;
+    view.onNewSettings();
+    return kept && view.mCharts[0].vals == null;
+}

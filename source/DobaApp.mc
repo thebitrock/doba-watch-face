@@ -28,7 +28,7 @@ class DobaApp extends Application.AppBase {
     function onSettingsChanged() as Void {
         Config.set(Opt.CHART_POS, 0);   // back to the first favourite chart, which may be a new one
         if (mFace != null) {
-            mFace.loadConfig();
+            mFace.onNewSettings();
         }
         WatchUi.requestUpdate();
     }

@@ -271,7 +271,7 @@ module Demo {
             sFrames = 0;
             var app = Application.getApp() as DobaApp;
             if (app.mFace != null) {
-                app.mFace.loadConfig();
+                app.mFace.onNewSettings();
             }
         }
         WatchUi.requestUpdate();   // do not wait for the next second

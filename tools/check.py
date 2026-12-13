@@ -408,9 +408,10 @@ def run_batch(batch, dev, out_dir, pool, retry=True):
             grab.close()
             details = next((l for l in lines if 'Details:' in l), next(l for l in lines if 'Error:' in l or 'Exception' in l))
             at = next((l for l in lines if l.strip().startswith('- ')), '')
-            if retry:
+            if retry and not any('Out Of Memory' in l for l in lines):
                 # once in a while the simulator fails right after a device switch: say so, keep the log,
-                # and try the rest again afresh (with the cases still waiting for their picture)
+                # and try the rest again afresh (with the cases still waiting for their picture). Out of
+                # memory is never that: a watch hits it the same way after a few changes of settings.
                 shutil.copy(log_path, os.path.join(out_dir, f'{ids[k]}-crash-1.log'))
                 print(f"{ids[k]:<18} RETRY {details.strip()} {at.strip()}", flush=True)
                 stop_simulator()

@@ -168,7 +168,29 @@ class DobaView extends WatchUi.WatchFace {
         loadConfig();
     }
 
+    // Let go of the last layout's fonts before loading others: on watches before API 4 they are in the
+    // app's memory, and holding both sets ran an Enduro (112 KB) out of it. Changed settings let go
+    // of them at once, so the data of the next frame is read with room to spare (FR945, 96 KB).
+    function releaseFonts() {
+        mFontValue = null;
+        mFontValueS = null;
+        mFontValueC = null;
+        mFontText = null;
+        mFontTiny = null;
+        mFontTime = null;
+    }
+
+    // New settings from the phone. The old charts' history goes at once, so it is not held while the
+    // new layout loads (FR945, 96 KB); on a mere return to the face it stays on screen until re-read.
+    function onNewSettings() {
+        for (var c = 0; c < 3; c++) {
+            mCharts[c] = new Chart();
+        }
+        loadConfig();
+    }
+
     function loadConfig() {
+        releaseFonts();   // nothing draws before layout() loads them again
         Config.applyPreset();
         var theme = Config.get(Opt.THEME);
         mThemeColor = theme == 12 ? Config.customColor()
@@ -344,14 +366,7 @@ class DobaView extends WatchUi.WatchFace {
             mYSun = Y_SUN;
         }
 
-        // Let go of the last layout's fonts before loading: on watches before API 4 they are in the
-        // app's memory, and holding both sets ran an Enduro (112 KB) out of it.
-        mFontValue = null;
-        mFontValueS = null;
-        mFontValueC = null;
-        mFontText = null;
-        mFontTiny = null;
-        mFontTime = null;
+        releaseFonts();
         // A watch without Roboto Condensed as a scalable font gets the bitmap ones (see Fonts.mc).
         var bitmap = !hasFace(1);
         mBitmap = bitmap;
@@ -405,20 +420,27 @@ class DobaView extends WatchUi.WatchFace {
         if (mTimeH * mTimeHalf > room) {
             mTimeH = room / mTimeHalf;
         }
-        for (var i = 0; i < 10; i++) {
-            if (bitmapTime) {
-                mFontTime = null;                            // one time font in memory at a time
-                var time = BitmapFonts.time(mTimeH, mS);     // one of its sizes
-                mFontTime = time[0];
-                mTimeH = time[1];
-                time = null;                                 // or the next round would hold two
-            } else {
+        if (bitmapTime) {
+            // The largest of the bitmap sizes that fits, else the smallest; the widths come from a
+            // table, so only the chosen font is loaded (the 96 KB watches have no room to try them).
+            var widths = BitmapFonts.timeWidths();
+            var last = BitmapFonts.timeSizes() - 1;
+            var k = 0;
+            var h = BitmapFonts.timeHeight(k, mS);
+            while (k < last && (h > mTimeH || widths[k] / 2 + beside > safeHalf(mY0 + mS * mYTime, h * 0.3))) {
+                k++;
+                h = BitmapFonts.timeHeight(k, mS);
+            }
+            mTimeH = h;
+            mFontTime = BitmapFonts.time(k);
+        } else {
+            for (var i = 0; i < 10; i++) {
                 mFontTime = vectorFont(mTimeFace, mTimeH, Graphics.FONT_NUMBER_THAI_HOT);
+                if (dc.getTextWidthInPixels("00:00", mFontTime) / 2 + beside <= safeHalf(mY0 + mS * mYTime, mTimeH * 0.3)) {
+                    break;
+                }
+                mTimeH = mTimeH * 0.95;
             }
-            if (dc.getTextWidthInPixels("00:00", mFontTime) / 2 + beside <= safeHalf(mY0 + mS * mYTime, mTimeH * 0.3)) {
-                break;
-            }
-            mTimeH = bitmapTime ? mTimeH - 1 : mTimeH * 0.95;
         }
 
         // Press-and-hold opens the widget behind a field through its complication (API 4.2).

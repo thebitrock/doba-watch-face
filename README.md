@@ -247,18 +247,19 @@ Both kinds of hold can be switched off under **Behaviour**.
 | Screen | Watches |
 |---|---|
 | AMOLED 360 × 360 | Forerunner 265S, Venu 2S |
-| AMOLED 390 × 390 | Epix Pro (Gen 2) 42 mm, MARQ (Gen 2), Approach S70 42 mm, Approach S50, Descent Mk3 43 mm, Descent G2, Forerunner 70, 165, 170 and 570 42 mm, Venu 3S, Venu 4 41 mm, vívoactive 5 and 6, Instinct 3 AMOLED 45 mm, Instinct Crossover AMOLED |
+| AMOLED 390 × 390 | Epix Pro (Gen 2) 42 mm, MARQ (Gen 2), Approach S70 42 mm, Approach S50, Descent Mk3 43 mm, Descent G2, Forerunner 70, 165, 170 and 570 42 mm, Venu, Venu Mercedes-Benz, D2 Air, Venu 3S, Venu 4 41 mm, vívoactive 5 and 6, Instinct 3 AMOLED 45 mm, Instinct Crossover AMOLED |
 | AMOLED 416 × 416 | Epix Pro (Gen 2) 47 mm, epix (Gen 2), quatix 7 Pro and Sapphire, D2 Mach 1, fēnix 8 43 mm, fēnix 9 and 9 Pro 43 mm, fēnix E, Forerunner 265, Approach S72 43 mm, Venu 2 and 2 Plus, D2 Air X10, Instinct 3 AMOLED 50 mm |
 | AMOLED 454 × 454 | Epix Pro (Gen 2) 51 mm, D2 Mach 1 Pro, tactix 7 AMOLED Edition, fēnix 8 47 and 51 mm, fēnix 8 Pro (MicroLED too), tactix 8, quatix 8, fēnix 9 47 and 51 mm, fēnix 9 Pro 47 mm, MARQ (Gen 3), D2 Mach 2 and 2 Pro, D2 Air X15, Forerunner 570 47 mm, 965 and 970, Venu 3, Venu 4 45 mm, Approach S70 and S72 47 mm, Descent Mk3i 51 mm |
 | AMOLED 466 × 466 | fēnix 9 Pro 51 mm |
+| LCD 240 × 240 | Venu Sq Music |
 | AMOLED 320 × 360 | Venu Sq 2 and Sq 2 Music |
 | AMOLED 448 × 486 | Venu X1 |
-| MIP 218 × 218 | Forerunner 255S and 255S Music |
+| MIP 218 × 218 | Forerunner 255S and 255S Music, vívoactive 4S, Captain Marvel, Rey |
 | MIP 240 × 240 | fēnix 7S and 7S Pro |
-| MIP 260 × 260 | fēnix 7 and 7 Pro, quatix 7, fēnix 8 Solar 47 mm, fēnix 9 Pro Solar 47 mm, Forerunner 255 and 255 Music, Forerunner 955 |
-| MIP 280 × 280 | fēnix 7X and 7X Pro, tactix 7, Enduro 2, 3 and 4, fēnix 8 Solar 51 mm, tactix 8 Solar, fēnix 9 Pro Solar 51 mm |
+| MIP 260 × 260 | fēnix 7 and 7 Pro, quatix 7, fēnix 8 Solar 47 mm, fēnix 9 Pro Solar 47 mm, Forerunner 255 and 255 Music, Forerunner 955, fēnix 6 and 6 Pro, vívoactive 4, Approach S62, First Avenger, Darth Vader |
+| MIP 280 × 280 | fēnix 7X and 7X Pro, tactix 7, Enduro 2, 3 and 4, fēnix 8 Solar 51 mm, tactix 8 Solar, fēnix 9 Pro Solar 51 mm, fēnix 6X Pro, Enduro, Descent Mk2 |
 
-Doba needs Connect IQ API level 4.2.1 or later. Every layout is checked with the longest plausible values on the three Epix sizes and on one watch of each screen in the table (see [docs/building.md](docs/building.md)). Doba is tried on a real Epix Pro 47 mm; on the other watches it has run in the simulator only, so please report anything that looks wrong.
+Doba needs Connect IQ API level 3.0 or later, and 112 KB of watch face memory or more. Every layout is checked with the longest plausible values on the three Epix sizes and on one watch of each screen in the table (see [docs/building.md](docs/building.md)). Doba is tried on a real Epix Pro 47 mm; on the other watches it has run in the simulator only, so please report anything that looks wrong.
 
 Limits worth knowing:
 
@@ -270,6 +271,7 @@ Limits worth knowing:
 - Swiss 721 and Sakkal Majalla are not on every watch (not on the fēnix 8 and 9, for one). Where the typeface you picked is missing, the time is drawn in Bionic, or in Roboto Condensed on watches without Bionic.
 - Venu 2 and 3, vívoactive 5, Forerunner 255, the Instinct AMOLED watches, Approach S50, Descent G2 and D2 Air X10 have no scalable Roboto Condensed: Doba draws with its own bitmap copy of it. There the rows along the arcs are straight (not on Venu 3), and the time is drawn in Roboto Condensed unless the watch has the typeface you picked (on Venu 3, Noto Sans and Pridi).
 - A rectangular screen (Venu Sq 2, Venu X1) shows the round face in its middle.
+- Watches older than Connect IQ 4.2 (fēnix 6, vívoactive 4, Venu, Enduro, Descent Mk2 and others of that time) have no widgets to open from a watch face: press and hold does nothing, weekly running and cycling distance show --, and sunrise and sunset come from the place of the weather forecast (the D2 Air, Venu Mercedes-Benz and Approach S62 cannot work them out). The Approach S62 also has no weather, floors or most sensor histories.
 - Instinct 3 Solar and Instinct E are not supported: a watch face there gets 64 KB of memory, and Doba needs about 80 KB.
 - A MIP screen keeps the whole face while the watch sleeps, without the seconds; the always-on settings are for AMOLED watches and do not show in the menu on a MIP watch.
 

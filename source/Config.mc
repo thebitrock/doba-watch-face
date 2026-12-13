@@ -95,3 +95,16 @@ function testPridiOnEveryWatch(logger) {
     var view = new DobaView();
     return !view.hasFace(1) || view.hasFace(6);
 }
+
+// A fenix 5 keeps no body battery history and cannot work out sun times: the defaults that would
+// stand empty for good give way. monkeyc -t builds it in; run with `monkeydo <prg> <device> -t`.
+(:test)
+function testNothingTheWatchCanNeverShow(logger) {
+    var view = new DobaView();
+    var ok = true;
+    if (!(Toybox.SensorHistory has :getBodyBatteryHistory)) {
+        ok = view.mSlots.indexOf(Fields.BODY) < 0 && view.mFav.indexOf(Chart.BODY) < 0;
+    }
+    var sun = (Toybox has :Complications) || ((Toybox has :Weather) && (Toybox.Weather has :getSunrise));
+    return ok && (sun || view.mTopRow >= 2);
+}

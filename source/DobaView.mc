@@ -180,6 +180,11 @@ class DobaView extends WatchUi.WatchFace {
         mLeadingZero = Config.get(Opt.LEADING_ZERO) == 1;
         mDateFormat = Config.get(Opt.DATE_FORMAT);
         mTopRow = Config.get(Opt.TOP_ROW);
+        // Where the watch can never tell the sun times (fenix 5, D2 Air...), the moon stands in.
+        var sun = (Toybox has :Complications) || ((Toybox has :Weather) && (Weather has :getSunrise));
+        if (!sun && mTopRow < 2) {
+            mTopRow = 3;
+        }
         mWeatherExtra = Config.get(Opt.WEATHER_EXTRA);
         mArcPen = ARC_PEN * [1.0, 0.6, 1.5][Config.get(Opt.ARC_WIDTH)];
         mArcSegments = Config.get(Opt.ARC_STYLE) == 1;
@@ -202,10 +207,14 @@ class DobaView extends WatchUi.WatchFace {
         mNight = Config.get(Opt.NIGHT);
         mTopArc = Config.get(Opt.TOP_ARC);
         mBottomArc = Config.get(Opt.BOTTOM_ARC);
+        // Some watches keep no body battery or stress history at all: their charts are skipped, and
+        // their fields show the barometer and the sensor temperature.
+        var noBody = !(SensorHistory has :getBodyBatteryHistory);
+        var noStress = !(SensorHistory has :getStressHistory);
         mFav = [];
         for (var c = 0; c < 3; c++) {
             var metric = Config.get(Opt.CHART + c);
-            if (metric != Chart.NONE) {
+            if (metric != Chart.NONE && !(noBody && metric == Chart.BODY) && !(noStress && metric == Chart.STRESS)) {
                 mFav.add(metric);
             }
             mCharts[c].stamp = -1;   // read again: the metric, period or colouring may have changed
@@ -218,6 +227,11 @@ class DobaView extends WatchUi.WatchFace {
         mRotate = [0, 10, 30, 60][Config.get(Opt.CHART_ROTATE)];
         for (var i = 0; i < 9; i++) {
             mSlots[i] = Config.get(Opt.SLOT1 + i);
+            if (noBody && mSlots[i] == Fields.BODY) {
+                mSlots[i] = Fields.PRESSURE;
+            } else if (noStress && mSlots[i] == Fields.STRESS) {
+                mSlots[i] = Fields.SENSOR_TEMP;
+            }
         }
         mShowUnits = Config.get(Opt.SHOW_UNITS) == 1;
         mStateColor = Config.get(Opt.STATE_COLOR) == 1;
@@ -397,6 +411,7 @@ class DobaView extends WatchUi.WatchFace {
                 var time = BitmapFonts.time(mTimeH, mS);     // one of its sizes
                 mFontTime = time[0];
                 mTimeH = time[1];
+                time = null;                                 // or the next round would hold two
             } else {
                 mFontTime = vectorFont(mTimeFace, mTimeH, Graphics.FONT_NUMBER_THAI_HOT);
             }

@@ -13,9 +13,9 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.expanduser('~/.Garmin/ConnectIQ/Fonts')
 WIDTHS = [218, 240, 260, 320, 360, 390, 416, 454]
-# The watches before API 4 keep fonts in their app memory (no graphics pool). Those with 112-132 KB
+# The watches before API 4 keep fonts in their app memory (no graphics pool). Those with 96-132 KB
 # take these: one bit a pixel, and only the characters they draw. fonts/<width>-lite/.
-LITE = [260, 280]
+LITE = [208, 218, 240, 260, 280]
 ASCII = ''.join(map(chr, range(32, 127))) + '°–'
 # the date and the units can come in the watch's language: Latin, Greek, Cyrillic
 FULL = ASCII + ''.join(map(chr, [*range(0xA1, 0x180), *range(0x386, 0x3CF), *range(0x400, 0x460),

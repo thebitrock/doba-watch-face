@@ -44,7 +44,10 @@ CLASSES = {'amoled360': 'fr265s', 'amoled390': 'fr170', 'amoled416': 'fenix843mm
            'rect320': 'venusq2', 'rect448': 'venux1',   # rectangular screens
            # before API 4: no graphics pool; lite = 112-132 KB, one-bit fonts
            'old218': 'vivoactive4s', 'old240': 'venusqm', 'old260': 'vivoactive4', 'old390': 'venu', 'oldnobb': 'd2air',
-           'lite260': 'fenix6pro', 'lite280': 'fenix6xpro', 'lite280tight': 'enduro', 'litenoweather': 'approachs62'}
+           'lite260': 'fenix6pro', 'lite280': 'fenix6xpro', 'lite280tight': 'enduro', 'litenoweather': 'approachs62',
+           # 96 KB, no on-watch menu
+           'mid240': 'fr945', 'mid240nw': 'fenix5plus', 'mid218': 'fenix5s', 'mid208': 'fr55', 'midlcd': 'venusq',
+           'midnoburn': 'd2charlie'}
 REPS = list(CLASSES)
 LANGS = {'eng': 4, 'rus': 15, 'ukr': 36}             # position in the simulator's language menu
 

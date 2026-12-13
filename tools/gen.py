@@ -168,8 +168,9 @@ def main():
         str(int(o['default'])) for o in options) + '];\n\n'
     mc += '    // Number of values of each option; 0 marks a boolean.\n'
     mc += '    const SIZES = [' + ', '.join(str(len(o['value_ids'])) for o in options) + '];\n\n'
-    mc += '    function title(key) {\n        return [' + ids([o['title_id'] for o in options[:shown]], 16) + '][key];\n    }\n\n'
-    mc += '    // The labels of an option\'s values, in value order.\n    function values(key) {\n'
+    # (:menu): what only the on-watch settings menu reads; left out of the builds without it.
+    mc += '    (:menu)\n    function title(key) {\n        return [' + ids([o['title_id'] for o in options[:shown]], 16) + '][key];\n    }\n\n'
+    mc += '    // The labels of an option\'s values, in value order.\n    (:menu)\n    function values(key) {\n'
     by_list = {}
     for o, c in zip(options[:shown], consts):
         if o['value_ids']:
@@ -179,7 +180,7 @@ def main():
         mc += ''.join(f'            case {c}:\n' for c in users)
         mc += '                return [' + ids(value_ids, 24) + '];\n'
     mc += '        }\n        return [];\n    }\n\n'
-    mc += '    // The order to show an option\'s values in; null = as stored.\n    function order(key) {\n'
+    mc += '    // The order to show an option\'s values in; null = as stored.\n    (:menu)\n    function order(key) {\n'
     by_order = {}
     for o, c in zip(options[:shown], consts):
         if 'order' in o:
@@ -199,8 +200,8 @@ def main():
                 pairs.append(f'{const_name(k)}, {int(v)}')
             mc += f'            case {i}:\n                return [' + ', '.join(pairs) + '];\n'
     mc += '        }\n        return null;\n    }\n\n'
-    mc += '    function groupTitle(group) {\n        return [' + ids([g['title_id'] for g in spec['groups']], 16) + '][group];\n    }\n\n'
-    mc += '    // The options of a settings group, in menu order.\n    function groupKeys(group) {\n        switch (group) {\n'
+    mc += '    (:menu)\n    function groupTitle(group) {\n        return [' + ids([g['title_id'] for g in spec['groups']], 16) + '][group];\n    }\n\n'
+    mc += '    // The options of a settings group, in menu order.\n    (:menu)\n    function groupKeys(group) {\n        switch (group) {\n'
     for i, group in enumerate(spec['groups']):
         mc += f'            case {i}:\n                return [' + ', '.join(
             const_name(o['key']) for o in group['options'] if o.get('type') != 'text') + '];\n'

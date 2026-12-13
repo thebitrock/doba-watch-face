@@ -97,7 +97,7 @@ class DobaData {
         metricTemp = settings.temperatureUnits != System.UNIT_STATUTE;
         metricElevation = settings.elevationUnits != System.UNIT_STATUTE;
         metricPace = settings.paceUnits != System.UNIT_STATUTE;
-        burnIn = settings.requiresBurnInProtection;
+        burnIn = (settings has :requiresBurnInProtection) && settings.requiresBurnInProtection;   // not on the D2 Charlie
         phoneConnected = settings.phoneConnected;
         doNotDisturb = settings.doNotDisturb;
         alarms = settings.alarmCount;
@@ -213,6 +213,9 @@ class DobaData {
 
     // Newest non-empty sample of a SensorHistory iterator.
     function latest(iter) {
+        if (iter == null) {
+            return null;    // the history exists but the watch keeps none (SpO2 on the fenix 5 Plus)
+        }
         for (var s = iter.next(); s != null; s = iter.next()) {
             if (s.data != null) {
                 return s.data.toNumber();

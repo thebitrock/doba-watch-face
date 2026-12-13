@@ -251,15 +251,16 @@ Doba — насыщенный данными и глубоко настраив�
 | AMOLED 416 × 416 | Epix Pro (Gen 2) 47 мм, epix (Gen 2), quatix 7 Pro и Sapphire, D2 Mach 1, fēnix 8 43 мм, fēnix 9 и 9 Pro 43 мм, fēnix E, Forerunner 265, Approach S72 43 мм, Venu 2 и 2 Plus, D2 Air X10, Instinct 3 AMOLED 50 мм |
 | AMOLED 454 × 454 | Epix Pro (Gen 2) 51 мм, D2 Mach 1 Pro, tactix 7 AMOLED Edition, fēnix 8 47 и 51 мм, fēnix 8 Pro (и MicroLED), tactix 8, quatix 8, fēnix 9 47 и 51 мм, fēnix 9 Pro 47 мм, MARQ (Gen 3), D2 Mach 2 и 2 Pro, D2 Air X15, Forerunner 570 47 мм, 965 и 970, Venu 3, Venu 4 45 мм, Approach S70 и S72 47 мм, Descent Mk3i 51 мм |
 | AMOLED 466 × 466 | fēnix 9 Pro 51 мм |
-| LCD 240 × 240 | Venu Sq Music |
+| LCD 240 × 240 | Venu Sq и Sq Music |
 | AMOLED 320 × 360 | Venu Sq 2 и Sq 2 Music |
 | AMOLED 448 × 486 | Venu X1 |
-| MIP 218 × 218 | Forerunner 255S и 255S Music, vívoactive 4S, Captain Marvel, Rey |
-| MIP 240 × 240 | fēnix 7S и 7S Pro |
+| MIP 208 × 208 | Forerunner 55 |
+| MIP 218 × 218 | fēnix 5S, fēnix Chronos, Forerunner 255S и 255S Music, vívoactive 4S, Captain Marvel, Rey |
+| MIP 240 × 240 | fēnix 5, 5X и 5 Plus, fēnix 6S и 6S Pro, MARQ (Gen 1), Forerunner 245, 645, 745, 935, 945 и 945 LTE, vívoactive 3, D2 Charlie и Delta, Descent Mk1 и Mk2 S, fēnix 7S и 7S Pro |
 | MIP 260 × 260 | fēnix 7 и 7 Pro, quatix 7, fēnix 8 Solar 47 мм, fēnix 9 Pro Solar 47 мм, Forerunner 255 и 255 Music, Forerunner 955, fēnix 6 и 6 Pro, vívoactive 4, Approach S62, First Avenger, Darth Vader |
 | MIP 280 × 280 | fēnix 7X и 7X Pro, tactix 7, Enduro 2, 3 и 4, fēnix 8 Solar 51 мм, tactix 8 Solar, fēnix 9 Pro Solar 51 мм, fēnix 6X Pro, Enduro, Descent Mk2 |
 
-Doba требует Connect IQ API уровня 3.0 или новее и не меньше 112 КБ памяти для циферблата. Каждая раскладка проверяется с самыми длинными правдоподобными значениями на трёх размерах Epix и на одних часах каждого экрана из таблицы (см. [docs/building.md](docs/building.md)). На настоящих часах Doba опробован на Epix Pro 47 мм; на остальных он пока работал только в симуляторе, поэтому, пожалуйста, сообщайте, если что-то выглядит не так.
+Doba требует Connect IQ API уровня 3.0 или новее и не меньше 96 КБ памяти для циферблата. Каждая раскладка проверяется с самыми длинными правдоподобными значениями на трёх размерах Epix и на одних часах каждого экрана из таблицы (см. [docs/building.md](docs/building.md)). На настоящих часах Doba опробован на Epix Pro 47 мм; на остальных он пока работал только в симуляторе, поэтому, пожалуйста, сообщайте, если что-то выглядит не так.
 
 Ограничения, о которых стоит знать:
 
@@ -271,6 +272,8 @@ Doba требует Connect IQ API уровня 3.0 или новее и не м
 - Swiss 721 и Sakkal Majalla есть не на всех часах (например, их нет на fēnix 8 и 9). Если выбранного шрифта нет, время рисуется шрифтом Bionic, а на часах без Bionic — Roboto Condensed.
 - У Venu 2 и 3, vívoactive 5, Forerunner 255, Instinct AMOLED, Approach S50, Descent G2 и D2 Air X10 нет масштабируемого Roboto Condensed: Doba рисует своей растровой копией этого шрифта. Ряды у дуг там прямые (кроме Venu 3), а время — в Roboto Condensed, если у часов нет выбранного шрифта (на Venu 3 есть Noto Sans и Pridi).
 - Прямоугольный экран (Venu Sq 2, Venu X1) показывает круглый циферблат в середине.
+- На часах с 96 КБ памяти для циферблата (fēnix 5 и 6S, Forerunner 55, 245, 645, 745, 935 и 945, MARQ (Gen 1), vívoactive 3, Venu Sq, D2 Charlie и Delta, Descent Mk1 и Mk2 S) меню настроек на самих часах нет: настраивайте Doba в приложении Connect IQ, для этого ставьте его из магазина. Копия, установленная по кабелю, остаётся с настройками по умолчанию.
+- Там, где часы не хранят историю Body Battery и стресса (fēnix 5, Forerunner 645 и 935, vívoactive 3, D2 и другие того времени), в этих полях показаны давление и температура, их графики пропускаются, а где нельзя узнать время восхода, верхняя строка показывает Луну.
 - На часах старше Connect IQ 4.2 (fēnix 6, vívoactive 4, Venu, Enduro, Descent Mk2 и других того времени) из циферблата нельзя открывать виджеты: удержание ничего не делает, недельные дистанции бега и велосипеда показывают --, а восход и закат берутся по месту прогноза погоды (D2 Air, Venu Mercedes-Benz и Approach S62 их не вычисляют). У Approach S62 нет ещё погоды, этажей и большей части истории датчиков. Venu, vívoactive 4, D2 Air, Venu Sq Music и версии Marvel и Star Wars не сообщают, на сколько дней хватит заряда, поэтому циферблат показывает только проценты.
 - Instinct 3 Solar и Instinct E не поддерживаются: циферблату там достаётся 64 КБ памяти, а Doba нужно около 80 КБ.
 - Экран MIP показывает весь циферблат и во сне часов, только без секунд; настройки always-on — для часов AMOLED, в меню часов MIP их нет.

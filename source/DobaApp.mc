@@ -16,7 +16,10 @@ class DobaApp extends Application.AppBase {
         return [ mFace, new DobaDelegate(mFace) ];
     }
 
-    // On-watch settings, reached from the watch's own watch face menu.
+    // On-watch settings, reached from the watch's own watch face menu. The watches with 96 KB are
+    // built without it (monkey.jungle leaves out (:menu)): it takes 12 KB, and they are set up
+    // from the phone.
+    (:menu)
     function getSettingsView() {
         return [ SettingsUi.root(System.getDeviceSettings().requiresBurnInProtection), new MenuDelegate() ];
     }

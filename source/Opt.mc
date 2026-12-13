@@ -71,6 +71,7 @@ module Opt {
     // Number of values of each option; 0 marks a boolean.
     const SIZES = [6, 13, 2, 9, 5, 5, 0, 8, 3, 4, 0, 4, 33, 33, 33, 33, 33, 33, 33, 33, 33, 0, 0, 27, 7, 8, 2, 3, 2, 14, 14, 14, 4, 3, 3, 3, 4, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 3];
 
+    (:menu)
     function title(key) {
         return [Rez.Strings.T_preset, Rez.Strings.T_theme, Rez.Strings.T_icons, Rez.Strings.T_layout,
                 Rez.Strings.T_topRow, Rez.Strings.T_weatherExtra, Rez.Strings.T_seconds,
@@ -89,6 +90,7 @@ module Opt {
     }
 
     // The labels of an option's values, in value order.
+    (:menu)
     function values(key) {
         switch (key) {
             case PRESET:
@@ -200,6 +202,7 @@ module Opt {
     }
 
     // The order to show an option's values in; null = as stored.
+    (:menu)
     function order(key) {
         if (key == TIME_SIZE || key == ARC_WIDTH) {
             return [1, 0, 2];
@@ -235,6 +238,7 @@ module Opt {
         return null;
     }
 
+    (:menu)
     function groupTitle(group) {
         return [Rez.Strings.G_presets, Rez.Strings.G_look, Rez.Strings.G_time, Rez.Strings.G_slots,
                 Rez.Strings.G_arcs, Rez.Strings.G_charts, Rez.Strings.G_aod, Rez.Strings.G_status,
@@ -242,6 +246,7 @@ module Opt {
     }
 
     // The options of a settings group, in menu order.
+    (:menu)
     function groupKeys(group) {
         switch (group) {
             case 0:

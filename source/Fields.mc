@@ -231,6 +231,9 @@ module Fields {
 
     // The widget a press-and-hold on the field opens (INVALID where the watch has none).
     function complication(type) {
+        if (!(Toybox has :Complications)) {
+            return null;     // nothing to open: DobaView.layout makes no press targets either
+        }
         var none = Complications.COMPLICATION_TYPE_INVALID;
         var weather = Complications.COMPLICATION_TYPE_CURRENT_WEATHER;
         return [Complications.COMPLICATION_TYPE_HEART_RATE, Complications.COMPLICATION_TYPE_BODY_BATTERY,

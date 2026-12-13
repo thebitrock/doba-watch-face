@@ -93,10 +93,14 @@ class Chart {
         var shift = 0.0;
         switch (type) {
             case BODY:
-                iter = SensorHistory.getBodyBatteryHistory(opts);
+                if (SensorHistory has :getBodyBatteryHistory) {
+                    iter = SensorHistory.getBodyBatteryHistory(opts);
+                }
                 break;
             case STRESS:
-                iter = SensorHistory.getStressHistory(opts);
+                if (SensorHistory has :getStressHistory) {
+                    iter = SensorHistory.getStressHistory(opts);
+                }
                 break;
             case ALT:   // the history of a sensor the watch lacks is not there to ask for
                 if (SensorHistory has :getElevationHistory) {
@@ -120,7 +124,9 @@ class Chart {
                 }
                 break;
             case SPO2:
-                iter = SensorHistory.getOxygenSaturationHistory(opts);
+                if (SensorHistory has :getOxygenSaturationHistory) {
+                    iter = SensorHistory.getOxygenSaturationHistory(opts);
+                }
                 break;
             default:
                 iter = SensorHistory.getHeartRateHistory(opts);
@@ -207,7 +213,7 @@ class Chart {
 
     // Temperature of the coming hours. Returns their chance of rain, 0..100.
     function loadForecast(d) {
-        var hours = Weather.getHourlyForecast();
+        var hours = (Toybox has :Weather) ? Weather.getHourlyForecast() : null;
         if (hours == null || hours.size() == 0) {
             return null;
         }
@@ -332,7 +338,12 @@ class Chart {
         return thick < 1 ? 1 : thick;
     }
 
-    function plot(dc, x0, y0, w, h, s, color, track, style, plain) {
+    // rect = [x0, y0, w, h]; one array, as the watches before API 4 take 9 arguments at most.
+    function plot(dc, rect, s, color, track, style, plain) {
+        var x0 = rect[0];
+        var y0 = rect[1];
+        var w = rect[2];
+        var h = rect[3];
         var T = Graphics.COLOR_TRANSPARENT;
         dc.setColor(track, T);
         dc.fillRectangle(x0, y0 + h, w, 2);

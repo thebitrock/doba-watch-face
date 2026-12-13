@@ -32,15 +32,23 @@ module BitmapFonts {
         return WatchUi.loadResource(Rez.Fonts.Tiny);
     }
 
-    // [font, its height] of the largest time no taller than h on a screen w px wide, else the smallest.
-    function time(h, w) {
+    function timeSizes() {
+        return TIME.size();
+    }
+
+    // The height of time size i on a screen w px wide, and the width of "00:00" there (all sizes).
+    function timeHeight(i, w) {
+        return Math.round(w * TIME[i]);
+    }
+
+    function timeWidths() {
+        return WatchUi.loadResource(Rez.JsonData.TimeWidths);
+    }
+
+    function time(i) {
         var ids = [Rez.Fonts.Time0, Rez.Fonts.Time1, Rez.Fonts.Time2, Rez.Fonts.Time3, Rez.Fonts.Time4,
                    Rez.Fonts.Time5, Rez.Fonts.Time6, Rez.Fonts.Time7, Rez.Fonts.Time8];
-        var i = 0;
-        while (i < ids.size() - 1 && Math.round(w * TIME[i]) > h) {
-            i++;
-        }
-        return [WatchUi.loadResource(ids[i]), Math.round(w * TIME[i])];
+        return WatchUi.loadResource(ids[i]);
     }
 }
 
@@ -66,7 +74,19 @@ module BitmapFonts {
         return null;
     }
 
-    function time(h, w) {
+    function timeSizes() {
+        return 0;
+    }
+
+    function timeHeight(i, w) {
+        return 0;
+    }
+
+    function timeWidths() {
+        return null;
+    }
+
+    function time(i) {
         return null;
     }
 }

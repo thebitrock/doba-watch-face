@@ -1,0 +1,19 @@
+<resources>
+    <fonts>
+        <font id="Value" filename="value.fnt" antialias="false"/>
+        <font id="Compact" filename="compact.fnt" antialias="false"/>
+        <font id="Large" filename="large.fnt" antialias="false"/>
+        <font id="Text" filename="text.fnt" antialias="false"/>
+        <font id="Tiny" filename="tiny.fnt" antialias="false"/>
+        <font id="Time0" filename="time0.fnt" antialias="false"/>
+        <font id="Time1" filename="time1.fnt" antialias="false"/>
+        <font id="Time2" filename="time2.fnt" antialias="false"/>
+        <font id="Time3" filename="time3.fnt" antialias="false"/>
+        <font id="Time4" filename="time4.fnt" antialias="false"/>
+        <font id="Time5" filename="time5.fnt" antialias="false"/>
+        <font id="Time6" filename="time6.fnt" antialias="false"/>
+        <font id="Time7" filename="time7.fnt" antialias="false"/>
+        <font id="Time8" filename="time8.fnt" antialias="false"/>
+    </fonts>
+    <jsonData id="TimeWidths">[241, 218, 200, 186, 168, 159, 141, 127, 113]</jsonData>
+</resources>

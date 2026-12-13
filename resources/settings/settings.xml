@@ -40,7 +40,7 @@
         <settingConfig type="list">
             <listEntry value="0">@Strings.V_layout_0</listEntry>
             <listEntry value="1">@Strings.V_layout_1</listEntry>
-            <listEntry value="2">@Strings.V_layout_2</listEntry>
+            <listEntry value="2">@Strings.V_preset_4</listEntry>
             <listEntry value="3">@Strings.V_layout_3</listEntry>
             <listEntry value="4">@Strings.V_layout_4</listEntry>
             <listEntry value="5">@Strings.V_layout_5</listEntry>
@@ -53,18 +53,18 @@
         <settingConfig type="list">
             <listEntry value="0">@Strings.V_topRow_0</listEntry>
             <listEntry value="1">@Strings.V_topRow_1</listEntry>
-            <listEntry value="2">@Strings.V_topRow_2</listEntry>
-            <listEntry value="3">@Strings.V_topRow_3</listEntry>
+            <listEntry value="2">@Strings.L_fields_28</listEntry>
+            <listEntry value="3">@Strings.L_fields_27</listEntry>
             <listEntry value="4">@Strings.V_topRow_4</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.weatherExtra" title="@Strings.T_weatherExtra" prompt="@Strings.P_weatherExtra">
         <settingConfig type="list">
             <listEntry value="0">@Strings.V_weatherExtra_0</listEntry>
-            <listEntry value="1">@Strings.V_weatherExtra_1</listEntry>
+            <listEntry value="1">@Strings.L_fields_22</listEntry>
             <listEntry value="2">@Strings.V_weatherExtra_2</listEntry>
-            <listEntry value="3">@Strings.V_weatherExtra_3</listEntry>
-            <listEntry value="4">@Strings.V_weatherExtra_4</listEntry>
+            <listEntry value="3">@Strings.L_fields_10</listEntry>
+            <listEntry value="4">@Strings.V_topRow_4</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.seconds" title="@Strings.T_seconds">
@@ -91,8 +91,8 @@
     </setting>
     <setting propertyKey="@Properties.minuteColor" title="@Strings.T_minuteColor" prompt="@Strings.P_minuteColor">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.V_minuteColor_0</listEntry>
-            <listEntry value="1">@Strings.V_minuteColor_1</listEntry>
+            <listEntry value="0">@Strings.T_theme</listEntry>
+            <listEntry value="1">@Strings.V_theme_0</listEntry>
             <listEntry value="2">@Strings.V_minuteColor_2</listEntry>
             <listEntry value="3">@Strings.V_minuteColor_3</listEntry>
         </settingConfig>
@@ -481,24 +481,24 @@
     <setting propertyKey="@Properties.topArc" title="@Strings.T_topArc" prompt="@Strings.P_topArc">
         <settingConfig type="list">
             <listEntry value="0">@Strings.V_topArc_0</listEntry>
-            <listEntry value="1">@Strings.V_topArc_1</listEntry>
-            <listEntry value="2">@Strings.V_topArc_2</listEntry>
-            <listEntry value="4">@Strings.V_topArc_4</listEntry>
-            <listEntry value="5">@Strings.V_topArc_5</listEntry>
-            <listEntry value="6">@Strings.V_topArc_6</listEntry>
-            <listEntry value="3">@Strings.V_topArc_3</listEntry>
+            <listEntry value="1">@Strings.L_fields_13</listEntry>
+            <listEntry value="2">@Strings.L_fields_1</listEntry>
+            <listEntry value="4">@Strings.L_fields_2</listEntry>
+            <listEntry value="5">@Strings.L_fields_3</listEntry>
+            <listEntry value="6">@Strings.L_fields_7</listEntry>
+            <listEntry value="3">@Strings.L_charts_13</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.bottomArc" title="@Strings.T_bottomArc" prompt="@Strings.P_bottomArc">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.V_bottomArc_0</listEntry>
-            <listEntry value="1">@Strings.V_bottomArc_1</listEntry>
-            <listEntry value="2">@Strings.V_bottomArc_2</listEntry>
-            <listEntry value="3">@Strings.V_bottomArc_3</listEntry>
-            <listEntry value="5">@Strings.V_bottomArc_5</listEntry>
-            <listEntry value="6">@Strings.V_bottomArc_6</listEntry>
+            <listEntry value="0">@Strings.L_fields_3</listEntry>
+            <listEntry value="1">@Strings.L_fields_6</listEntry>
+            <listEntry value="2">@Strings.L_fields_7</listEntry>
+            <listEntry value="3">@Strings.L_fields_13</listEntry>
+            <listEntry value="5">@Strings.L_fields_1</listEntry>
+            <listEntry value="6">@Strings.L_fields_2</listEntry>
             <listEntry value="7">@Strings.V_bottomArc_7</listEntry>
-            <listEntry value="4">@Strings.V_bottomArc_4</listEntry>
+            <listEntry value="4">@Strings.L_charts_13</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.arcStyle" title="@Strings.T_arcStyle" prompt="@Strings.P_arcStyle">
@@ -522,14 +522,14 @@
     </setting>
     <setting propertyKey="@Properties.chart" title="@Strings.T_chart" prompt="@Strings.P_chart">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.L_charts_0</listEntry>
-            <listEntry value="1">@Strings.L_charts_1</listEntry>
-            <listEntry value="2">@Strings.L_charts_2</listEntry>
+            <listEntry value="0">@Strings.L_fields_0</listEntry>
+            <listEntry value="1">@Strings.L_fields_1</listEntry>
+            <listEntry value="2">@Strings.L_fields_2</listEntry>
             <listEntry value="3">@Strings.L_charts_3</listEntry>
-            <listEntry value="4">@Strings.L_charts_4</listEntry>
-            <listEntry value="5">@Strings.L_charts_5</listEntry>
-            <listEntry value="6">@Strings.L_charts_6</listEntry>
-            <listEntry value="7">@Strings.L_charts_7</listEntry>
+            <listEntry value="4">@Strings.L_fields_9</listEntry>
+            <listEntry value="5">@Strings.L_fields_20</listEntry>
+            <listEntry value="6">@Strings.L_fields_21</listEntry>
+            <listEntry value="7">@Strings.L_fields_15</listEntry>
             <listEntry value="8">@Strings.L_charts_8</listEntry>
             <listEntry value="9">@Strings.L_charts_9</listEntry>
             <listEntry value="10">@Strings.L_charts_10</listEntry>
@@ -540,14 +540,14 @@
     </setting>
     <setting propertyKey="@Properties.chart2" title="@Strings.T_chart2" prompt="@Strings.P_chart2">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.L_charts_0</listEntry>
-            <listEntry value="1">@Strings.L_charts_1</listEntry>
-            <listEntry value="2">@Strings.L_charts_2</listEntry>
+            <listEntry value="0">@Strings.L_fields_0</listEntry>
+            <listEntry value="1">@Strings.L_fields_1</listEntry>
+            <listEntry value="2">@Strings.L_fields_2</listEntry>
             <listEntry value="3">@Strings.L_charts_3</listEntry>
-            <listEntry value="4">@Strings.L_charts_4</listEntry>
-            <listEntry value="5">@Strings.L_charts_5</listEntry>
-            <listEntry value="6">@Strings.L_charts_6</listEntry>
-            <listEntry value="7">@Strings.L_charts_7</listEntry>
+            <listEntry value="4">@Strings.L_fields_9</listEntry>
+            <listEntry value="5">@Strings.L_fields_20</listEntry>
+            <listEntry value="6">@Strings.L_fields_21</listEntry>
+            <listEntry value="7">@Strings.L_fields_15</listEntry>
             <listEntry value="8">@Strings.L_charts_8</listEntry>
             <listEntry value="9">@Strings.L_charts_9</listEntry>
             <listEntry value="10">@Strings.L_charts_10</listEntry>
@@ -558,14 +558,14 @@
     </setting>
     <setting propertyKey="@Properties.chart3" title="@Strings.T_chart3" prompt="@Strings.P_chart3">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.L_charts_0</listEntry>
-            <listEntry value="1">@Strings.L_charts_1</listEntry>
-            <listEntry value="2">@Strings.L_charts_2</listEntry>
+            <listEntry value="0">@Strings.L_fields_0</listEntry>
+            <listEntry value="1">@Strings.L_fields_1</listEntry>
+            <listEntry value="2">@Strings.L_fields_2</listEntry>
             <listEntry value="3">@Strings.L_charts_3</listEntry>
-            <listEntry value="4">@Strings.L_charts_4</listEntry>
-            <listEntry value="5">@Strings.L_charts_5</listEntry>
-            <listEntry value="6">@Strings.L_charts_6</listEntry>
-            <listEntry value="7">@Strings.L_charts_7</listEntry>
+            <listEntry value="4">@Strings.L_fields_9</listEntry>
+            <listEntry value="5">@Strings.L_fields_20</listEntry>
+            <listEntry value="6">@Strings.L_fields_21</listEntry>
+            <listEntry value="7">@Strings.L_fields_15</listEntry>
             <listEntry value="8">@Strings.L_charts_8</listEntry>
             <listEntry value="9">@Strings.L_charts_9</listEntry>
             <listEntry value="10">@Strings.L_charts_10</listEntry>
@@ -593,14 +593,14 @@
         <settingConfig type="list">
             <listEntry value="0">@Strings.V_chartColor_0</listEntry>
             <listEntry value="1">@Strings.V_chartColor_1</listEntry>
-            <listEntry value="2">@Strings.V_chartColor_2</listEntry>
+            <listEntry value="2">@Strings.T_theme</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.chartLabels" title="@Strings.T_chartLabels" prompt="@Strings.P_chartLabels">
         <settingConfig type="list">
             <listEntry value="0">@Strings.V_chartLabels_0</listEntry>
             <listEntry value="1">@Strings.V_chartLabels_1</listEntry>
-            <listEntry value="2">@Strings.V_chartLabels_2</listEntry>
+            <listEntry value="2">@Strings.L_charts_13</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.chartRotate" title="@Strings.T_chartRotate" prompt="@Strings.P_chartRotate">
@@ -615,7 +615,7 @@
         <settingConfig type="list">
             <listEntry value="4">@Strings.V_aod_4</listEntry>
             <listEntry value="2">@Strings.V_aod_2</listEntry>
-            <listEntry value="0">@Strings.V_aod_0</listEntry>
+            <listEntry value="0">@Strings.G_time</listEntry>
             <listEntry value="1">@Strings.V_aod_1</listEntry>
             <listEntry value="3">@Strings.V_aod_3</listEntry>
         </settingConfig>
@@ -641,7 +641,7 @@
     <setting propertyKey="@Properties.stAlarm" title="@Strings.T_stAlarm">
         <settingConfig type="boolean" />
     </setting>
-    <setting propertyKey="@Properties.stMove" title="@Strings.T_stMove">
+    <setting propertyKey="@Properties.stMove" title="@Strings.V_bottomArc_7">
         <settingConfig type="boolean" />
     </setting>
     <setting propertyKey="@Properties.stCharging" title="@Strings.T_stCharging">
@@ -655,14 +655,14 @@
     </setting>
     <setting propertyKey="@Properties.saver" title="@Strings.T_saver" prompt="@Strings.P_saver">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.V_saver_0</listEntry>
+            <listEntry value="0">@Strings.V_chartRotate_0</listEntry>
             <listEntry value="1">@Strings.V_saver_1</listEntry>
             <listEntry value="2">@Strings.V_saver_2</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.night" title="@Strings.T_night" prompt="@Strings.P_night">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.V_night_0</listEntry>
+            <listEntry value="0">@Strings.V_chartRotate_0</listEntry>
             <listEntry value="1">@Strings.V_night_1</listEntry>
             <listEntry value="2">@Strings.V_night_2</listEntry>
             <listEntry value="3">@Strings.V_night_3</listEntry>

@@ -4,6 +4,7 @@ import Toybox.WatchUi;
 // On-watch settings: Doba > group > option > list of values. Opened by the system through
 // DobaApp.getSettingsView(); every pick is saved at once (Config.set). The tree comes from
 // Opt, so it always matches what the phone shows (resources/settings/settings.xml).
+(:menu)
 module SettingsUi {
 
     // burnIn: the screen needs an always-on frame (AMOLED). A MIP face stays whole while the watch
@@ -52,6 +53,7 @@ module SettingsUi {
     }
 }
 
+(:menu)
 class MenuDelegate extends WatchUi.Menu2InputDelegate {
 
     function initialize() {
@@ -70,6 +72,7 @@ class MenuDelegate extends WatchUi.Menu2InputDelegate {
     }
 }
 
+(:menu)
 class ChoiceDelegate extends WatchUi.Menu2InputDelegate {
 
     var mKey;
@@ -96,7 +99,7 @@ class ChoiceDelegate extends WatchUi.Menu2InputDelegate {
 }
 
 // monkeyc -t builds it in; run with `monkeydo <prg> <device> -t`.
-(:test)
+(:test, :menu)
 function testNoAlwaysOnMenuWithoutBurnIn(logger) {
     var aod = 0;
     while (Opt.groupKeys(aod).indexOf(Opt.AOD) < 0) {

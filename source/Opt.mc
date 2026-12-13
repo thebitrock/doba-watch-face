@@ -71,6 +71,7 @@ module Opt {
     // Number of values of each option; 0 marks a boolean.
     const SIZES = [6, 13, 2, 9, 5, 5, 0, 8, 3, 4, 0, 4, 33, 33, 33, 33, 33, 33, 33, 33, 33, 0, 0, 27, 7, 8, 2, 3, 2, 14, 14, 14, 4, 3, 3, 3, 4, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 3];
 
+    (:menu)
     function title(key) {
         return [Rez.Strings.T_preset, Rez.Strings.T_theme, Rez.Strings.T_icons, Rez.Strings.T_layout,
                 Rez.Strings.T_topRow, Rez.Strings.T_weatherExtra, Rez.Strings.T_seconds,
@@ -84,11 +85,12 @@ module Opt {
                 Rez.Strings.T_chartStyle, Rez.Strings.T_chartColor, Rez.Strings.T_chartLabels,
                 Rez.Strings.T_chartRotate, Rez.Strings.T_aod, Rez.Strings.T_aodLevel, Rez.Strings.T_stPhone,
                 Rez.Strings.T_stLowBatt, Rez.Strings.T_stDnd, Rez.Strings.T_stSleep, Rez.Strings.T_stAlarm,
-                Rez.Strings.T_stMove, Rez.Strings.T_stCharging, Rez.Strings.T_holdFields,
+                Rez.Strings.V_bottomArc_7, Rez.Strings.T_stCharging, Rez.Strings.T_holdFields,
                 Rez.Strings.T_holdChart, Rez.Strings.T_saver, Rez.Strings.T_night][key];
     }
 
     // The labels of an option's values, in value order.
+    (:menu)
     function values(key) {
         switch (key) {
             case PRESET:
@@ -102,15 +104,15 @@ module Opt {
             case ICONS:
                 return [Rez.Strings.V_icons_0, Rez.Strings.V_icons_1];
             case LAYOUT:
-                return [Rez.Strings.V_layout_0, Rez.Strings.V_layout_1, Rez.Strings.V_layout_2, Rez.Strings.V_layout_3,
+                return [Rez.Strings.V_layout_0, Rez.Strings.V_layout_1, Rez.Strings.V_preset_4, Rez.Strings.V_layout_3,
                         Rez.Strings.V_layout_4, Rez.Strings.V_layout_5, Rez.Strings.V_layout_6, Rez.Strings.V_layout_7,
                         Rez.Strings.V_layout_8];
             case TOP_ROW:
-                return [Rez.Strings.V_topRow_0, Rez.Strings.V_topRow_1, Rez.Strings.V_topRow_2, Rez.Strings.V_topRow_3,
-                        Rez.Strings.V_topRow_4];
+                return [Rez.Strings.V_topRow_0, Rez.Strings.V_topRow_1, Rez.Strings.L_fields_28,
+                        Rez.Strings.L_fields_27, Rez.Strings.V_topRow_4];
             case WEATHER_EXTRA:
-                return [Rez.Strings.V_weatherExtra_0, Rez.Strings.V_weatherExtra_1, Rez.Strings.V_weatherExtra_2,
-                        Rez.Strings.V_weatherExtra_3, Rez.Strings.V_weatherExtra_4];
+                return [Rez.Strings.V_weatherExtra_0, Rez.Strings.L_fields_22, Rez.Strings.V_weatherExtra_2,
+                        Rez.Strings.L_fields_10, Rez.Strings.V_topRow_4];
             case TIME_FONT:
                 return [Rez.Strings.V_timeFont_0, Rez.Strings.V_timeFont_1, Rez.Strings.V_timeFont_2,
                         Rez.Strings.V_timeFont_3, Rez.Strings.V_timeFont_4, Rez.Strings.V_timeFont_5,
@@ -118,7 +120,7 @@ module Opt {
             case TIME_SIZE:
                 return [Rez.Strings.V_timeSize_0, Rez.Strings.V_timeSize_1, Rez.Strings.V_timeSize_2];
             case MINUTE_COLOR:
-                return [Rez.Strings.V_minuteColor_0, Rez.Strings.V_minuteColor_1, Rez.Strings.V_minuteColor_2,
+                return [Rez.Strings.T_theme, Rez.Strings.V_theme_0, Rez.Strings.V_minuteColor_2,
                         Rez.Strings.V_minuteColor_3];
             case DATE_FORMAT:
                 return [Rez.Strings.V_dateFormat_0, Rez.Strings.V_dateFormat_1, Rez.Strings.V_dateFormat_2,
@@ -152,12 +154,13 @@ module Opt {
                         Rez.Strings.L_utc_20, Rez.Strings.L_utc_21, Rez.Strings.L_utc_22, Rez.Strings.L_utc_23,
                         Rez.Strings.L_utc_24, Rez.Strings.L_utc_25, Rez.Strings.L_utc_26];
             case TOP_ARC:
-                return [Rez.Strings.V_topArc_0, Rez.Strings.V_topArc_1, Rez.Strings.V_topArc_2, Rez.Strings.V_topArc_3,
-                        Rez.Strings.V_topArc_4, Rez.Strings.V_topArc_5, Rez.Strings.V_topArc_6];
+                return [Rez.Strings.V_topArc_0, Rez.Strings.L_fields_13, Rez.Strings.L_fields_1,
+                        Rez.Strings.L_charts_13, Rez.Strings.L_fields_2, Rez.Strings.L_fields_3,
+                        Rez.Strings.L_fields_7];
             case BOTTOM_ARC:
-                return [Rez.Strings.V_bottomArc_0, Rez.Strings.V_bottomArc_1, Rez.Strings.V_bottomArc_2,
-                        Rez.Strings.V_bottomArc_3, Rez.Strings.V_bottomArc_4, Rez.Strings.V_bottomArc_5,
-                        Rez.Strings.V_bottomArc_6, Rez.Strings.V_bottomArc_7];
+                return [Rez.Strings.L_fields_3, Rez.Strings.L_fields_6, Rez.Strings.L_fields_7,
+                        Rez.Strings.L_fields_13, Rez.Strings.L_charts_13, Rez.Strings.L_fields_1,
+                        Rez.Strings.L_fields_2, Rez.Strings.V_bottomArc_7];
             case ARC_STYLE:
                 return [Rez.Strings.V_arcStyle_0, Rez.Strings.V_arcStyle_1];
             case ARC_WIDTH:
@@ -167,36 +170,39 @@ module Opt {
             case CHART:
             case CHART2:
             case CHART3:
-                return [Rez.Strings.L_charts_0, Rez.Strings.L_charts_1, Rez.Strings.L_charts_2, Rez.Strings.L_charts_3,
-                        Rez.Strings.L_charts_4, Rez.Strings.L_charts_5, Rez.Strings.L_charts_6, Rez.Strings.L_charts_7,
-                        Rez.Strings.L_charts_8, Rez.Strings.L_charts_9, Rez.Strings.L_charts_10,
-                        Rez.Strings.L_charts_11, Rez.Strings.L_charts_12, Rez.Strings.L_charts_13];
+                return [Rez.Strings.L_fields_0, Rez.Strings.L_fields_1, Rez.Strings.L_fields_2, Rez.Strings.L_charts_3,
+                        Rez.Strings.L_fields_9, Rez.Strings.L_fields_20, Rez.Strings.L_fields_21,
+                        Rez.Strings.L_fields_15, Rez.Strings.L_charts_8, Rez.Strings.L_charts_9,
+                        Rez.Strings.L_charts_10, Rez.Strings.L_charts_11, Rez.Strings.L_charts_12,
+                        Rez.Strings.L_charts_13];
             case CHART_SPAN:
                 return [Rez.Strings.V_chartSpan_0, Rez.Strings.V_chartSpan_1, Rez.Strings.V_chartSpan_2,
                         Rez.Strings.V_chartSpan_3];
             case CHART_STYLE:
                 return [Rez.Strings.V_chartStyle_0, Rez.Strings.V_chartStyle_1, Rez.Strings.V_chartStyle_2];
             case CHART_COLOR:
-                return [Rez.Strings.V_chartColor_0, Rez.Strings.V_chartColor_1, Rez.Strings.V_chartColor_2];
+                return [Rez.Strings.V_chartColor_0, Rez.Strings.V_chartColor_1, Rez.Strings.T_theme];
             case CHART_LABELS:
-                return [Rez.Strings.V_chartLabels_0, Rez.Strings.V_chartLabels_1, Rez.Strings.V_chartLabels_2];
+                return [Rez.Strings.V_chartLabels_0, Rez.Strings.V_chartLabels_1, Rez.Strings.L_charts_13];
             case CHART_ROTATE:
                 return [Rez.Strings.V_chartRotate_0, Rez.Strings.V_chartRotate_1, Rez.Strings.V_chartRotate_2,
                         Rez.Strings.V_chartRotate_3];
             case AOD:
-                return [Rez.Strings.V_aod_0, Rez.Strings.V_aod_1, Rez.Strings.V_aod_2, Rez.Strings.V_aod_3,
+                return [Rez.Strings.G_time, Rez.Strings.V_aod_1, Rez.Strings.V_aod_2, Rez.Strings.V_aod_3,
                         Rez.Strings.V_aod_4];
             case AOD_LEVEL:
                 return [Rez.Strings.V_aodLevel_0, Rez.Strings.V_aodLevel_1];
             case SAVER:
-                return [Rez.Strings.V_saver_0, Rez.Strings.V_saver_1, Rez.Strings.V_saver_2];
+                return [Rez.Strings.V_chartRotate_0, Rez.Strings.V_saver_1, Rez.Strings.V_saver_2];
             case NIGHT:
-                return [Rez.Strings.V_night_0, Rez.Strings.V_night_1, Rez.Strings.V_night_2, Rez.Strings.V_night_3];
+                return [Rez.Strings.V_chartRotate_0, Rez.Strings.V_night_1, Rez.Strings.V_night_2,
+                        Rez.Strings.V_night_3];
         }
         return [];
     }
 
     // The order to show an option's values in; null = as stored.
+    (:menu)
     function order(key) {
         if (key == TIME_SIZE || key == ARC_WIDTH) {
             return [1, 0, 2];
@@ -232,6 +238,7 @@ module Opt {
         return null;
     }
 
+    (:menu)
     function groupTitle(group) {
         return [Rez.Strings.G_presets, Rez.Strings.G_look, Rez.Strings.G_time, Rez.Strings.G_slots,
                 Rez.Strings.G_arcs, Rez.Strings.G_charts, Rez.Strings.G_aod, Rez.Strings.G_status,
@@ -239,6 +246,7 @@ module Opt {
     }
 
     // The options of a settings group, in menu order.
+    (:menu)
     function groupKeys(group) {
         switch (group) {
             case 0:

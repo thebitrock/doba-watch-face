@@ -41,7 +41,13 @@ CLASSES = {'amoled360': 'fr265s', 'amoled390': 'fr170', 'amoled416': 'fenix843mm
            # without scalable Roboto Condensed: the bitmap fonts of source/Fonts.mc
            'bitmap218': 'fr255s', 'bitmap260': 'fr255', 'bitmap360': 'venu2s', 'bitmap390': 'vivoactive5',
            'bitmap416': 'venu2', 'bitmap454': 'venu3',
-           'rect320': 'venusq2', 'rect448': 'venux1'}   # rectangular screens
+           'rect320': 'venusq2', 'rect448': 'venux1',   # rectangular screens
+           # before API 4: no graphics pool; lite = 112-132 KB, one-bit fonts
+           'old218': 'vivoactive4s', 'old240': 'venusqm', 'old260': 'vivoactive4', 'old390': 'venu', 'oldnobb': 'd2air',
+           'lite260': 'fenix6pro', 'lite280': 'fenix6xpro', 'lite280tight': 'enduro', 'litenoweather': 'approachs62',
+           # 96 KB, no on-watch menu
+           'mid240': 'fr945', 'mid240nw': 'fenix5plus', 'mid218': 'fenix5s', 'midlcd': 'venusq',
+           'midnoburn': 'd2charlie'}
 REPS = list(CLASSES)
 LANGS = {'eng': 4, 'rus': 15, 'ukr': 36}             # position in the simulator's language menu
 
@@ -326,7 +332,7 @@ def write_preset(batch, ids):
     with open(os.path.join(ROOT, 'demo', 'resources', 'cases.xml'), 'w') as f:
         f.write('<resources>\n' + ''.join(rows) + '</resources>\n')
     with open(os.path.join(ROOT, 'demo', 'DemoPreset.mc'), 'w') as f:
-        f.write('import Toybox.Application;\nimport Toybox.Lang;\n\n'
+        f.write('import Toybox.Lang;\nimport Toybox.WatchUi;\n\n'
                 '// Written by tools/check.py: the test cases of one run. Not part of the watch build.\n'
                 'module DemoPreset {\n'
                 f'    const HOLD = {HOLD};\n'
@@ -334,7 +340,7 @@ def write_preset(batch, ids):
                 '    // [id, flags (1 worst, 2 nice, 4 always-on, 8 live charts, 16 low power), options that differ from the defaults]\n'
                 '    function load(index) {\n'
                 '        var cases = [' + ', '.join(f'Rez.JsonData.case{i}' for i in range(len(rows))) + '];\n'
-                '        return index < cases.size() ? Application.loadResource(cases[index]) : null;\n'
+                '        return index < cases.size() ? WatchUi.loadResource(cases[index]) : null;\n'
                 '    }\n'
                 '}\n')
 
@@ -379,7 +385,7 @@ def run_batch(batch, dev, out_dir, pool, retry=True):
     write_preset(batch, ids)
     prg = os.path.join(TMP, 'demo.prg')
     build = subprocess.run([f'{SDK}/bin/monkeyc', '-f', 'monkey.demo.jungle', '-d', device, '-o', prg,
-                            '-y', KEY, '-w'], cwd=ROOT, capture_output=True, text=True)
+                            '-y', KEY, '-w', '-r', '-O', '3z'], cwd=ROOT, capture_output=True, text=True)
     if 'BUILD SUCCESSFUL' not in build.stdout + build.stderr:
         sys.exit(f'{ids[0]}: build failed\n' + '\n'.join(
             l for l in (build.stdout + build.stderr).splitlines() if 'ERROR' in l))
@@ -402,9 +408,10 @@ def run_batch(batch, dev, out_dir, pool, retry=True):
             grab.close()
             details = next((l for l in lines if 'Details:' in l), next(l for l in lines if 'Error:' in l or 'Exception' in l))
             at = next((l for l in lines if l.strip().startswith('- ')), '')
-            if retry:
+            if retry and not any('Out Of Memory' in l for l in lines):
                 # once in a while the simulator fails right after a device switch: say so, keep the log,
-                # and try the rest again afresh (with the cases still waiting for their picture)
+                # and try the rest again afresh (with the cases still waiting for their picture). Out of
+                # memory is never that: a watch hits it the same way after a few changes of settings.
                 shutil.copy(log_path, os.path.join(out_dir, f'{ids[k]}-crash-1.log'))
                 print(f"{ids[k]:<18} RETRY {details.strip()} {at.strip()}", flush=True)
                 stop_simulator()
@@ -506,7 +513,8 @@ def main():
     failed = False
     pool = concurrent.futures.ProcessPoolExecutor()
     for dev in args.devices.split(','):       # grouped by size: switching devices is slow
-        mip = device_file(dev, 'compiler.json')['displayType'] == 'mip'
+        # MIP and LCD: no burn-in, so no always-on frame
+        mip = device_file(dev, 'compiler.json')['displayType'] != 'amoled'
         cases = [c for c in CASES if runs_on(c, dev, only, mip) and selected(c['name'], only)]
         if not cases:
             print(f'{dev}: no case runs on this watch', flush=True)

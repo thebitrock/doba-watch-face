@@ -168,7 +168,29 @@ class DobaView extends WatchUi.WatchFace {
         loadConfig();
     }
 
+    // Let go of the last layout's fonts before loading others: on watches before API 4 they are in the
+    // app's memory, and holding both sets ran an Enduro (112 KB) out of it. Changed settings let go
+    // of them at once, so the data of the next frame is read with room to spare (FR945, 96 KB).
+    function releaseFonts() {
+        mFontValue = null;
+        mFontValueS = null;
+        mFontValueC = null;
+        mFontText = null;
+        mFontTiny = null;
+        mFontTime = null;
+    }
+
+    // New settings from the phone. The old charts' history goes at once, so it is not held while the
+    // new layout loads (FR945, 96 KB); on a mere return to the face it stays on screen until re-read.
+    function onNewSettings() {
+        for (var c = 0; c < 3; c++) {
+            mCharts[c] = new Chart();
+        }
+        loadConfig();
+    }
+
     function loadConfig() {
+        releaseFonts();   // nothing draws before layout() loads them again
         Config.applyPreset();
         var theme = Config.get(Opt.THEME);
         mThemeColor = theme == 12 ? Config.customColor()
@@ -180,6 +202,11 @@ class DobaView extends WatchUi.WatchFace {
         mLeadingZero = Config.get(Opt.LEADING_ZERO) == 1;
         mDateFormat = Config.get(Opt.DATE_FORMAT);
         mTopRow = Config.get(Opt.TOP_ROW);
+        // Where the watch can never tell the sun times (fenix 5, D2 Air...), the moon stands in.
+        var sun = (Toybox has :Complications) || ((Toybox has :Weather) && (Weather has :getSunrise));
+        if (!sun && mTopRow < 2) {
+            mTopRow = 3;
+        }
         mWeatherExtra = Config.get(Opt.WEATHER_EXTRA);
         mArcPen = ARC_PEN * [1.0, 0.6, 1.5][Config.get(Opt.ARC_WIDTH)];
         mArcSegments = Config.get(Opt.ARC_STYLE) == 1;
@@ -202,10 +229,14 @@ class DobaView extends WatchUi.WatchFace {
         mNight = Config.get(Opt.NIGHT);
         mTopArc = Config.get(Opt.TOP_ARC);
         mBottomArc = Config.get(Opt.BOTTOM_ARC);
+        // Some watches keep no body battery or stress history at all: their charts are skipped, and
+        // their fields show the barometer and the sensor temperature.
+        var noBody = !(SensorHistory has :getBodyBatteryHistory);
+        var noStress = !(SensorHistory has :getStressHistory);
         mFav = [];
         for (var c = 0; c < 3; c++) {
             var metric = Config.get(Opt.CHART + c);
-            if (metric != Chart.NONE) {
+            if (metric != Chart.NONE && !(noBody && metric == Chart.BODY) && !(noStress && metric == Chart.STRESS)) {
                 mFav.add(metric);
             }
             mCharts[c].stamp = -1;   // read again: the metric, period or colouring may have changed
@@ -218,6 +249,11 @@ class DobaView extends WatchUi.WatchFace {
         mRotate = [0, 10, 30, 60][Config.get(Opt.CHART_ROTATE)];
         for (var i = 0; i < 9; i++) {
             mSlots[i] = Config.get(Opt.SLOT1 + i);
+            if (noBody && mSlots[i] == Fields.BODY) {
+                mSlots[i] = Fields.PRESSURE;
+            } else if (noStress && mSlots[i] == Fields.STRESS) {
+                mSlots[i] = Fields.SENSOR_TEMP;
+            }
         }
         mShowUnits = Config.get(Opt.SHOW_UNITS) == 1;
         mStateColor = Config.get(Opt.STATE_COLOR) == 1;
@@ -330,6 +366,7 @@ class DobaView extends WatchUi.WatchFace {
             mYSun = Y_SUN;
         }
 
+        releaseFonts();
         // A watch without Roboto Condensed as a scalable font gets the bitmap ones (see Fonts.mc).
         var bitmap = !hasFace(1);
         mBitmap = bitmap;
@@ -383,21 +420,35 @@ class DobaView extends WatchUi.WatchFace {
         if (mTimeH * mTimeHalf > room) {
             mTimeH = room / mTimeHalf;
         }
-        for (var i = 0; i < 10; i++) {
-            if (bitmapTime) {
-                var time = BitmapFonts.time(mTimeH, mS);     // one of its sizes
-                mFontTime = time[0];
-                mTimeH = time[1];
-            } else {
+        if (bitmapTime) {
+            // The largest of the bitmap sizes that fits, else the smallest; the widths come from a
+            // table, so only the chosen font is loaded (the 96 KB watches have no room to try them).
+            var widths = BitmapFonts.timeWidths();
+            var last = BitmapFonts.timeSizes() - 1;
+            var k = 0;
+            var h = BitmapFonts.timeHeight(k, mS);
+            while (k < last && (h > mTimeH || widths[k] / 2 + beside > safeHalf(mY0 + mS * mYTime, h * 0.3))) {
+                k++;
+                h = BitmapFonts.timeHeight(k, mS);
+            }
+            mTimeH = h;
+            mFontTime = BitmapFonts.time(k);
+        } else {
+            for (var i = 0; i < 10; i++) {
                 mFontTime = vectorFont(mTimeFace, mTimeH, Graphics.FONT_NUMBER_THAI_HOT);
+                if (dc.getTextWidthInPixels("00:00", mFontTime) / 2 + beside <= safeHalf(mY0 + mS * mYTime, mTimeH * 0.3)) {
+                    break;
+                }
+                mTimeH = mTimeH * 0.95;
             }
-            if (dc.getTextWidthInPixels("00:00", mFontTime) / 2 + beside <= safeHalf(mY0 + mS * mYTime, mTimeH * 0.3)) {
-                break;
-            }
-            mTimeH = bitmapTime ? mTimeH - 1 : mTimeH * 0.95;
         }
 
-        // Press-and-hold targets: x range (offsets from center), row center, half height, action.
+        // Press-and-hold opens the widget behind a field through its complication (API 4.2).
+        mZones = [];
+        if (!(Toybox has :Complications)) {
+            return;
+        }
+        // Targets: x range (offsets from center), row center, half height, action.
         mZones = [
             zone(-0.42, 0.0, mYDate, 0.045, Complications.COMPLICATION_TYPE_CALENDAR_EVENTS),
             zone(0.0, 0.42, mYDate, 0.045, Complications.COMPLICATION_TYPE_CURRENT_WEATHER),
@@ -715,6 +766,9 @@ class DobaView extends WatchUi.WatchFace {
         var d = mD;
         var nowSec = d.daySeconds();
         var night = d.sunrise != null && d.sunset != null && (nowSec < d.sunrise || nowSec > d.sunset);
+        if (!(Toybox has :Weather) || d.condition == null) {
+            return Icons.W_CLOUD;    // ... and a watch without Weather has no Weather.CONDITION_* to compare
+        }
         switch (d.condition) {
             case Weather.CONDITION_CLEAR:
             case Weather.CONDITION_FAIR:
@@ -789,8 +843,11 @@ class DobaView extends WatchUi.WatchFace {
         return w;
     }
 
-    // icon + text (+ dim unit), centered as a group on (x, y); r = icon half-size
-    function drawItem(dc, x, y, r, icon, color, text, font, textColor, unit) {
+    // icon + text (+ dim unit), centered as a group on at = [x, y, icon half-size]
+    function drawItem(dc, at, icon, color, text, font, textColor, unit) {
+        var x = at[0];
+        var y = at[1];
+        var r = at[2];
         var gap = r * 0.55;
         var tw = dc.getTextWidthInPixels(text, font);
         var left = x - itemWidth(dc, r, text, font, unit) / 2;
@@ -882,7 +939,7 @@ class DobaView extends WatchUi.WatchFace {
                     ink = shade(state);
                 }
             }
-            drawItem(dc, mCx + (col - 1) * dx + shift, y, r, Fields.icon(type, mD), color,
+            drawItem(dc, [mCx + (col - 1) * dx + shift, y, r], Fields.icon(type, mD), color,
                      vals[col][0], font, ink, tier < 3 ? vals[col][1] : null);
         }
     }
@@ -989,7 +1046,7 @@ class DobaView extends WatchUi.WatchFace {
         var x0 = mCx - w / 2;
         var color = chartTint(chart);
         Icons.draw(dc, chart.icon(), x0 - mS * 0.055, y0 + h / 2, mS * 0.0255, color);
-        chart.plot(dc, x0, y0, w, h, mS, color, C_TRACK, mChartStyle, mRed || mGain < 255);
+        chart.plot(dc, [x0, y0, w, h], mS, color, C_TRACK, mChartStyle, mRed || mGain < 255);
         for (var j = 0; j < labels.size(); j++) {
             var t = labels[j];
             dc.setColor(t[3], T);
@@ -1012,9 +1069,9 @@ class DobaView extends WatchUi.WatchFace {
         if (text.length() == 0) {
             Icons.draw(dc, chart.icon(), x, y, r, color);
         } else {
-            drawItem(dc, x, y, r, chart.icon(), color, text, mFontTiny, C_TEXT, null);
+            drawItem(dc, [x, y, r], chart.icon(), color, text, mFontTiny, C_TEXT, null);
         }
-        chart.plot(dc, x - w / 2, mS * mYChart + mOy, w, mS * mChartH, mS, color, C_TRACK, mChartStyle,
+        chart.plot(dc, [x - w / 2, mS * mYChart + mOy, w, mS * mChartH], mS, color, C_TRACK, mChartStyle,
                    mRed || mGain < 255);
     }
 
@@ -1169,14 +1226,14 @@ class DobaView extends WatchUi.WatchFace {
         }
         var aW = itemWidth(dc, r, a[2], mFontTiny, null);
         if (b == null) {
-            drawItem(dc, mCx, y, r, a[0], a[1], a[2], mFontTiny, C_TEXT, null);
+            drawItem(dc, [mCx, y, r], a[0], a[1], a[2], mFontTiny, C_TEXT, null);
             return;
         }
         var bW = b[0] != null ? itemWidth(dc, r, b[2], mFontTiny, null) : dc.getTextWidthInPixels(b[2], mFontTiny);
         var left = mCx - (aW + gap + bW) / 2;
-        drawItem(dc, left + aW / 2, y, r, a[0], a[1], a[2], mFontTiny, C_TEXT, null);
+        drawItem(dc, [left + aW / 2, y, r], a[0], a[1], a[2], mFontTiny, C_TEXT, null);
         if (b[0] != null) {
-            drawItem(dc, left + aW + gap + bW / 2, y, r, b[0], b[1], b[2], mFontTiny, C_TEXT, null);
+            drawItem(dc, [left + aW + gap + bW / 2, y, r], b[0], b[1], b[2], mFontTiny, C_TEXT, null);
         } else {
             dc.setColor(C_DIM, T);
             dc.drawText(left + aW + gap, y, mFontTiny, b[2], LEFT);

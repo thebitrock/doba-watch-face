@@ -24,7 +24,7 @@ MADE WITH CARE
 
 SETTINGS
 On the phone: Connect IQ app → your watch → My Watch Faces → Doba → Settings.
-On the watch: hold MENU → Watch Face → Doba → Customize.
+On most watches: hold MENU → Watch Face → Doba → Customize.
 Start with Quick start → Apply a preset, then change what you like. The settings come with short explanations. The settings guide with pictures is on GitHub, in English, Ukrainian and Russian.
 
 PERMISSIONS

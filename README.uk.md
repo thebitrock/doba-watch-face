@@ -254,7 +254,6 @@ Doba — насичений даними циферблат із глибоки�
 | LCD 240 × 240 | Venu Sq і Sq Music |
 | AMOLED 320 × 360 | Venu Sq 2 і Sq 2 Music |
 | AMOLED 448 × 486 | Venu X1 |
-| MIP 208 × 208 | Forerunner 55 |
 | MIP 218 × 218 | fēnix 5S, fēnix Chronos, Forerunner 255S і 255S Music, vívoactive 4S, Captain Marvel, Rey |
 | MIP 240 × 240 | fēnix 5, 5X і 5 Plus, fēnix 6S і 6S Pro, MARQ (Gen 1), Forerunner 245, 645, 745, 935, 945 і 945 LTE, vívoactive 3, D2 Charlie і Delta, Descent Mk1 і Mk2 S, fēnix 7S і 7S Pro |
 | MIP 260 × 260 | fēnix 7 і 7 Pro, quatix 7, fēnix 8 Solar 47 мм, fēnix 9 Pro Solar 47 мм, Forerunner 255 і 255 Music, Forerunner 955, fēnix 6 і 6 Pro, vívoactive 4, Approach S62, First Avenger, Darth Vader |
@@ -272,7 +271,7 @@ Doba потребує Connect IQ API рівня 3.0 або новішого й �
 - Swiss 721 і Sakkal Majalla є не на всіх годинниках (наприклад, їх немає на fēnix 8 і 9). Якщо вибраного шрифту немає, час малюється шрифтом Bionic, а на годинниках без Bionic — Roboto Condensed.
 - У Venu 2 і 3, vívoactive 5, Forerunner 255, Instinct AMOLED, Approach S50, Descent G2 і D2 Air X10 немає масштабованого Roboto Condensed: Doba малює власною растровою копією цього шрифту. Рядки біля дуг там прямі (крім Venu 3), а час — у Roboto Condensed, якщо в годинника немає вибраного шрифту (на Venu 3 є Noto Sans і Pridi).
 - Прямокутний екран (Venu Sq 2, Venu X1) показує круглий циферблат посередині.
-- На годинниках із 96 КБ пам'яті для циферблата (fēnix 5 і 6S, Forerunner 55, 245, 645, 745, 935 і 945, MARQ (Gen 1), vívoactive 3, Venu Sq, D2 Charlie і Delta, Descent Mk1 і Mk2 S) меню налаштувань на самому годиннику немає: налаштовуйте Doba в застосунку Connect IQ, для цього встановлюйте його з магазину. Копія, встановлена кабелем, залишається з налаштуваннями за замовчуванням.
+- На годинниках із 96 КБ пам'яті для циферблата (fēnix 5 і 6S, Forerunner 245, 645, 745, 935 і 945, MARQ (Gen 1), vívoactive 3, Venu Sq, D2 Charlie і Delta, Descent Mk1 і Mk2 S) меню налаштувань на самому годиннику немає: налаштовуйте Doba в застосунку Connect IQ, для цього встановлюйте його з магазину. Копія, встановлена кабелем, залишається з налаштуваннями за замовчуванням.
 - Там, де годинник не зберігає історію Body Battery та стресу (fēnix 5, Forerunner 645 і 935, vívoactive 3, D2 та інші того часу), у цих полях показано тиск і температуру, їхні графіки пропускаються, а де не можна дізнатися час сходу, верхній рядок показує Місяць.
 - На годинниках, старших за Connect IQ 4.2 (fēnix 6, vívoactive 4, Venu, Enduro, Descent Mk2 та інших того часу), з циферблата не можна відкривати віджети: утримання нічого не робить, тижневі дистанції бігу та велосипеда показують --, а схід і захід беруться за місцем прогнозу погоди (D2 Air, Venu Mercedes-Benz і Approach S62 їх не обчислюють). В Approach S62 немає ще й погоди, поверхів та більшої частини історії датчиків. Venu, vívoactive 4, D2 Air, Venu Sq Music та версії Marvel і Star Wars не повідомляють, на скільки днів вистачить заряду, тож циферблат показує лише відсотки.
 - Instinct 3 Solar та Instinct E не підтримуються: циферблату там дістається 64 КБ пам'яті, а Doba потрібно близько 80 КБ.

@@ -5,7 +5,7 @@
 - Sixteen more watches, from before Connect IQ 4.2: fēnix 6, 6 Pro and 6X Pro, Enduro, Descent Mk2, vívoactive 4 and 4S, Venu, Venu Mercedes-Benz, Venu Sq Music, D2 Air, Approach S62 and the Captain Marvel, First Avenger, Darth Vader and Rey editions. They have no widgets to open from a face, so press and hold does nothing there; sunrise and sunset come from the place of the weather forecast.
 - To fit them in memory, the watches with 112 to 132 KB draw with one-bit fonts, and all builds are optimised for size.
 - Phone settings look and work as before; equal texts are now one string.
-- 37 more watches with 96 KB of memory: fēnix 5 (all), 6S and 6S Pro, fēnix Chronos, Forerunner 55, 245, 645, 745, 935 and 945, MARQ (Gen 1), vívoactive 3, Venu Sq, D2 Charlie and Delta, Descent Mk1 and Mk2 S. They have no settings menu on the watch: settings come from the Connect IQ app.
+- 36 more watches with 96 KB of memory: fēnix 5 (all), 6S and 6S Pro, fēnix Chronos, Forerunner 245, 645, 745, 935 and 945, MARQ (Gen 1), vívoactive 3, Venu Sq, D2 Charlie and Delta, Descent Mk1 and Mk2 S. They have no settings menu on the watch: settings come from the Connect IQ app. The Forerunner 55 is left out: its screen has no greys for the arcs' tracks, and some layouts came too near them.
 - Where the watch keeps no Body Battery or stress history, those fields show pressure and temperature, their charts are skipped, and where no sun times can be had the top row shows the moon.
 
 ## 1.6.0 (2026-12-13)

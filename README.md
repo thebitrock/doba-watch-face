@@ -254,7 +254,6 @@ Both kinds of hold can be switched off under **Behaviour**.
 | LCD 240 × 240 | Venu Sq and Sq Music |
 | AMOLED 320 × 360 | Venu Sq 2 and Sq 2 Music |
 | AMOLED 448 × 486 | Venu X1 |
-| MIP 208 × 208 | Forerunner 55 |
 | MIP 218 × 218 | fēnix 5S, fēnix Chronos, Forerunner 255S and 255S Music, vívoactive 4S, Captain Marvel, Rey |
 | MIP 240 × 240 | fēnix 5, 5X and 5 Plus series, fēnix 6S and 6S Pro, MARQ (Gen 1), Forerunner 245, 645, 745, 935, 945 and 945 LTE, vívoactive 3, D2 Charlie and Delta, Descent Mk1 and Mk2 S, fēnix 7S and 7S Pro |
 | MIP 260 × 260 | fēnix 7 and 7 Pro, quatix 7, fēnix 8 Solar 47 mm, fēnix 9 Pro Solar 47 mm, Forerunner 255 and 255 Music, Forerunner 955, fēnix 6 and 6 Pro, vívoactive 4, Approach S62, First Avenger, Darth Vader |
@@ -272,7 +271,7 @@ Limits worth knowing:
 - Swiss 721 and Sakkal Majalla are not on every watch (not on the fēnix 8 and 9, for one). Where the typeface you picked is missing, the time is drawn in Bionic, or in Roboto Condensed on watches without Bionic.
 - Venu 2 and 3, vívoactive 5, Forerunner 255, the Instinct AMOLED watches, Approach S50, Descent G2 and D2 Air X10 have no scalable Roboto Condensed: Doba draws with its own bitmap copy of it. There the rows along the arcs are straight (not on Venu 3), and the time is drawn in Roboto Condensed unless the watch has the typeface you picked (on Venu 3, Noto Sans and Pridi).
 - A rectangular screen (Venu Sq 2, Venu X1) shows the round face in its middle.
-- Watches with 96 KB of watch face memory (fēnix 5 and 6S, Forerunner 55, 245, 645, 745, 935 and 945, MARQ (Gen 1), vívoactive 3, Venu Sq, D2 Charlie and Delta, Descent Mk1 and Mk2 S) have no settings menu on the watch: set Doba up in the Connect IQ app, so install it from the store there. A copy installed by cable keeps the default settings.
+- Watches with 96 KB of watch face memory (fēnix 5 and 6S, Forerunner 245, 645, 745, 935 and 945, MARQ (Gen 1), vívoactive 3, Venu Sq, D2 Charlie and Delta, Descent Mk1 and Mk2 S) have no settings menu on the watch: set Doba up in the Connect IQ app, so install it from the store there. A copy installed by cable keeps the default settings.
 - Where the watch keeps no Body Battery or stress history (fēnix 5, Forerunner 645 and 935, vívoactive 3, D2 and others of their time), those fields show pressure and temperature instead, their charts are skipped, and where no sun times can be had the top row shows the moon.
 - Watches older than Connect IQ 4.2 (fēnix 6, vívoactive 4, Venu, Enduro, Descent Mk2 and others of that time) have no widgets to open from a watch face: press and hold does nothing, weekly running and cycling distance show --, and sunrise and sunset come from the place of the weather forecast (the D2 Air, Venu Mercedes-Benz and Approach S62 cannot work them out). The Approach S62 also has no weather, floors or most sensor histories. Venu, vívoactive 4, D2 Air, Venu Sq Music and the Marvel and Star Wars editions do not tell the days of battery left, so the face shows the percentage alone.
 - Instinct 3 Solar and Instinct E are not supported: a watch face there gets 64 KB of memory, and Doba needs about 80 KB.

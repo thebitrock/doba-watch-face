@@ -720,7 +720,7 @@ class DobaView extends WatchUi.WatchFace {
         var d = mD;
         var nowSec = d.daySeconds();
         var night = d.sunrise != null && d.sunset != null && (nowSec < d.sunrise || nowSec > d.sunset);
-        if (d.condition == null) {
+        if (!(Toybox has :Weather) || d.condition == null) {
             return Icons.W_CLOUD;    // ... and a watch without Weather has no Weather.CONDITION_* to compare
         }
         switch (d.condition) {

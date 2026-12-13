@@ -11,11 +11,17 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.expanduser('~/.Garmin/ConnectIQ/Fonts')
-WIDTHS = [218, 260, 320, 360, 390, 416, 454]
+WIDTHS = [218, 240, 260, 320, 360, 390, 416, 454]
+# The watches before API 4 keep fonts in their app memory (no graphics pool). Those with 112-132 KB
+# take these: one bit a pixel, and only the characters they draw. fonts/<width>-lite/.
+LITE = [260, 280]
 ASCII = ''.join(map(chr, range(32, 127))) + '°–'
 # the date and the units can come in the watch's language: Latin, Greek, Cyrillic
 FULL = ASCII + ''.join(map(chr, [*range(0xA1, 0x180), *range(0x386, 0x3CF), *range(0x400, 0x460),
                                  0x490, 0x491, 0x2014, 0x2019, 0x2022, 0x2026, 0x2116]))
+# lite: the field values are numbers; the date comes in capitals (ASCII, À-Þ, Cyrillic), the units small
+NUMBERS = '0123456789 .,:-–/°%+'
+SHORT = ASCII + ''.join(map(chr, [*range(0xC0, 0xDF), *range(0x400, 0x460), 0x490, 0x491]))
 # id in Rez.Fonts: (weight, share of the width, characters)
 TEXT = {'Value': ('Bold', 0.08, ASCII), 'Compact': ('Bold', 0.068, ASCII), 'Large': ('Bold', 0.094, ASCII),
         'Text': ('Regular', 0.062, FULL), 'Tiny': ('Regular', 0.052, FULL)}
@@ -59,8 +65,8 @@ def draw(path, weight, height, chars, advance_of, mono):
 
 
 def main():
-    for width in WIDTHS:
-        out = os.path.join(ROOT, 'fonts', str(width))
+    for width, lite in [(w, False) for w in WIDTHS] + [(w, True) for w in LITE]:
+        out = os.path.join(ROOT, 'fonts', f'{width}-lite' if lite else str(width))
         os.makedirs(out, exist_ok=True)
         # heights as DobaView asks a vector font for them: the data ones cut off, the time's rounded
         fonts = [(name, weight, int(width * share), chars) for name, (weight, share, chars) in TEXT.items()]
@@ -72,12 +78,16 @@ def main():
             # the vector font and too near the thick arcs.
             # Small text on the MIP watches (218 and 260 px) goes without antialiasing: its thin strokes
             # would fade into the black (the middle leg of an «m» did).
+            mono = lite or (width <= 260 and name in ('Text', 'Tiny'))
+            if lite and chars != '0123456789:':
+                chars = SHORT if chars == FULL else NUMBERS
             draw(os.path.join(out, file), weight, height, chars, int if name in ('Value', 'Compact', 'Large') else round,
-                 width <= 260 and name in ('Text', 'Tiny'))
-            xml.append(f'        <font id="{name}" filename="{file}.fnt" antialias="true"/>')
+                 mono)
+            smooth = 'false' if lite else 'true'
+            xml.append(f'        <font id="{name}" filename="{file}.fnt" antialias="{smooth}"/>')
         with open(os.path.join(out, 'fonts.xml'), 'w') as f:
             f.write('<resources>\n    <fonts>\n' + '\n'.join(xml) + '\n    </fonts>\n</resources>\n')
-        print(width, 'fonts', len(fonts))
+        print(os.path.basename(out), 'fonts', len(fonts))
 
 
 if __name__ == '__main__':

@@ -789,8 +789,11 @@ class DobaView extends WatchUi.WatchFace {
         return w;
     }
 
-    // icon + text (+ dim unit), centered as a group on (x, y); r = icon half-size
-    function drawItem(dc, x, y, r, icon, color, text, font, textColor, unit) {
+    // icon + text (+ dim unit), centered as a group on at = [x, y, icon half-size]
+    function drawItem(dc, at, icon, color, text, font, textColor, unit) {
+        var x = at[0];
+        var y = at[1];
+        var r = at[2];
         var gap = r * 0.55;
         var tw = dc.getTextWidthInPixels(text, font);
         var left = x - itemWidth(dc, r, text, font, unit) / 2;
@@ -882,7 +885,7 @@ class DobaView extends WatchUi.WatchFace {
                     ink = shade(state);
                 }
             }
-            drawItem(dc, mCx + (col - 1) * dx + shift, y, r, Fields.icon(type, mD), color,
+            drawItem(dc, [mCx + (col - 1) * dx + shift, y, r], Fields.icon(type, mD), color,
                      vals[col][0], font, ink, tier < 3 ? vals[col][1] : null);
         }
     }
@@ -989,7 +992,7 @@ class DobaView extends WatchUi.WatchFace {
         var x0 = mCx - w / 2;
         var color = chartTint(chart);
         Icons.draw(dc, chart.icon(), x0 - mS * 0.055, y0 + h / 2, mS * 0.0255, color);
-        chart.plot(dc, x0, y0, w, h, mS, color, C_TRACK, mChartStyle, mRed || mGain < 255);
+        chart.plot(dc, [x0, y0, w, h], mS, color, C_TRACK, mChartStyle, mRed || mGain < 255);
         for (var j = 0; j < labels.size(); j++) {
             var t = labels[j];
             dc.setColor(t[3], T);
@@ -1012,9 +1015,9 @@ class DobaView extends WatchUi.WatchFace {
         if (text.length() == 0) {
             Icons.draw(dc, chart.icon(), x, y, r, color);
         } else {
-            drawItem(dc, x, y, r, chart.icon(), color, text, mFontTiny, C_TEXT, null);
+            drawItem(dc, [x, y, r], chart.icon(), color, text, mFontTiny, C_TEXT, null);
         }
-        chart.plot(dc, x - w / 2, mS * mYChart + mOy, w, mS * mChartH, mS, color, C_TRACK, mChartStyle,
+        chart.plot(dc, [x - w / 2, mS * mYChart + mOy, w, mS * mChartH], mS, color, C_TRACK, mChartStyle,
                    mRed || mGain < 255);
     }
 
@@ -1169,14 +1172,14 @@ class DobaView extends WatchUi.WatchFace {
         }
         var aW = itemWidth(dc, r, a[2], mFontTiny, null);
         if (b == null) {
-            drawItem(dc, mCx, y, r, a[0], a[1], a[2], mFontTiny, C_TEXT, null);
+            drawItem(dc, [mCx, y, r], a[0], a[1], a[2], mFontTiny, C_TEXT, null);
             return;
         }
         var bW = b[0] != null ? itemWidth(dc, r, b[2], mFontTiny, null) : dc.getTextWidthInPixels(b[2], mFontTiny);
         var left = mCx - (aW + gap + bW) / 2;
-        drawItem(dc, left + aW / 2, y, r, a[0], a[1], a[2], mFontTiny, C_TEXT, null);
+        drawItem(dc, [left + aW / 2, y, r], a[0], a[1], a[2], mFontTiny, C_TEXT, null);
         if (b[0] != null) {
-            drawItem(dc, left + aW + gap + bW / 2, y, r, b[0], b[1], b[2], mFontTiny, C_TEXT, null);
+            drawItem(dc, [left + aW + gap + bW / 2, y, r], b[0], b[1], b[2], mFontTiny, C_TEXT, null);
         } else {
             dc.setColor(C_DIM, T);
             dc.drawText(left + aW + gap, y, mFontTiny, b[2], LEFT);

@@ -332,7 +332,12 @@ class Chart {
         return thick < 1 ? 1 : thick;
     }
 
-    function plot(dc, x0, y0, w, h, s, color, track, style, plain) {
+    // rect = [x0, y0, w, h]; one array, as the watches before API 4 take 9 arguments at most.
+    function plot(dc, rect, s, color, track, style, plain) {
+        var x0 = rect[0];
+        var y0 = rect[1];
+        var w = rect[2];
+        var h = rect[3];
         var T = Graphics.COLOR_TRANSPARENT;
         dc.setColor(track, T);
         dc.fillRectangle(x0, y0 + h, w, 2);

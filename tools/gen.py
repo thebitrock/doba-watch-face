@@ -31,9 +31,19 @@ def main():
     spec = json.load(open(os.path.join(ROOT, 'tools', 'options.json'), encoding='utf-8'))
     strings = {sid: text for sid, text in spec['strings'].items()}   # id -> [en, ru, uk]
 
-    def add(sid, text):
+    prompts = {}                                   # hint text -> string id: nine fields share one
+    settings_only = set()                          # hints, descriptions, errors: the phone's alone
+    same = {tuple(text): sid for sid, text in strings.items()}   # one string for one wording
+
+    def add(sid, text, phone=False):
         assert sid not in strings or strings[sid] == text, f'string id clash: {sid}'
+        if not phone and tuple(text) in same:
+            return same[tuple(text)]               # "Steps" is a field and a chart: one string does
         strings[sid] = text
+        if phone:
+            settings_only.add(sid)
+        else:
+            same[tuple(text)] = sid
         return sid
 
     list_ids = {name: [add(f'L_{name}_{i}', t) for i, t in enumerate(items)]
@@ -41,12 +51,11 @@ def main():
 
     options = []                                   # flat, in enum order
     texts = []                                     # strings typed on the phone: not part of Opt
-    prompts = {}                                   # hint text -> string id: nine fields share one
 
     for group in spec['groups']:
-        add(f"G_{group['id']}", group['title'])
+        group['title_id'] = add(f"G_{group['id']}", group['title'])
         if 'about' in group:
-            add(f"D_{group['id']}", group['about'])
+            group['about_id'] = add(f"D_{group['id']}", group['about'], phone=True)
         for opt in group['options']:
             opt['group'] = group['id']
             opt['title_id'] = add(f"T_{opt['key']}", opt['title'])
@@ -54,10 +63,10 @@ def main():
             if 'hint' in opt and opt.get('type') != 'bool':
                 text = tuple(opt['hint'])
                 if text not in prompts:
-                    prompts[text] = add(f"P_{opt['key']}", opt['hint'])
+                    prompts[text] = add(f"P_{opt['key']}", opt['hint'], phone=True)
                 opt['prompt_id'] = prompts[text]
             if 'error' in opt:
-                opt['error_id'] = add(f"E_{opt['key']}", opt['error'])
+                opt['error_id'] = add(f"E_{opt['key']}", opt['error'], phone=True)
             if opt.get('type') == 'text':
                 texts.append(opt)                  # a property and a phone setting only
                 continue
@@ -84,9 +93,16 @@ def main():
         with open(path, 'w', encoding='utf-8') as f:
             f.write(text)
 
+    # The watches before API 4 allow 254 members in a module: what only the phone settings show
+    # does not count (scope="settings" leaves it out of Rez.Strings).
+    loaded = [sid for sid in strings if sid not in settings_only]
+    assert len(loaded) <= 254, f'{len(loaded)} strings in Rez.Strings, the old watches take 254'
+
     # strings, one file per language
     for suffix, lang in LANGS:
-        body = ''.join(f'    <string id="{sid}">{escape(text[lang])}</string>\n' for sid, text in strings.items())
+        scope = lambda sid: ' scope="settings"' if sid in settings_only else ''
+        body = ''.join(f'    <string id="{sid}"{scope(sid)}>{escape(text[lang])}</string>\n'
+                       for sid, text in strings.items())
         write(f'resources{suffix}/strings/strings.xml', f'<!-- {NOTE} -->\n<strings>\n{body}</strings>\n')
 
     # properties: the shown options only, the hidden ones are kept in Application.Storage (Config.mc)
@@ -103,9 +119,9 @@ def main():
     # phone settings
     body = ''
     for group in spec['groups']:
-        about = f' description="@Strings.D_{group["id"]}"' if 'about' in group else ''
+        about = f' description="@Strings.{group["about_id"]}"' if 'about' in group else ''
         if SETTINGS_GROUPS:
-            body += f'    <group id="{group["id"]}" title="@Strings.G_{group["id"]}"{about}>\n'
+            body += f'    <group id="{group["id"]}" title="@Strings.{group["title_id"]}"{about}>\n'
         for o in group['options']:
             prompt = f' prompt="@Strings.{o["prompt_id"]}"' if 'prompt_id' in o else ''
             body += f'        <setting propertyKey="@Properties.{o["key"]}" title="@Strings.{o["title_id"]}"{prompt}>\n'
@@ -183,14 +199,14 @@ def main():
                 pairs.append(f'{const_name(k)}, {int(v)}')
             mc += f'            case {i}:\n                return [' + ', '.join(pairs) + '];\n'
     mc += '        }\n        return null;\n    }\n\n'
-    mc += '    function groupTitle(group) {\n        return [' + ids([f"G_{g['id']}" for g in spec['groups']], 16) + '][group];\n    }\n\n'
+    mc += '    function groupTitle(group) {\n        return [' + ids([g['title_id'] for g in spec['groups']], 16) + '][group];\n    }\n\n'
     mc += '    // The options of a settings group, in menu order.\n    function groupKeys(group) {\n        switch (group) {\n'
     for i, group in enumerate(spec['groups']):
         mc += f'            case {i}:\n                return [' + ', '.join(
             const_name(o['key']) for o in group['options'] if o.get('type') != 'text') + '];\n'
     mc += '        }\n        return [];\n    }\n}\n'
     write('source/Opt.mc', mc)
-    print(f'{shown} options, {len(strings)} strings, {len(spec["groups"])} groups')
+    print(f'{shown} options, {len(strings)} strings ({len(loaded)} in Rez.Strings), {len(spec["groups"])} groups')
 
 
 if __name__ == '__main__':

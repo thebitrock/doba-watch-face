@@ -330,6 +330,14 @@ class DobaView extends WatchUi.WatchFace {
             mYSun = Y_SUN;
         }
 
+        // Let go of the last layout's fonts before loading: on watches before API 4 they are in the
+        // app's memory, and holding both sets ran an Enduro (112 KB) out of it.
+        mFontValue = null;
+        mFontValueS = null;
+        mFontValueC = null;
+        mFontText = null;
+        mFontTiny = null;
+        mFontTime = null;
         // A watch without Roboto Condensed as a scalable font gets the bitmap ones (see Fonts.mc).
         var bitmap = !hasFace(1);
         mBitmap = bitmap;
@@ -385,6 +393,7 @@ class DobaView extends WatchUi.WatchFace {
         }
         for (var i = 0; i < 10; i++) {
             if (bitmapTime) {
+                mFontTime = null;                            // one time font in memory at a time
                 var time = BitmapFonts.time(mTimeH, mS);     // one of its sizes
                 mFontTime = time[0];
                 mTimeH = time[1];

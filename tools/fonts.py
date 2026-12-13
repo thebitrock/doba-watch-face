@@ -6,6 +6,7 @@ committed. Needs Pillow and the SDK's Roboto Condensed (Apache 2.0).
 
 Sizes are shares of the screen width and font heights, as Graphics.getVectorFont takes them, so
 that DobaView lays both kinds of font out alike (SIZE_* there; TIME is its ladder of sizes)."""
+import json
 import os
 from PIL import Image, ImageDraw, ImageFont
 
@@ -19,9 +20,14 @@ ASCII = ''.join(map(chr, range(32, 127))) + '°–'
 # the date and the units can come in the watch's language: Latin, Greek, Cyrillic
 FULL = ASCII + ''.join(map(chr, [*range(0xA1, 0x180), *range(0x386, 0x3CF), *range(0x400, 0x460),
                                  0x490, 0x491, 0x2014, 0x2019, 0x2022, 0x2026, 0x2116]))
-# lite: the field values are numbers; the date comes in capitals (ASCII, À-Þ, Cyrillic), the units small
+# lite: the field values are numbers. The tiny font draws Latin and the units in the three
+# languages; the text font also the date, which comes in capitals (À-Þ, Cyrillic).
 NUMBERS = '0123456789 .,:-–/°%+'
-SHORT = ASCII + ''.join(map(chr, [*range(0xC0, 0xDF), *range(0x400, 0x460), 0x490, 0x491]))
+with open(os.path.join(ROOT, 'tools', 'options.json'), encoding='utf-8') as f:
+    UNIT_LETTERS = {ch for key, texts in json.load(f)['strings'].items() if key.startswith('U_')
+                    for text in texts for ch in text}
+SHORT_TINY = ''.join(sorted(set(ASCII) | UNIT_LETTERS))
+SHORT_TEXT = ''.join(sorted(set(SHORT_TINY) | set(map(chr, [*range(0xC0, 0xDF), *range(0x400, 0x430), 0x490]))))
 # id in Rez.Fonts: (weight, share of the width, characters)
 TEXT = {'Value': ('Bold', 0.08, ASCII), 'Compact': ('Bold', 0.068, ASCII), 'Large': ('Bold', 0.094, ASCII),
         'Text': ('Regular', 0.062, FULL), 'Tiny': ('Regular', 0.052, FULL)}
@@ -80,7 +86,7 @@ def main():
             # would fade into the black (the middle leg of an «m» did).
             mono = lite or (width <= 260 and name in ('Text', 'Tiny'))
             if lite and chars != '0123456789:':
-                chars = SHORT if chars == FULL else NUMBERS
+                chars = {'Text': SHORT_TEXT, 'Tiny': SHORT_TINY}.get(name, NUMBERS)
             draw(os.path.join(out, file), weight, height, chars, int if name in ('Value', 'Compact', 'Large') else round,
                  mono)
             smooth = 'false' if lite else 'true'

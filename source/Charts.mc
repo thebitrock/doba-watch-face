@@ -93,10 +93,14 @@ class Chart {
         var shift = 0.0;
         switch (type) {
             case BODY:
-                iter = SensorHistory.getBodyBatteryHistory(opts);
+                if (SensorHistory has :getBodyBatteryHistory) {
+                    iter = SensorHistory.getBodyBatteryHistory(opts);
+                }
                 break;
             case STRESS:
-                iter = SensorHistory.getStressHistory(opts);
+                if (SensorHistory has :getStressHistory) {
+                    iter = SensorHistory.getStressHistory(opts);
+                }
                 break;
             case ALT:   // the history of a sensor the watch lacks is not there to ask for
                 if (SensorHistory has :getElevationHistory) {
@@ -120,7 +124,9 @@ class Chart {
                 }
                 break;
             case SPO2:
-                iter = SensorHistory.getOxygenSaturationHistory(opts);
+                if (SensorHistory has :getOxygenSaturationHistory) {
+                    iter = SensorHistory.getOxygenSaturationHistory(opts);
+                }
                 break;
             default:
                 iter = SensorHistory.getHeartRateHistory(opts);
@@ -207,7 +213,7 @@ class Chart {
 
     // Temperature of the coming hours. Returns their chance of rain, 0..100.
     function loadForecast(d) {
-        var hours = Weather.getHourlyForecast();
+        var hours = (Toybox has :Weather) ? Weather.getHourlyForecast() : null;
         if (hours == null || hours.size() == 0) {
             return null;
         }

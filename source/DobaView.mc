@@ -397,7 +397,12 @@ class DobaView extends WatchUi.WatchFace {
             mTimeH = bitmapTime ? mTimeH - 1 : mTimeH * 0.95;
         }
 
-        // Press-and-hold targets: x range (offsets from center), row center, half height, action.
+        // Press-and-hold opens the widget behind a field through its complication (API 4.2).
+        mZones = [];
+        if (!(Toybox has :Complications)) {
+            return;
+        }
+        // Targets: x range (offsets from center), row center, half height, action.
         mZones = [
             zone(-0.42, 0.0, mYDate, 0.045, Complications.COMPLICATION_TYPE_CALENDAR_EVENTS),
             zone(0.0, 0.42, mYDate, 0.045, Complications.COMPLICATION_TYPE_CURRENT_WEATHER),
@@ -715,6 +720,9 @@ class DobaView extends WatchUi.WatchFace {
         var d = mD;
         var nowSec = d.daySeconds();
         var night = d.sunrise != null && d.sunset != null && (nowSec < d.sunrise || nowSec > d.sunset);
+        if (d.condition == null) {
+            return Icons.W_CLOUD;    // ... and a watch without Weather has no Weather.CONDITION_* to compare
+        }
         switch (d.condition) {
             case Weather.CONDITION_CLEAR:
             case Weather.CONDITION_FAIR:

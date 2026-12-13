@@ -120,7 +120,7 @@ class DobaData {
         minutes = act.activeMinutesWeek != null ? act.activeMinutesWeek.total : null;
         minuteGoal = act.activeMinutesWeekGoal;
         recovery = (act has :timeToRecovery) ? act.timeToRecovery : null;
-        respiration = act.respirationRate;
+        respiration = (act has :respirationRate) ? act.respirationRate : null;
         climbed = (act has :metersClimbed) ? act.metersClimbed : null;
         moveBar = act.moveBarLevel != null ? act.moveBarLevel : 0;
         sleepMode = (act has :isSleepMode) && act.isSleepMode == true;
@@ -129,11 +129,12 @@ class DobaData {
 
     function readSlow() {
         // Body Battery pauses off the wrist: fall back to the last known value of the past 4 h.
-        bodyBattery = latest(SensorHistory.getBodyBatteryHistory({:period => new Time.Duration(14400)}));
-        stress = latest(SensorHistory.getStressHistory({:period => 5}));
+        bodyBattery = (SensorHistory has :getBodyBatteryHistory)
+            ? latest(SensorHistory.getBodyBatteryHistory({:period => new Time.Duration(14400)})) : null;
+        stress = (SensorHistory has :getStressHistory) ? latest(SensorHistory.getStressHistory({:period => 5})) : null;
         // ... and not every watch has a barometer (vivoactive 6)
         altitude = (SensorHistory has :getElevationHistory) ? latest(SensorHistory.getElevationHistory({:period => 3})) : null;
-        spo2 = latest(SensorHistory.getOxygenSaturationHistory({:period => 1}));
+        spo2 = (SensorHistory has :getOxygenSaturationHistory) ? latest(SensorHistory.getOxygenSaturationHistory({:period => 1})) : null;
         sensorTemp = (SensorHistory has :getTemperatureHistory) ? latest(SensorHistory.getTemperatureHistory({:period => 1})) : null;
         var pa = (SensorHistory has :getPressureHistory) ? latest(SensorHistory.getPressureHistory({:period => 1})) : null;
         pressure = pa != null ? pa / 100 : null;
@@ -147,7 +148,7 @@ class DobaData {
         uv = null;
         high = null;
         low = null;
-        var weather = Weather.getCurrentConditions();
+        var weather = (Toybox has :Weather) ? Weather.getCurrentConditions() : null;   // not on the Approach S62
         if (weather != null) {
             temp = weather.temperature;
             wind = weather.windSpeed;
@@ -160,17 +161,19 @@ class DobaData {
             low = weather.lowTemperature;
         }
         // Sun times come from the system complications: no location permission needed.
-        sunrise = complicationValue(Complications.COMPLICATION_TYPE_SUNRISE);
-        sunset = complicationValue(Complications.COMPLICATION_TYPE_SUNSET);
+        // Watches before API 4.2 have no complications: no sun times there.
+        var complications = Toybox has :Complications;
+        sunrise = complications ? complicationValue(Complications.COMPLICATION_TYPE_SUNRISE) : null;
+        sunset = complications ? complicationValue(Complications.COMPLICATION_TYPE_SUNSET) : null;
 
         var profile = UserProfile.getProfile();
         sleepFrom = profile.sleepTime != null ? profile.sleepTime.value() : null;
         sleepTo = profile.wakeTime != null ? profile.wakeTime.value() : null;
-        vo2run = profile.vo2maxRunning;
-        vo2bike = profile.vo2maxCycling;
+        vo2run = (profile has :vo2maxRunning) ? profile.vo2maxRunning : null;
+        vo2bike = (profile has :vo2maxCycling) ? profile.vo2maxCycling : null;
         hrZones = UserProfile.getHeartRateZones(UserProfile.HR_ZONE_SPORT_GENERIC);
-        weekRun = complicationValue(Complications.COMPLICATION_TYPE_WEEKLY_RUN_DISTANCE);
-        weekBike = complicationValue(Complications.COMPLICATION_TYPE_WEEKLY_BIKE_DISTANCE);
+        weekRun = complications ? complicationValue(Complications.COMPLICATION_TYPE_WEEKLY_RUN_DISTANCE) : null;
+        weekBike = complications ? complicationValue(Complications.COMPLICATION_TYPE_WEEKLY_BIKE_DISTANCE) : null;
     }
 
     function readHeartRate() {

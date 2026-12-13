@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.7.0 (unreleased)
+## 1.7.0 (2026-12-13)
 
 - Sixteen more watches, from before Connect IQ 4.2: fēnix 6, 6 Pro and 6X Pro, Enduro, Descent Mk2, vívoactive 4 and 4S, Venu, Venu Mercedes-Benz, Venu Sq Music, D2 Air, Approach S62 and the Captain Marvel, First Avenger, Darth Vader and Rey editions. They have no widgets to open from a face, so press and hold does nothing there; sunrise and sunset come from the place of the weather forecast.
 - To fit them in memory, the watches with 112 to 132 KB draw with one-bit fonts, and all builds are optimised for size.

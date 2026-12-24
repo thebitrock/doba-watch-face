@@ -5,7 +5,8 @@ build/
 demo/
 # written by build.sh from manifest.xml
 manifest.beta.xml
-# local tooling
-.claude/
+# local tooling, but for what the milestone plugin has to know about this repository
+.claude/*
+!.claude/milestone.md
 __pycache__/
 *.pyc

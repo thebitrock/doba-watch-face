@@ -180,11 +180,11 @@
     <string id="G_arcs">Arcs</string>
     <string id="D_arcs" scope="settings">The two arcs at the edge of the screen and the rows next to them.</string>
     <string id="T_topArc">Top arc shows</string>
-    <string id="P_topArc" scope="settings">«Daylight» draws the 24-hour day: the bright part is from sunrise to sunset, the dot is now. The other choices fill up as a level.</string>
+    <string id="P_topArc" scope="settings">«Daylight» draws the 24-hour day: the bright part is from sunrise to sunset, the dot is now. The other choices fill up as a level. A full arc means: the daily goal of floors, a full move bar, the top of heart rate zone 5, 96 hours of recovery, a 100 % chance of rain, 100 % humidity, UV index 11.</string>
     <string id="V_topArc_0">Daylight</string>
+    <string id="V_topArc_8">Time to move</string>
     <string id="T_bottomArc">Bottom arc shows</string>
-    <string id="P_bottomArc" scope="settings">Progress to a daily or weekly goal, or a level.</string>
-    <string id="V_bottomArc_7">Time to move</string>
+    <string id="P_bottomArc" scope="settings">Progress to a daily or weekly goal, or a level. A full arc means: the top of heart rate zone 5, 96 hours of recovery, a 100 % chance of rain, 100 % humidity, UV index 11.</string>
     <string id="T_arcStyle">Arc style</string>
     <string id="P_arcStyle" scope="settings">Solid lines or twelve segments.</string>
     <string id="V_arcStyle_0">Solid</string>

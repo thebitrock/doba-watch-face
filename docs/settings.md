@@ -284,15 +284,15 @@ The two arcs at the edge of the screen and the rows next to them.
 
 #### Top arc shows
 
-«Daylight» draws the 24-hour day: the bright part is from sunrise to sunset, the dot is now. The other choices fill up as a level.
+«Daylight» draws the 24-hour day: the bright part is from sunrise to sunset, the dot is now. The other choices fill up as a level. A full arc means: the daily goal of floors, a full move bar, the top of heart rate zone 5, 96 hours of recovery, a 100 % chance of rain, 100 % humidity, UV index 11.
 
-Values: **Daylight** · Battery · Body Battery · Stress · Steps · Intensity minutes · None
+Values: **Daylight** · Battery · Body Battery · Stress · Heart rate · Recovery · Steps · Floors · Intensity minutes · Time to move · Chance of rain · Humidity · UV index · None
 
 #### Bottom arc shows
 
-Progress to a daily or weekly goal, or a level.
+Progress to a daily or weekly goal, or a level. A full arc means: the top of heart rate zone 5, 96 hours of recovery, a 100 % chance of rain, 100 % humidity, UV index 11.
 
-Values: **Steps** · Floors · Intensity minutes · Battery · Body Battery · Stress · Time to move · None
+Values: **Steps** · Floors · Intensity minutes · Time to move · Battery · Body Battery · Stress · Heart rate · Recovery · Chance of rain · Humidity · UV index · None
 
 #### Arc style
 

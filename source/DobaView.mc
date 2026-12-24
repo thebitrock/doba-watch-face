@@ -109,8 +109,8 @@ class DobaView extends WatchUi.WatchFace {
     var mSaver = 0;            // battery saver: 0 off, 1 below 15 %, 2 below 30 %
     var mSaving = false;       // ... and it is on right now: no seconds, no chart rotation
     var mNight = 0;            // night mode: 0 off, 1 sunset to sunrise, 2 sleep time, 3 with Do Not Disturb
-    var mTopArc = 0;           // 0 daylight, 1 battery, 2 body battery, 3 none
-    var mBottomArc = 0;        // 0 steps, 1 floors, 2 intensity minutes, 3 battery, 4 none
+    var mTopArc = 0;           // 0 daylight, the rest as listed in drawArcs
+    var mBottomArc = 0;        // as listed in drawArcs
     var mFav = [];             // chart metrics to go through: the favourites that are not "None"
     var mChartPos = 0;         // the favourite shown first; press-and-hold moves it on
     var mSpan = 14400;         // seconds of history in the sensor charts
@@ -1101,15 +1101,18 @@ class DobaView extends WatchUi.WatchFace {
             dc.fillCircle(mx, my, dot * 0.8);
             dc.setPenWidth(pen);
         } else {
-            // top arc values 1.. : battery, Body Battery, none, stress, steps, intensity minutes
-            drawLevel(dc, r, 135, -1, [M_BATTERY, M_BODY, M_NONE, M_STRESS, M_STEPS, M_MINUTES][mTopArc - 1]);
+            // top arc values from 1 on, in the order of tools/options.json
+            drawLevel(dc, r, 135, -1, [M_BATTERY, M_BODY, M_NONE, M_STRESS, M_STEPS, M_MINUTES, M_FLOORS, M_MOVE,
+                                       M_HR, M_RECOVERY, M_RAIN, M_HUMIDITY, M_UV][mTopArc - 1]);
         }
-        // bottom arc values: steps, floors, intensity minutes, battery, none, Body Battery, stress, move bar
-        drawLevel(dc, r, 225, 1, [M_STEPS, M_FLOORS, M_MINUTES, M_BATTERY, M_NONE, M_BODY, M_STRESS, M_MOVE][mBottomArc]);
+        // bottom arc values, in the order of tools/options.json
+        drawLevel(dc, r, 225, 1, [M_STEPS, M_FLOORS, M_MINUTES, M_BATTERY, M_NONE, M_BODY, M_STRESS, M_MOVE,
+                                  M_HR, M_RECOVERY, M_RAIN, M_HUMIDITY, M_UV][mBottomArc]);
     }
 
     // What an arc can measure.
-    enum { M_NONE, M_BATTERY, M_BODY, M_STRESS, M_STEPS, M_FLOORS, M_MINUTES, M_MOVE }
+    enum { M_NONE, M_BATTERY, M_BODY, M_STRESS, M_STEPS, M_FLOORS, M_MINUTES, M_MOVE,
+           M_HR, M_RECOVERY, M_RAIN, M_HUMIDITY, M_UV }
 
     // An arc as a level: its track from angle `start`, filled in direction `sign` up to the
     // metric's share of 90 degrees.
@@ -1144,6 +1147,27 @@ class DobaView extends WatchUi.WatchFace {
             case M_MOVE:
                 level = ratio(d.moveBar, 5);
                 color = C_RED;
+                break;
+            case M_HR:
+                var zones = d.hrZones;   // full = the top of zone 5
+                level = zones != null && zones.size() > 0 ? ratio(d.heartRate, zones[zones.size() - 1]) : 0.0;
+                color = C_RED;
+                break;
+            case M_RECOVERY:
+                level = ratio(d.recovery, 96);
+                color = C_GREEN;
+                break;
+            case M_RAIN:
+                level = ratio(d.precip, 100);
+                color = C_BLUE;
+                break;
+            case M_HUMIDITY:
+                level = ratio(d.humidity, 100);
+                color = C_BLUE;
+                break;
+            case M_UV:
+                level = ratio(d.uv, 11);
+                color = C_YELLOW;
                 break;
         }
         dc.setColor(C_TRACK, T);

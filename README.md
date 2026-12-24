@@ -89,7 +89,7 @@ A sideloaded copy is configured from the on-watch menu only: the phone settings 
 
 | # | Part | What it shows |
 |---|---|---|
-| 1 | Top arc | The 24-hour day: daylight between sunrise and sunset, a dot for now. Or a level: battery, Body Battery, stress, steps, intensity minutes. |
+| 1 | Top arc | The 24-hour day: daylight between sunrise and sunset, a dot for now. Or a level: battery, Body Battery, stress, heart rate, recovery, steps, floors, intensity minutes, time to move, chance of rain, humidity, UV index. |
 | 2 | Top row | Sunrise and sunset. Or the next sun event with the day length, a second time zone, the moon phase, or nothing. |
 | 3 | Date | Four formats, with or without the week number. |
 | 4 | Weather | Conditions and temperature, plus one extra: chance of rain, feels like, high and low, or wind. |
@@ -99,7 +99,7 @@ A sideloaded copy is configured from the on-watch menu only: the phone settings 
 | 8 | Data fields | Three to nine slots, each showing any of 33 metrics. |
 | 9 | Chart | One of your three favourite charts. Press and hold to move to the next. |
 | 10 | Device row | Battery level, days of battery left, unread notifications. |
-| 11 | Bottom arc | Progress to a goal (steps, floors, intensity minutes) or a level (battery, Body Battery, stress, time to move). |
+| 11 | Bottom arc | Progress to a goal (steps, floors, intensity minutes) or a level (time to move, battery, Body Battery, stress, heart rate, recovery, chance of rain, humidity, UV index). |
 
 ## Changing the settings
 

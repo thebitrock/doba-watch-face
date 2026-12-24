@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.0
+
+- More to show on the arcs: heart rate, recovery, chance of rain, humidity and UV index on both, and floors and time to move on the top one too. A full arc is the top of heart rate zone 5, 96 hours of recovery, 100 % for rain and humidity, UV index 11. Your arcs stay as they are until you choose another measure.
+
 ## 1.7.0 (2026-12-13)
 
 - Sixteen more watches, from before Connect IQ 4.2: fēnix 6, 6 Pro and 6X Pro, Enduro, Descent Mk2, vívoactive 4 and 4S, Venu, Venu Mercedes-Benz, Venu Sq Music, D2 Air, Approach S62 and the Captain Marvel, First Avenger, Darth Vader and Rey editions. They have no widgets to open from a face, so press and hold does nothing there; sunrise and sunset come from the place of the weather forecast.

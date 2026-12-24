@@ -69,7 +69,7 @@ module Opt {
     const DEFAULTS = [0, 2, 0, 8, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 2, 4, 3, 5, 6, 7, 9, 1, 0, 12, 0, 0, 0, 0, 1, 0, 1, 3, 1, 0, 0, 0, 0, 3, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0];
 
     // Number of values of each option; 0 marks a boolean.
-    const SIZES = [6, 13, 2, 9, 5, 5, 0, 8, 3, 4, 0, 4, 33, 33, 33, 33, 33, 33, 33, 33, 33, 0, 0, 27, 7, 8, 2, 3, 2, 14, 14, 14, 4, 3, 3, 3, 4, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 3];
+    const SIZES = [6, 13, 2, 9, 5, 5, 0, 8, 3, 4, 0, 4, 33, 33, 33, 33, 33, 33, 33, 33, 33, 0, 0, 27, 14, 13, 2, 3, 2, 14, 14, 14, 4, 3, 3, 3, 4, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 3];
 
     (:menu)
     function title(key) {
@@ -85,7 +85,7 @@ module Opt {
                 Rez.Strings.T_chartStyle, Rez.Strings.T_chartColor, Rez.Strings.T_chartLabels,
                 Rez.Strings.T_chartRotate, Rez.Strings.T_aod, Rez.Strings.T_aodLevel, Rez.Strings.T_stPhone,
                 Rez.Strings.T_stLowBatt, Rez.Strings.T_stDnd, Rez.Strings.T_stSleep, Rez.Strings.T_stAlarm,
-                Rez.Strings.V_bottomArc_7, Rez.Strings.T_stCharging, Rez.Strings.T_holdFields,
+                Rez.Strings.V_topArc_8, Rez.Strings.T_stCharging, Rez.Strings.T_holdFields,
                 Rez.Strings.T_holdChart, Rez.Strings.T_saver, Rez.Strings.T_night][key];
     }
 
@@ -156,11 +156,14 @@ module Opt {
             case TOP_ARC:
                 return [Rez.Strings.V_topArc_0, Rez.Strings.L_fields_13, Rez.Strings.L_fields_1,
                         Rez.Strings.L_charts_13, Rez.Strings.L_fields_2, Rez.Strings.L_fields_3,
-                        Rez.Strings.L_fields_7];
+                        Rez.Strings.L_fields_7, Rez.Strings.L_fields_6, Rez.Strings.V_topArc_8, Rez.Strings.L_fields_0,
+                        Rez.Strings.L_fields_8, Rez.Strings.L_fields_11, Rez.Strings.L_fields_23,
+                        Rez.Strings.L_fields_24];
             case BOTTOM_ARC:
                 return [Rez.Strings.L_fields_3, Rez.Strings.L_fields_6, Rez.Strings.L_fields_7,
                         Rez.Strings.L_fields_13, Rez.Strings.L_charts_13, Rez.Strings.L_fields_1,
-                        Rez.Strings.L_fields_2, Rez.Strings.V_bottomArc_7];
+                        Rez.Strings.L_fields_2, Rez.Strings.V_topArc_8, Rez.Strings.L_fields_0, Rez.Strings.L_fields_8,
+                        Rez.Strings.L_fields_11, Rez.Strings.L_fields_23, Rez.Strings.L_fields_24];
             case ARC_STYLE:
                 return [Rez.Strings.V_arcStyle_0, Rez.Strings.V_arcStyle_1];
             case ARC_WIDTH:
@@ -211,10 +214,10 @@ module Opt {
             return [0, 1, 2, 14, 15, 8, 16, 17, 3, 4, 5, 6, 7, 30, 18, 19, 10, 11, 22, 23, 24, 25, 20, 21, 9, 26, 27, 28, 31, 29, 12, 13, 32];
         }
         if (key == TOP_ARC) {
-            return [0, 1, 2, 4, 5, 6, 3];
+            return [0, 1, 2, 4, 9, 10, 5, 7, 6, 8, 11, 12, 13, 3];
         }
         if (key == BOTTOM_ARC) {
-            return [0, 1, 2, 3, 5, 6, 7, 4];
+            return [0, 1, 2, 7, 3, 5, 6, 8, 9, 10, 11, 12, 4];
         }
         if (key == AOD) {
             return [4, 2, 0, 1, 3];

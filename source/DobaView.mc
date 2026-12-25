@@ -1467,8 +1467,8 @@ class DobaView extends WatchUi.WatchFace {
 
         // safeHalf() keeps CLEAR from the arc, less than the 18 px (at 416) of tools/check.py: at its widest
         // ("78% 9d", 3 notifications) the row stood up to 0.6 px too near, so there it goes up a pixel.
-        // Below 320 px it has that pixel to spare.
-        if (mS >= 320 && total > 2 * safeHalf(y, r * 1.1) - mS * 0.008) {
+        // Below 320 px it has that pixel to spare, and in always-on (mGain < 255) there is no arc.
+        if (mS >= 320 && mGain == 255 && total > 2 * safeHalf(y, r * 1.1) - mS * 0.008) {
             y -= 1;
         }
 

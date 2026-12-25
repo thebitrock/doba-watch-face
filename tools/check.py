@@ -196,8 +196,8 @@ CASES = [
     {'name': 'worst-no-status', 'config': {'stPhone': 0, 'stDnd': 0, 'stSleep': 0, 'stAlarm': 0}, 'worst': True},
     # every measure added to the arcs in 1.8.0, on each arc it was added to; then the longest values,
     # and the empty track of a watch without the reading. The battery is full because the straight
-    # battery row of a nice day ("78% 9d", 3 notifications) stands 0.1 px inside the limit on bitmap360,
-    # bitmap390, bitmap416, rect320, old390 and oldnobb, whatever the arcs show: so it did in 1.7.0.
+    # battery row of a nice day ("78% 9d", 3 notifications) broke the limit on ten classes until 1.8.0,
+    # whatever the arcs show: straight-day covers that row now.
     {'name': 'arcs-floors-heart', 'config': {'topArc': 7, 'bottomArc': 8, 'battery': 100.0},
      'nice': True, 'devices': ALL},
     {'name': 'arcs-move-recovery', 'config': {'topArc': 8, 'bottomArc': 9, 'battery': 100.0, 'status': 1}, 'nice': True,

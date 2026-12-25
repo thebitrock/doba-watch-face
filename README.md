@@ -96,7 +96,7 @@ A sideloaded copy is configured from the on-watch menu only: the phone settings 
 | 5 | Status icons | Only what needs attention: phone disconnected, low battery, Do Not Disturb, sleep mode, alarm, time to move, charging. Each can be switched off. |
 | 6 | Seconds | Shown while the watch is awake. AM or PM appears below on a 12-hour clock. |
 | 7 | Time | Eight typefaces, three sizes, a separate colour for the minutes. |
-| 8 | Data fields | Three to nine slots, each showing any of 33 metrics. |
+| 8 | Data fields | Three to nine slots, each showing any of 33 metrics; three sizes. |
 | 9 | Chart | One of your three favourite charts. Press and hold to move to the next. |
 | 10 | Device row | Battery level, days of battery left, unread notifications. |
 | 11 | Bottom arc | Progress to a goal (steps, floors, intensity minutes) or a level (time to move, battery, Body Battery, stress, heart rate, recovery, chance of rain, humidity, UV index). |
@@ -113,7 +113,7 @@ The settings are split into nine groups, in the order you would go through them:
 
 Not sure where to start? **Quick start → Apply a preset** sets a whole arrangement at once (All data, Health, Active day, Minimal) and keeps your theme and always-on choices. **Reset all settings** in the same list takes everything back to the defaults.
 
-A fresh install starts with the Full layout: amber hours and white minutes, rows that follow the arcs, heart rate, Body Battery and stress above distance, steps and calories, a heart rate chart, daylight on the top arc, steps on the bottom one, and the whole face dimmed in always-on.
+A fresh install starts with the Three rows and two charts layout: amber hours and white minutes, rows that follow the arcs, heart rate, Body Battery and stress above distance, steps and calories, below them floors, intensity minutes and altitude, charts of heart rate and Body Battery, daylight on the top arc, steps on the bottom one, and the whole face dimmed in always-on.
 
 **→ [Settings guide](docs/settings.md):** every setting explained, with pictures of what it changes and of the on-watch menu.
 

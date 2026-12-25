@@ -198,57 +198,63 @@ What each field shows. Fields are numbered left to right, row by row; a layout u
 
 #### Field 1: row 1, left
 
-The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+The metric this field shows. Fields 4–6 need a layout with two or three rows, fields 7–9 one with three: «Three rows», «Three rows and a chart» or «Three rows and two charts».
 
 Values: any of the [data fields](#data-fields); default **Heart rate**
 
 #### Field 2: row 1, centre
 
-The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+The metric this field shows. Fields 4–6 need a layout with two or three rows, fields 7–9 one with three: «Three rows», «Three rows and a chart» or «Three rows and two charts».
 
 Values: any of the [data fields](#data-fields); default **Body Battery**
 
 #### Field 3: row 1, right
 
-The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+The metric this field shows. Fields 4–6 need a layout with two or three rows, fields 7–9 one with three: «Three rows», «Three rows and a chart» or «Three rows and two charts».
 
 Values: any of the [data fields](#data-fields); default **Stress**
 
 #### Field 4: row 2, left
 
-The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+The metric this field shows. Fields 4–6 need a layout with two or three rows, fields 7–9 one with three: «Three rows», «Three rows and a chart» or «Three rows and two charts».
 
 Values: any of the [data fields](#data-fields); default **Distance**
 
 #### Field 5: row 2, centre
 
-The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+The metric this field shows. Fields 4–6 need a layout with two or three rows, fields 7–9 one with three: «Three rows», «Three rows and a chart» or «Three rows and two charts».
 
 Values: any of the [data fields](#data-fields); default **Steps**
 
 #### Field 6: row 2, right
 
-The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+The metric this field shows. Fields 4–6 need a layout with two or three rows, fields 7–9 one with three: «Three rows», «Three rows and a chart» or «Three rows and two charts».
 
 Values: any of the [data fields](#data-fields); default **Calories**
 
 #### Field 7: row 3, left
 
-The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+The metric this field shows. Fields 4–6 need a layout with two or three rows, fields 7–9 one with three: «Three rows», «Three rows and a chart» or «Three rows and two charts».
 
 Values: any of the [data fields](#data-fields); default **Floors**
 
 #### Field 8: row 3, centre
 
-The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+The metric this field shows. Fields 4–6 need a layout with two or three rows, fields 7–9 one with three: «Three rows», «Three rows and a chart» or «Three rows and two charts».
 
 Values: any of the [data fields](#data-fields); default **Intensity minutes**
 
 #### Field 9: row 3, right
 
-The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+The metric this field shows. Fields 4–6 need a layout with two or three rows, fields 7–9 one with three: «Three rows», «Three rows and a chart» or «Three rows and two charts».
 
 Values: any of the [data fields](#data-fields); default **Altitude**
+
+#### Field size
+
+The size of the numbers and icons in all fields. «Larger» changes nothing in «Large fields» and «Minimal», which have the largest size already, and in «Three rows and two charts», which has no room for it. When a value is too long for its row, all rows are drawn smaller.
+
+Values: Smaller · **Normal** · Larger
 
 #### Show units (km, min, %)
 

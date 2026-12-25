@@ -3,6 +3,8 @@
 ## 1.8.0
 
 - More to show on the arcs: heart rate, recovery, chance of rain, humidity and UV index on both, and floors and time to move on the top one too. A full arc is the top of heart rate zone 5, 96 hours of recovery, 100 % for rain and humidity, UV index 11. Your arcs stay as they are until you choose another measure.
+- New setting "Field size" in the group "Data fields": the numbers and icons of the fields a step smaller in every layout, or larger in Full, Two charts, Big chart, Three rows, Three rows and a chart, and Two rows and two charts. Large fields and Minimal have the largest size already, and Three rows and two charts has no room for it. Long values still bring the rows back to a smaller size. Your face stays as it is until you change the setting.
+- The hint of the data fields names every layout that shows fields 7 to 9.
 
 ## 1.7.0 (2026-12-13)
 

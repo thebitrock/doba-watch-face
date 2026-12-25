@@ -27,6 +27,7 @@ module Opt {
         SLOT7,
         SLOT8,
         SLOT9,
+        FIELD_SIZE,
         SHOW_UNITS,
         STATE_COLOR,
         TZ_OFFSET,
@@ -63,13 +64,13 @@ module Opt {
     const GROUPS = 9;
 
     // Property key of each option.
-    const KEYS = ["preset", "theme", "icons", "layout", "topRow", "weatherExtra", "seconds", "timeFont", "timeSize", "minuteColor", "leadingZero", "dateFormat", "slot1", "slot2", "slot3", "slot4", "slot5", "slot6", "slot7", "slot8", "slot9", "showUnits", "stateColor", "tzOffset", "topArc", "bottomArc", "arcStyle", "arcWidth", "arcText", "chart", "chart2", "chart3", "chartSpan", "chartStyle", "chartColor", "chartLabels", "chartRotate", "aod", "aodLevel", "stPhone", "stLowBatt", "stDnd", "stSleep", "stAlarm", "stMove", "stCharging", "holdFields", "holdChart", "saver", "night", "chartPos"];
+    const KEYS = ["preset", "theme", "icons", "layout", "topRow", "weatherExtra", "seconds", "timeFont", "timeSize", "minuteColor", "leadingZero", "dateFormat", "slot1", "slot2", "slot3", "slot4", "slot5", "slot6", "slot7", "slot8", "slot9", "fieldSize", "showUnits", "stateColor", "tzOffset", "topArc", "bottomArc", "arcStyle", "arcWidth", "arcText", "chart", "chart2", "chart3", "chartSpan", "chartStyle", "chartColor", "chartLabels", "chartRotate", "aod", "aodLevel", "stPhone", "stLowBatt", "stDnd", "stSleep", "stAlarm", "stMove", "stCharging", "holdFields", "holdChart", "saver", "night", "chartPos"];
 
     // Default value of each option (booleans as 1 / 0).
-    const DEFAULTS = [0, 2, 0, 8, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 2, 4, 3, 5, 6, 7, 9, 1, 0, 12, 0, 0, 0, 0, 1, 0, 1, 3, 1, 0, 0, 0, 0, 3, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0];
+    const DEFAULTS = [0, 2, 0, 8, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 2, 4, 3, 5, 6, 7, 9, 0, 1, 0, 12, 0, 0, 0, 0, 1, 0, 1, 3, 1, 0, 0, 0, 0, 3, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0];
 
     // Number of values of each option; 0 marks a boolean.
-    const SIZES = [6, 13, 2, 9, 5, 5, 0, 8, 3, 4, 0, 4, 33, 33, 33, 33, 33, 33, 33, 33, 33, 0, 0, 27, 14, 13, 2, 3, 2, 14, 14, 14, 4, 3, 3, 3, 4, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 3];
+    const SIZES = [6, 13, 2, 9, 5, 5, 0, 8, 3, 4, 0, 4, 33, 33, 33, 33, 33, 33, 33, 33, 33, 3, 0, 0, 27, 14, 13, 2, 3, 2, 14, 14, 14, 4, 3, 3, 3, 4, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 3];
 
     (:menu)
     function title(key) {
@@ -78,15 +79,15 @@ module Opt {
                 Rez.Strings.T_timeFont, Rez.Strings.T_timeSize, Rez.Strings.T_minuteColor,
                 Rez.Strings.T_leadingZero, Rez.Strings.T_dateFormat, Rez.Strings.T_slot1, Rez.Strings.T_slot2,
                 Rez.Strings.T_slot3, Rez.Strings.T_slot4, Rez.Strings.T_slot5, Rez.Strings.T_slot6,
-                Rez.Strings.T_slot7, Rez.Strings.T_slot8, Rez.Strings.T_slot9, Rez.Strings.T_showUnits,
-                Rez.Strings.T_stateColor, Rez.Strings.T_tzOffset, Rez.Strings.T_topArc,
-                Rez.Strings.T_bottomArc, Rez.Strings.T_arcStyle, Rez.Strings.T_arcWidth, Rez.Strings.T_arcText,
-                Rez.Strings.T_chart, Rez.Strings.T_chart2, Rez.Strings.T_chart3, Rez.Strings.T_chartSpan,
-                Rez.Strings.T_chartStyle, Rez.Strings.T_chartColor, Rez.Strings.T_chartLabels,
-                Rez.Strings.T_chartRotate, Rez.Strings.T_aod, Rez.Strings.T_aodLevel, Rez.Strings.T_stPhone,
-                Rez.Strings.T_stLowBatt, Rez.Strings.T_stDnd, Rez.Strings.T_stSleep, Rez.Strings.T_stAlarm,
-                Rez.Strings.V_topArc_8, Rez.Strings.T_stCharging, Rez.Strings.T_holdFields,
-                Rez.Strings.T_holdChart, Rez.Strings.T_saver, Rez.Strings.T_night][key];
+                Rez.Strings.T_slot7, Rez.Strings.T_slot8, Rez.Strings.T_slot9, Rez.Strings.T_fieldSize,
+                Rez.Strings.T_showUnits, Rez.Strings.T_stateColor, Rez.Strings.T_tzOffset,
+                Rez.Strings.T_topArc, Rez.Strings.T_bottomArc, Rez.Strings.T_arcStyle, Rez.Strings.T_arcWidth,
+                Rez.Strings.T_arcText, Rez.Strings.T_chart, Rez.Strings.T_chart2, Rez.Strings.T_chart3,
+                Rez.Strings.T_chartSpan, Rez.Strings.T_chartStyle, Rez.Strings.T_chartColor,
+                Rez.Strings.T_chartLabels, Rez.Strings.T_chartRotate, Rez.Strings.T_aod,
+                Rez.Strings.T_aodLevel, Rez.Strings.T_stPhone, Rez.Strings.T_stLowBatt, Rez.Strings.T_stDnd,
+                Rez.Strings.T_stSleep, Rez.Strings.T_stAlarm, Rez.Strings.V_topArc_8, Rez.Strings.T_stCharging,
+                Rez.Strings.T_holdFields, Rez.Strings.T_holdChart, Rez.Strings.T_saver, Rez.Strings.T_night][key];
     }
 
     // The labels of an option's values, in value order.
@@ -118,6 +119,7 @@ module Opt {
                         Rez.Strings.V_timeFont_3, Rez.Strings.V_timeFont_4, Rez.Strings.V_timeFont_5,
                         Rez.Strings.V_timeFont_6, Rez.Strings.V_timeFont_7];
             case TIME_SIZE:
+            case FIELD_SIZE:
                 return [Rez.Strings.V_timeSize_0, Rez.Strings.V_timeSize_1, Rez.Strings.V_timeSize_2];
             case MINUTE_COLOR:
                 return [Rez.Strings.T_theme, Rez.Strings.V_theme_0, Rez.Strings.V_minuteColor_2,
@@ -207,7 +209,7 @@ module Opt {
     // The order to show an option's values in; null = as stored.
     (:menu)
     function order(key) {
-        if (key == TIME_SIZE || key == ARC_WIDTH) {
+        if (key == TIME_SIZE || key == FIELD_SIZE || key == ARC_WIDTH) {
             return [1, 0, 2];
         }
         if (key == SLOT1 || key == SLOT2 || key == SLOT3 || key == SLOT4 || key == SLOT5 || key == SLOT6 || key == SLOT7 || key == SLOT8 || key == SLOT9) {
@@ -259,7 +261,7 @@ module Opt {
             case 2:
                 return [SECONDS, TIME_FONT, TIME_SIZE, MINUTE_COLOR, LEADING_ZERO, DATE_FORMAT];
             case 3:
-                return [SLOT1, SLOT2, SLOT3, SLOT4, SLOT5, SLOT6, SLOT7, SLOT8, SLOT9, SHOW_UNITS, STATE_COLOR, TZ_OFFSET];
+                return [SLOT1, SLOT2, SLOT3, SLOT4, SLOT5, SLOT6, SLOT7, SLOT8, SLOT9, FIELD_SIZE, SHOW_UNITS, STATE_COLOR, TZ_OFFSET];
             case 4:
                 return [TOP_ARC, BOTTOM_ARC, ARC_STYLE, ARC_WIDTH, ARC_TEXT];
             case 5:

@@ -441,6 +441,13 @@
             <listEntry value="32">@Strings.L_fields_32</listEntry>
         </settingConfig>
     </setting>
+    <setting propertyKey="@Properties.fieldSize" title="@Strings.T_fieldSize" prompt="@Strings.P_fieldSize">
+        <settingConfig type="list">
+            <listEntry value="1">@Strings.V_timeSize_1</listEntry>
+            <listEntry value="0">@Strings.V_timeSize_0</listEntry>
+            <listEntry value="2">@Strings.V_timeSize_2</listEntry>
+        </settingConfig>
+    </setting>
     <setting propertyKey="@Properties.showUnits" title="@Strings.T_showUnits">
         <settingConfig type="boolean" />
     </setting>

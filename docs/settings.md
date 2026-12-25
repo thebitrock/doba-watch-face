@@ -252,7 +252,7 @@ Values: any of the [data fields](#data-fields); default **Altitude**
 
 #### Field size
 
-The size of the numbers in all fields. «Larger» changes nothing in «Large fields» and «Minimal», which have the largest size already, and in «Three rows and two charts», which has no room for it. On watches with 96 or 112 KB of memory for a face (Forerunner 945, fēnix 5, Enduro and others) it works in «Three rows» only. A value too long for its row brings all rows back to a smaller size: with the default fields in «Full», 8421 steps are drawn large, 12480 are not.
+The size of the numbers in all fields. «Larger» changes nothing in «Large fields» and «Minimal» (the largest size already), in «Three rows and two charts» (no room), and beside charts on watches with little memory. A value too long for its row, such as 12480 steps in «Full», brings all rows back to a smaller size.
 
 Values: Smaller · **Normal** · Larger
 

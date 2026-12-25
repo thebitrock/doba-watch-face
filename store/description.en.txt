@@ -8,8 +8,8 @@ WHAT YOU GET
 • 13 chart metrics: heart rate, Body Battery, stress, altitude, pressure, temperature, SpO2, a week of steps, floors, calories, distance and intensity minutes, and the weather forecast
 • Three favourite charts: press and hold a chart to switch, or let them rotate
 • Charts as bars, a line or a filled line, coloured by heart rate zone or stress level
-• 12 themes plus your own colour, 8 time typefaces, 4 date formats, solid or segmented arcs
-• Rows next to the arcs can follow their curve
+• 12 themes plus your own colour, 8 time typefaces, 3 sizes for the time and the fields, 4 date formats
+• 13 measures for the arcs, solid or in segments
 • 5 always-on modes, from the time alone to the whole face dimmed
 • Night mode in red: from sunset to sunrise, during sleep, or with Do Not Disturb
 • Status icons only when something needs attention, a battery saver, presets

@@ -172,6 +172,8 @@ CASES = [
     {'name': 'straight-b', 'config': {'arcText': 0, 'layout': 3, 'topRow': 1, 'theme': 1}},
     {'name': 'straight-c', 'config': {'arcText': 0, 'layout': 5, 'topRow': 2, 'tzOffset': 20, 'arcWidth': 2}},
     {'name': 'straight-d', 'config': {'arcText': 0, 'layout': 1, 'topRow': 3, 'arcStyle': 1}},
+    # the battery row of an ordinary day ("78% 9d", 3 notifications), which the full battery of the others never shows
+    {'name': 'straight-day', 'config': {'arcText': 0}, 'nice': True, 'devices': ALL},
     {'name': 'worst-straight', 'config': {'arcText': 0}, 'worst': True, 'devices': ALL},
     {'name': 'worst-straight-b', 'config': {'arcText': 0, 'layout': 4, 'topRow': 1, 'arcWidth': 2, 'chart': 5},
      'worst': True, 'devices': ALL},
@@ -207,8 +209,8 @@ CASES = [
     {'name': 'worst-no-status', 'config': {'stPhone': 0, 'stDnd': 0, 'stSleep': 0, 'stAlarm': 0}, 'worst': True},
     # every measure added to the arcs in 1.8.0, on each arc it was added to; then the longest values,
     # and the empty track of a watch without the reading. The battery is full because the straight
-    # battery row of a nice day ("78% 9d", 3 notifications) stands 0.1 px inside the limit on bitmap360,
-    # bitmap390, bitmap416, rect320, old390 and oldnobb, whatever the arcs show: so it did in 1.7.0.
+    # battery row of a nice day ("78% 9d", 3 notifications) broke the limit on ten classes until 1.8.0,
+    # whatever the arcs show: straight-day covers that row now.
     {'name': 'arcs-floors-heart', 'config': {'topArc': 7, 'bottomArc': 8, 'battery': 100.0},
      'nice': True, 'devices': ALL},
     {'name': 'arcs-move-recovery', 'config': {'topArc': 8, 'bottomArc': 9, 'battery': 100.0, 'status': 1}, 'nice': True,

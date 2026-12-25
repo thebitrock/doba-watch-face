@@ -35,9 +35,10 @@ TEXT = {'Value': ('Bold', 0.08, ASCII), 'Compact': ('Bold', 0.068, ASCII), 'Larg
 TIME = [0.47, 0.43, 0.39, 0.36, 0.33, 0.31, 0.28, 0.25, 0.22]
 
 
-def draw(path, weight, height, chars, advance_of, mono):
+def draw(path, weight, height, chars, advance_of, mono, apart=''):
     """A BMFont pair: lineHeight = the font's ascent and descent = height, as a vector font's.
     advance_of rounds the advances; mono draws without antialiasing, hinted to whole pixels.
+    The characters of apart begin one pixel in and are never narrower than their ink.
     Returns the advance of each character."""
     ttf = os.path.join(FONTS, f'RobotoCondensed-{weight}.ttf')
     asc, desc = ImageFont.truetype(ttf, 1000).getmetrics()
@@ -67,6 +68,10 @@ def draw(path, weight, height, chars, advance_of, mono):
                 f'page id=0 file="{name}.png"\n'
                 f'chars count={len(glyphs)}\n')
         for ch, gx, gy, w, h, left, yoff, advance in glyphs:
+            if ch in apart:
+                ink = sheet.crop((gx, gy, gx + w, gy + h)).getbbox()
+                left = 1 - ink[0]
+                advance = max(advance, left + ink[2])
             f.write(f'char id={ord(ch)} x={gx} y={gy} width={w} height={h} xoffset={left} yoffset={yoff} '
                     f'xadvance={advance} page=0 chnl=15\n')
     return {ch: advance for ch, _, _, _, _, _, _, advance in glyphs}
@@ -83,14 +88,16 @@ def main():
         for name, weight, height, chars in fonts:
             file = name.lower()
             # The values' advances round down: to the nearest, a row of them came out wider than in
-            # the vector font and too near the thick arcs.
+            # the vector font and too near the thick arcs. At 240 px that made the digits of
+            # Compact touch: their 6.89 px became 6, all of it ink.
             # Small text on the MIP watches (218 and 260 px) goes without antialiasing: its thin strokes
             # would fade into the black (the middle leg of an «m» did).
             mono = lite or (width <= 260 and name in ('Text', 'Tiny'))
             if lite and chars != '0123456789:':
                 chars = {'Text': SHORT_TEXT, 'Tiny': SHORT_TINY}.get(name, NUMBERS)
             advances = draw(os.path.join(out, file), weight, height, chars,
-                            int if name in ('Value', 'Compact', 'Large') else round, mono)
+                            int if name in ('Value', 'Compact', 'Large') else round, mono,
+                            '0123456789' if (width, name) == (240, 'Compact') else '')
             if name.startswith('Time'):
                 widths.append(sum(advances[ch] for ch in '00:00'))
             smooth = 'false' if lite else 'true'

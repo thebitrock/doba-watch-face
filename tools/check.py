@@ -8,11 +8,11 @@ usage: tools/check.py OUT_DIR [--devices 47,42,51] [--only NAME[,NAME*]] [--comp
 --devices takes the Epix sizes (42, 47, 51), the classes in CLASSES (one watch per kind of
 screen and set of typefaces, e.g. mip260) or any device id of the SDK that the manifest lists.
 
-The cases are built into one test app per watch size and language (monkey.demo.jungle, fixed
-data, see source/Demo.mc), which walks through them by itself while this script grabs each
-frame; the pictures are measured in parallel. Two runs of the same code give identical
-pictures; --compare DIR counts differing pixels against an earlier run. --where adds the
-picture coordinates of the point that is closest to an arc.
+The cases are built into one test app per watch size and language, several on the watches with
+96 or 112 KB (monkey.demo.jungle, fixed data, see source/Demo.mc), which walks through them by
+itself while this script grabs each frame; the pictures are measured in parallel. Two runs of
+the same code give identical pictures; --compare DIR counts differing pixels against an earlier
+run. --where adds the picture coordinates of the point that is closest to an arc.
 The simulator runs inside the 'garmin' toolbox on a hidden display; stop it with:
     pkill -x simulator; pkill -x openbox; pkill -x Xvfb
 """
@@ -216,11 +216,46 @@ CASES = [
     {'name': 'worst-arcs-a', 'config': {'topArc': 9, 'bottomArc': 9}, 'worst': True, 'devices': ALL},
     {'name': 'worst-arcs-b', 'config': {'topArc': 13, 'bottomArc': 11, 'arcWidth': 2, 'arcStyle': 1}, 'worst': True,
      'devices': ALL},
+    # the size of the data fields (1.8.0): smaller and larger in every layout, by turns, so that the
+    # fonts change while the face runs; then the longest values, which bring the rows back down, and
+    # the whole face in always-on
+    *[{'name': f'size-{size}-{name}', 'config': {'layout': layout, 'fieldSize': value, 'battery': 100.0},
+       'nice': True, 'devices': ALL}
+      for layout, name in enumerate(['full', 'fields', 'minimal', 'two', 'big', 'rows', 'rows-chart', 'pair-rows',
+                                     'rows-pair'])
+      for value, size in ((2, 'larger'), (1, 'smaller'))],
+    {'name': 'worst-size-full', 'config': {'fieldSize': 2, 'slot1': 0, 'slot2': 3, 'slot3': 4, 'slot4': 5, 'slot5': 7,
+                                           'slot6': 9}, 'worst': True, 'devices': ALL},
+    {'name': 'worst-size-two', 'config': {'layout': 3, 'fieldSize': 2, 'chart': 4, 'chart2': 5}, 'worst': True,
+     'devices': ALL},
+    {'name': 'worst-size-big', 'config': {'layout': 4, 'fieldSize': 2, 'chart': 4, 'arcText': 0, 'topRow': 1,
+                                          'arcWidth': 2}, 'worst': True, 'devices': ALL},
+    {'name': 'worst-size-rows', 'config': {'layout': 5, 'fieldSize': 2, 'slot1': 3, 'slot2': 4, 'slot3': 5, 'slot4': 7,
+                                           'slot5': 8, 'slot6': 9, 'slot7': 18, 'slot8': 25, 'slot9': 19},
+     'worst': True, 'devices': ALL},
+    {'name': 'worst-size-rows-chart', 'config': {'layout': 6, 'fieldSize': 2, 'timeSize': 2, 'timeFont': 5},
+     'worst': True, 'devices': ALL},
+    {'name': 'worst-size-pair-rows', 'config': {'layout': 7, 'fieldSize': 2, 'chart': 4, 'chart2': 5, 'arcText': 0,
+                                                'arcWidth': 2}, 'worst': True, 'devices': ALL},
+    {'name': 'worst-size-rows-pair', 'config': {'layout': 8, 'fieldSize': 2, 'chart': 4, 'chart2': 5, 'slot1': 3,
+                                                'slot2': 4, 'slot3': 5, 'slot4': 7, 'slot5': 8, 'slot6': 9,
+                                                'slot7': 18, 'slot8': 25, 'slot9': 19}, 'worst': True, 'devices': ALL},
+    # short values, so that the rows stay at the large size: the most light an always-on frame can hold
+    {'name': 'size-aod-full', 'config': {'aod': 3, 'fieldSize': 2, 'timeSize': 2}, 'nice': True, 'aod': True,
+     'devices': ALL},
+    {'name': 'size-aod-rows', 'config': {'layout': 5, 'aod': 3, 'fieldSize': 2, 'timeSize': 2}, 'nice': True,
+     'aod': True, 'devices': ALL},
+    {'name': 'size-aod-rows-pair', 'config': {'layout': 8, 'aod': 3, 'fieldSize': 2, 'timeSize': 2}, 'nice': True,
+     'aod': True, 'devices': ALL},
+    {'name': 'worst-size-aod', 'config': {'aod': 3, 'fieldSize': 2}, 'worst': True, 'aod': True, 'devices': ALL},
     # What the watch lacks must not crash the face (fr70 has no floors, vivoactive6 no barometer).
     # Every watch but the Epix sizes runs them: the simulator's history is not fixed, so on the
     # Epix --compare would count its changes.
     {'name': 'charts-sensors', 'config': {'layout': 3, 'chart': 4, 'chart2': 5}, 'live': True, 'devices': []},
     {'name': 'charts-daily', 'config': {'layout': 3, 'chart': 6, 'chart2': 8}, 'live': True, 'devices': []},
+    # the large font beside two charts of history (the 96 and 112 KB watches keep the normal size there)
+    {'name': 'charts-larger', 'config': {'layout': 3, 'fieldSize': 2, 'chart': 0, 'chart2': 1}, 'live': True,
+     'devices': []},
     # A MIP watch in low power: the whole face, but no seconds. (On AMOLED this is the always-on
     # frame, which the aod cases cover on the Epix.)
     {'name': 'sleep', 'config': {}, 'sleep': True, 'devices': []},
@@ -307,6 +342,15 @@ def runs_on(case, dev, only, mip):
     if 'lang' in case or 'devices' not in case:
         return case['name'] in only
     return True
+
+
+def parts(batch, dev):
+    """The cases of one test app. It keeps a table of them in the memory of the watch, about 35 bytes
+    each, which the watch build has not: on the watches with 96 and 112 KB a hundred cases took the
+    room of the face itself, so there they go into apps of a few."""
+    limit = next(a['memoryLimit'] for a in device_file(dev, 'compiler.json')['appTypes'] if a['type'] == 'watchFace')
+    size = 32 if limit <= 112 * 1024 else len(batch) or 1
+    return [batch[i:i + size] for i in range(0, len(batch), size)]
 
 
 def toolbox(cmd):
@@ -548,7 +592,7 @@ def main():
         done = set()
         for lang in LANGS:                     # ... and by language: a switch restarts the simulator
             batch = [c for c in cases if c.get('lang', 'eng') == lang]
-            for res in run_batch(batch, dev, out_dir, pool) if batch else []:
+            for res in (r for part in parts(batch, dev) for r in run_batch(part, dev, out_dir, pool)):
                 done.add(res['id'])
                 if 'crash' in res:
                     print(f"{res['id']:<18} CRASH {res['crash']}", flush=True)

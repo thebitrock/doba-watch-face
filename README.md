@@ -8,7 +8,7 @@ Doba is a data-dense, deeply configurable watch face for Garmin watches with an 
 
 *Doba* (доба) is Ukrainian for a full day and night, which is what the top arc draws.
 
-- **51 settings** in nine groups, in English, Russian and Ukrainian
+- **52 settings** in nine groups, in English, Russian and Ukrainian
 - **9 layouts**, from a single row under a big time to nine fields with two charts
 - **33 data fields** and **13 chart metrics**, with three favourite charts you switch by press-and-hold
 - **5 always-on modes**, a red **night mode**, a battery saver and presets
@@ -96,7 +96,7 @@ A sideloaded copy is configured from the on-watch menu only: the phone settings 
 | 5 | Status icons | Only what needs attention: phone disconnected, low battery, Do Not Disturb, sleep mode, alarm, time to move, charging. Each can be switched off. |
 | 6 | Seconds | Shown while the watch is awake. AM or PM appears below on a 12-hour clock. |
 | 7 | Time | Eight typefaces, three sizes, a separate colour for the minutes. |
-| 8 | Data fields | Three to nine slots, each showing any of 33 metrics. |
+| 8 | Data fields | Three to nine slots, each showing any of 33 metrics; three sizes. |
 | 9 | Chart | One of your three favourite charts. Press and hold to move to the next. |
 | 10 | Device row | Battery level, days of battery left, unread notifications. |
 | 11 | Bottom arc | Progress to a goal (steps, floors, intensity minutes) or a level (time to move, battery, Body Battery, stress, heart rate, recovery, chance of rain, humidity, UV index). |
@@ -113,7 +113,7 @@ The settings are split into nine groups, in the order you would go through them:
 
 Not sure where to start? **Quick start → Apply a preset** sets a whole arrangement at once (All data, Health, Active day, Minimal) and keeps your theme and always-on choices. **Reset all settings** in the same list takes everything back to the defaults.
 
-A fresh install starts with the Full layout: amber hours and white minutes, rows that follow the arcs, heart rate, Body Battery and stress above distance, steps and calories, a heart rate chart, daylight on the top arc, steps on the bottom one, and the whole face dimmed in always-on.
+A fresh install starts with the Three rows and two charts layout: amber hours and white minutes, rows that follow the arcs, heart rate, Body Battery and stress above distance, steps and calories, below them floors, intensity minutes and altitude, charts of heart rate and Body Battery, daylight on the top arc, steps on the bottom one, and the whole face dimmed in always-on.
 
 **→ [Settings guide](docs/settings.md):** every setting explained, with pictures of what it changes and of the on-watch menu.
 
@@ -173,7 +173,7 @@ Each slot shows one of these, with its own icon:
 </tr>
 </table>
 
-Two switches apply to all slots: **Show units** hides the small unit labels, and **Colour values by state** paints a value in the colour of its heart rate zone, stress level, Body Battery level, SpO2 range or battery level. Units follow the watch's own settings (metric or statute).
+**Field size** draws the numbers in all slots smaller, or larger where the layout has room. Two switches apply to all slots too: **Show units** hides the small unit labels, and **Colour values by state** paints a value in the colour of its heart rate zone, stress level, Body Battery level, SpO2 range or battery level. Units follow the watch's own settings (metric or statute).
 
 A field shows `--` while the watch has no value for it yet, for example weather before the first sync with the phone.
 
@@ -272,6 +272,7 @@ Limits worth knowing:
 - Venu 2 and 3, vívoactive 5, Forerunner 255, the Instinct AMOLED watches, Approach S50, Descent G2 and D2 Air X10 have no scalable Roboto Condensed: Doba draws with its own bitmap copy of it. There the rows along the arcs are straight (not on Venu 3), and the time is drawn in Roboto Condensed unless the watch has the typeface you picked (on Venu 3, Noto Sans and Pridi).
 - A rectangular screen (Venu Sq 2, Venu X1) shows the round face in its middle.
 - Watches with 96 KB of watch face memory (fēnix 5 and 6S, Forerunner 245, 645, 745, 935 and 945, MARQ (Gen 1), vívoactive 3, Venu Sq, D2 Charlie and Delta, Descent Mk1 and Mk2 S) have no settings menu on the watch: set Doba up in the Connect IQ app, so install it from the store there. A copy installed by cable keeps the default settings.
+- On the watches with 96 KB, and on the Enduro, fēnix 6 and 6 Pro (112 KB), the larger field size works in the Three rows layout only: beside charts there is no memory for it, and the fields stay at the normal size.
 - Where the watch keeps no Body Battery or stress history (fēnix 5, Forerunner 645 and 935, vívoactive 3, D2 and others of their time), those fields show pressure and temperature instead, their charts are skipped, and where no sun times can be had the top row shows the moon.
 - Watches older than Connect IQ 4.2 (fēnix 6, vívoactive 4, Venu, Enduro, Descent Mk2 and others of that time) have no widgets to open from a watch face: press and hold does nothing, weekly running and cycling distance show --, and sunrise and sunset come from the place of the weather forecast (the D2 Air, Venu Mercedes-Benz and Approach S62 cannot work them out). The Approach S62 also has no weather, floors or most sensor histories. Venu, vívoactive 4, D2 Air, Venu Sq Music and the Marvel and Star Wars editions do not tell the days of battery left, so the face shows the percentage alone.
 - Instinct 3 Solar and Instinct E are not supported: a watch face there gets 64 KB of memory, and Doba needs about 80 KB.

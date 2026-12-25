@@ -21,6 +21,7 @@
     <property id="slot7" type="number">6</property>
     <property id="slot8" type="number">7</property>
     <property id="slot9" type="number">9</property>
+    <property id="fieldSize" type="number">0</property>
     <property id="showUnits" type="boolean">true</property>
     <property id="stateColor" type="boolean">false</property>
     <property id="tzOffset" type="number">12</property>

@@ -40,7 +40,8 @@ class DobaView extends WatchUi.WatchFace {
     const X_COL = 0.283;       // side columns of the data rows, offset from center
     const Y_SUN = 0.135;       // sunrise / sunset row
     const CLEAR = 0.024;       // least distance kept from the arcs
-    const SIZE_VALUE = 0.08;   // font heights
+    const SIZE_LARGE = 0.094;  // font heights
+    const SIZE_VALUE = 0.08;
     const SIZE_COMPACT = 0.068;
     const SIZE_TEXT = 0.062;
     const SIZE_TINY = 0.052;
@@ -119,6 +120,7 @@ class DobaView extends WatchUi.WatchFace {
     var mChartLabels = 0;      // 0 min and max, 1 current value, 2 none
     var mRotate = 0;           // seconds between automatic chart changes, 0 = off
     var mSlots = [0, 1, 2, 4, 3, 5, 6, 7, 9];
+    var mFieldSize = 0;        // data fields: 0 the layout's own size, 1 a step smaller, 2 the largest
     var mShowUnits = true;
     var mStateColor = false;   // values take the colour of their state (heart rate zone, stress level, ...)
 
@@ -139,10 +141,10 @@ class DobaView extends WatchUi.WatchFace {
     var mRowY = [0.60, 0.69];
     var mY0 = 0;               // top of the round face on a screen taller than it is wide, px
     var mOy = 0;               // mY0, plus the burn-in nudge while always-on draws the rows
-    var mIconR = 0.03;         // icon half-size in the data rows
+    var mTier = 1;             // size tier the data rows start from (see rowTier)
     var mTimeH = 100;
     var mFontTime = Graphics.FONT_NUMBER_THAI_HOT;
-    var mFontValue = Graphics.FONT_SMALL;      // data rows of this layout
+    var mFontValue = null;                     // large value size, loaded only for the rows that start from it
     var mFontValueS = Graphics.FONT_SMALL;     // standard value size
     var mFontValueC = Graphics.FONT_TINY;      // compact value size, the last resort of a tight row
     var mFontText = Graphics.FONT_XTINY;
@@ -255,6 +257,7 @@ class DobaView extends WatchUi.WatchFace {
                 mSlots[i] = Fields.SENSOR_TEMP;
             }
         }
+        mFieldSize = Config.get(Opt.FIELD_SIZE);
         mShowUnits = Config.get(Opt.SHOW_UNITS) == 1;
         mStateColor = Config.get(Opt.STATE_COLOR) == 1;
         mD.zone2 = Config.get(Opt.TZ_OFFSET) - 12;
@@ -286,16 +289,14 @@ class DobaView extends WatchUi.WatchFace {
         mRowY = [0.60, 0.69];
         mYChart = 0.74;
         mYDevice = 0.885;
-        mIconR = 0.03;
-        var valueSize = SIZE_VALUE;
+        mTier = 1;
         var timeSize = 0.39;
         if (mPreset == 1) {
             // Large fields: no chart, bigger rows.
             mChartCount = 0;
             mRowY = [0.595, 0.70];
             mYDevice = 0.815;
-            mIconR = 0.035;
-            valueSize = 0.094;
+            mTier = 0;
         } else if (mPreset == 2) {
             // Minimal: date, bigger time, one row.
             mShowSun = false;
@@ -304,8 +305,7 @@ class DobaView extends WatchUi.WatchFace {
             mYTime = 0.43;
             mRowY = [0.655];
             mYDevice = 0.80;
-            mIconR = 0.035;
-            valueSize = 0.094;
+            mTier = 0;
             timeSize = 0.43;
         } else if (mPreset == 3) {
             // Two charts: one row, then two charts side by side, each under its own heading.
@@ -354,9 +354,23 @@ class DobaView extends WatchUi.WatchFace {
             mPairX = 0.152;    // together, they keep 18 px from it even with thick arcs
         }
 
+        // The size picked for the fields: a step down from the layout's own, or the largest. Not the
+        // largest in three rows and two charts, where under 6 px (at 416) would stay between the rows,
+        // and not beside charts on a watch with 96 or 112 KB: with 24 hours of history a third font
+        // stopped the face (FR945, Enduro).
+        if (mFieldSize == 1) {
+            mTier++;
+        } else if (mFieldSize == 2 && mPreset != 8
+                && (mChartCount == 0 || System.getSystemStats().totalMemory > 120000)) {
+            mTier = 0;
+            if (mPreset == 5) {
+                mRowY = [0.57, 0.65, 0.73];   // higher, where the last row is wide enough for them
+            }
+        }
+
         // A column of four status icons is 0.235 of the screen tall: where the first row of
         // fields comes closer to the time than that allows, three are shown.
-        mMaxStatus = mYTime + 0.118 <= mRowY[0] - mIconR - 0.012 ? 4 : 3;
+        mMaxStatus = mYTime + 0.118 <= mRowY[0] - tierIcon(mTier) / mS - 0.012 ? 4 : 3;
 
         // Thicker arcs take room from the rows next to them: those move in by as much.
         if (mArcPen > ARC_PEN) {
@@ -372,8 +386,9 @@ class DobaView extends WatchUi.WatchFace {
         mBitmap = bitmap;
         mFontValueS = dataFont(bitmap, "RobotoCondensedBold", mS * SIZE_VALUE, BitmapFonts.value(), Graphics.FONT_SMALL);
         mFontValueC = dataFont(bitmap, "RobotoCondensedBold", mS * SIZE_COMPACT, BitmapFonts.compact(), Graphics.FONT_TINY);
-        mFontValue = valueSize == SIZE_VALUE ? mFontValueS
-            : dataFont(bitmap, "RobotoCondensedBold", mS * valueSize, BitmapFonts.large(), Graphics.FONT_SMALL);
+        if (mTier == 0) {
+            mFontValue = dataFont(bitmap, "RobotoCondensedBold", mS * SIZE_LARGE, BitmapFonts.large(), Graphics.FONT_SMALL);
+        }
         mFontText = dataFont(bitmap, "RobotoCondensedRegular", mS * SIZE_TEXT, BitmapFonts.text(), Graphics.FONT_XTINY);
         mFontTiny = dataFont(bitmap, "RobotoCondensedRegular", mS * SIZE_TINY, BitmapFonts.tiny(), Graphics.FONT_XTINY);
         // Text along an arc takes only a scalable font (Venu 3 has Roboto, not the condensed one):
@@ -416,7 +431,7 @@ class DobaView extends WatchUi.WatchFace {
         mTimeH = mS * timeSize * mTimeScale * mTimeGrow;
         // Its digits keep their distance from the first row of fields: the dense layouts have
         // no room for a larger time, or for the tallest typefaces at full size.
-        var room = mS * (mRowY[0] - valueSize * 0.36 - 0.018 - mYTime);
+        var room = mS * (mRowY[0] - [SIZE_LARGE, SIZE_VALUE, SIZE_COMPACT][mTier] * 0.36 - 0.018 - mYTime);
         if (mTimeH * mTimeHalf > room) {
             mTimeH = room / mTimeHalf;
         }
@@ -875,10 +890,10 @@ class DobaView extends WatchUi.WatchFace {
         return vals;
     }
 
-    // Size tier a row needs: 0 = the layout's own size, 1 = standard, 2 = compact,
-    // 3 = compact without units. The first at which the row fits.
+    // Size tier a row needs: 0 = large, 1 = standard, 2 = compact, 3 = compact without units.
+    // The first at which the row fits, from the layout's own (mTier) on.
     function rowTier(dc, row, vals) {
-        for (var tier = 0; tier < 3; tier++) {
+        for (var tier = mTier; tier < 3; tier++) {
             if (rowFit(dc, row, vals, tier)[1]) {
                 return tier;
             }
@@ -918,7 +933,8 @@ class DobaView extends WatchUi.WatchFace {
     }
 
     function tierIcon(tier) {
-        return mS * (tier == 0 ? mIconR : (tier == 1 ? 0.03 : 0.026));
+        // three rows, and the layouts denser than that, have no room for the larger icons
+        return mS * (tier == 0 && mPreset < 5 ? 0.035 : (tier < 2 ? 0.03 : 0.026));
     }
 
     // One row of three slots at a size tier. dim = icons in grey (the plain always-on frame);
@@ -953,20 +969,24 @@ class DobaView extends WatchUi.WatchFace {
     // as one group centered on the top (or bottom) of the screen. Text follows the circle;
     // icons stay upright.
 
+    (:menu)
     function curvedRadius() {
         var extra = mArcPen > ARC_PEN ? mArcPen - ARC_PEN : 0;   // thicker arcs push the row in
         return mS * (R_CURVE - extra);
     }
 
     // The arc length a curved row may take, px.
+    (:menu)
     function curvedRoom() {
         return 2 * Math.toRadians(CURVE_MAX) * curvedRadius();
     }
 
+    (:menu)
     function curvedIcon() {
         return mS * 0.022;
     }
 
+    (:menu)
     function curvedWidth(dc, parts) {
         var r = curvedIcon();
         var total = 0;
@@ -981,6 +1001,7 @@ class DobaView extends WatchUi.WatchFace {
     }
 
     // top = along the top arc (text reads clockwise), else along the bottom arc.
+    (:menu)
     function drawCurved(dc, parts, top) {
         var radius = curvedRadius();
         var r = curvedIcon();
@@ -1012,6 +1033,47 @@ class DobaView extends WatchUi.WatchFace {
             dc.setColor(p[3], T);
             dc.drawRadialText(mCx, cy, mFontArc, p[2], Graphics.TEXT_JUSTIFY_LEFT, angle, base, dir);
             angle += sign * dc.getTextWidthInPixels(p[2], mFontArc) * perPx;
+        }
+    }
+
+    // Draws a curved row: one of the two methods below, by name, since the 96 KB builds leave out all of
+    // this (:menu). They have no scalable font to bend, so mCurved is never on there.
+    function curved(row, dc, what, gap) {
+        method(row).invoke(dc, what, gap);
+    }
+
+    // The top row: what = [a, b] of drawSunRow.
+    (:menu)
+    function curvedSunRow(dc, what, gap) {
+        var a = what[0];
+        var b = what[1];
+        var parts = [] as Array;
+        parts.add([a[0], a[1], a[2], C_TEXT, 0]);
+        if (b != null) {
+            parts.add([b[0], b[1], b[2], b[0] != null ? C_TEXT : C_DIM, gap]);
+        }
+        drawCurved(dc, parts, true);
+    }
+
+    // The device row: what = [battery colour, percent, days or null, notifications or null].
+    // The days left go first when it gets too long.
+    (:menu)
+    function curvedDeviceRow(dc, what, gap) {
+        var withDays = what[2] != null;
+        for (var pass = 0; pass < 2; pass++) {
+            var parts = [] as Array;
+            parts.add([Icons.BATTERY, what[0], what[1], WHITE, 0]);
+            if (withDays) {
+                parts.add([null, 0, what[2], C_DIM, gap]);
+            }
+            if (what[3] != null) {
+                parts.add([Icons.BUBBLE, C_BLUE, what[3], WHITE, gap * 2.5]);
+            }
+            if (!withDays || curvedWidth(dc, parts) <= curvedRoom()) {
+                drawCurved(dc, parts, false);
+                return;
+            }
+            withDays = false;
         }
     }
 
@@ -1200,12 +1262,7 @@ class DobaView extends WatchUi.WatchFace {
             b = [Icons.SUNSET, C_SUN, Fields.clock(d.sunset, d.is24)];
         }
         if (mCurved) {
-            var parts = [] as Array;
-            parts.add([a[0], a[1], a[2], C_TEXT, 0]);
-            if (b != null) {
-                parts.add([b[0], b[1], b[2], b[0] != null ? C_TEXT : C_DIM, gap]);
-            }
-            drawCurved(dc, parts, true);
+            curved(:curvedSunRow, dc, [a, b], gap);
             return;
         }
         var aW = itemWidth(dc, r, a[2], mFontTiny, null);
@@ -1373,23 +1430,7 @@ class DobaView extends WatchUi.WatchFace {
         var battery = d.charging ? C_BLUE : batteryColor(d.battery);
 
         if (mCurved) {
-            // the same parts along the bottom arc; the days left go first when it gets too long
-            var withDays = daysStr != null;
-            for (var pass = 0; pass < 2; pass++) {
-                var parts = [] as Array;
-                parts.add([Icons.BATTERY, battery, pctStr, WHITE, 0]);
-                if (withDays) {
-                    parts.add([null, 0, daysStr, C_DIM, gap]);
-                }
-                if (countStr != null) {
-                    parts.add([Icons.BUBBLE, C_BLUE, countStr, WHITE, gap * 2.5]);
-                }
-                if (!withDays || curvedWidth(dc, parts) <= curvedRoom()) {
-                    drawCurved(dc, parts, false);
-                    return;
-                }
-                withDays = false;
-            }
+            curved(:curvedDeviceRow, dc, [battery, pctStr, daysStr, countStr], gap);
             return;
         }
 

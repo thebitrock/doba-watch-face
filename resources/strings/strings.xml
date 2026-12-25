@@ -164,7 +164,7 @@
     <string id="G_slots">Data fields</string>
     <string id="D_slots" scope="settings">What each field shows. Fields are numbered left to right, row by row; a layout uses the first 3, 6 or 9 of them.</string>
     <string id="T_slot1">Field 1: row 1, left</string>
-    <string id="P_slot1" scope="settings">The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.</string>
+    <string id="P_slot1" scope="settings">The metric this field shows. Fields 4–6 need a layout with two or three rows, fields 7–9 one with three: «Three rows», «Three rows and a chart» or «Three rows and two charts».</string>
     <string id="T_slot2">Field 2: row 1, centre</string>
     <string id="T_slot3">Field 3: row 1, right</string>
     <string id="T_slot4">Field 4: row 2, left</string>
@@ -173,6 +173,8 @@
     <string id="T_slot7">Field 7: row 3, left</string>
     <string id="T_slot8">Field 8: row 3, centre</string>
     <string id="T_slot9">Field 9: row 3, right</string>
+    <string id="T_fieldSize">Field size</string>
+    <string id="P_fieldSize" scope="settings">The size of the numbers in all fields. «Larger» changes nothing in «Large fields» and «Minimal» (the largest size already), in «Three rows and two charts» (no room), and beside charts on watches with little memory. A value too long for its row, such as 12480 steps in «Full», brings all rows back to a smaller size.</string>
     <string id="T_showUnits">Show units (km, min, %)</string>
     <string id="T_stateColor">Colour values by state</string>
     <string id="T_tzOffset">Second time zone: offset from UTC</string>
@@ -184,7 +186,7 @@
     <string id="V_topArc_0">Daylight</string>
     <string id="V_topArc_8">Time to move</string>
     <string id="T_bottomArc">Bottom arc shows</string>
-    <string id="P_bottomArc" scope="settings">Progress to a daily or weekly goal, or a level. A full arc means: the top of heart rate zone 5, 96 hours of recovery, a 100 % chance of rain, 100 % humidity, UV index 11.</string>
+    <string id="P_bottomArc" scope="settings">Progress to a daily or weekly goal, or a level. A full arc means: the daily goal of floors, a full move bar, the top of heart rate zone 5, 96 hours of recovery, a 100 % chance of rain, 100 % humidity, UV index 11.</string>
     <string id="T_arcStyle">Arc style</string>
     <string id="P_arcStyle" scope="settings">Solid lines or twelve segments.</string>
     <string id="V_arcStyle_0">Solid</string>

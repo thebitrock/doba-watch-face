@@ -3,6 +3,9 @@
 ## 1.8.0
 
 - More to show on the arcs: heart rate, recovery, chance of rain, humidity and UV index on both, and floors and time to move on the top one too. A full arc is the top of heart rate zone 5, 96 hours of recovery, 100 % for rain and humidity, UV index 11. Your arcs stay as they are until you choose another measure.
+- New setting "Field size" in the group "Data fields": the numbers of the fields a step smaller in every layout, or larger in Full, Two charts, Big chart, Three rows, Three rows and a chart, and Two rows and two charts. Large fields and Minimal have the largest size already, and Three rows and two charts has no room for it. On the watches with 96 KB of memory, and on the Enduro, fēnix 6 and 6 Pro, Larger works in Three rows only. Long values still bring the rows back to a smaller size: with the default fields in Full, 8421 steps are drawn large, 12480 are not. Your face stays as it is until you change the setting.
+- The hint of the data fields names every layout that shows fields 7 to 9.
+- On the watches with a 240 px screen the digits of long rows no longer touch, and the last digit of a value is no longer cut at its right edge. They take a little more room for it: in Three rows, long values in the bottom row can now leave all three rows without their units. The default fields keep theirs.
 
 ## 1.7.0 (2026-12-13)
 

@@ -252,7 +252,7 @@ Values: any of the [data fields](#data-fields); default **Altitude**
 
 #### Field size
 
-The size of the numbers and icons in all fields. «Larger» changes nothing in «Large fields» and «Minimal», which have the largest size already, and in «Three rows and two charts», which has no room for it. When a value is too long for its row, all rows are drawn smaller.
+The size of the numbers in all fields. «Larger» changes nothing in «Large fields» and «Minimal», which have the largest size already, and in «Three rows and two charts», which has no room for it. On watches with 96 or 112 KB of memory for a face (Forerunner 945, fēnix 5, Enduro and others) it works in «Three rows» only. A value too long for its row brings all rows back to a smaller size: with the default fields in «Full», 8421 steps are drawn large, 12480 are not.
 
 Values: Smaller · **Normal** · Larger
 
@@ -296,7 +296,7 @@ Values: **Daylight** · Battery · Body Battery · Stress · Heart rate · Recov
 
 #### Bottom arc shows
 
-Progress to a daily or weekly goal, or a level. A full arc means: the top of heart rate zone 5, 96 hours of recovery, a 100 % chance of rain, 100 % humidity, UV index 11.
+Progress to a daily or weekly goal, or a level. A full arc means: the daily goal of floors, a full move bar, the top of heart rate zone 5, 96 hours of recovery, a 100 % chance of rain, 100 % humidity, UV index 11.
 
 Values: **Steps** · Floors · Intensity minutes · Time to move · Battery · Body Battery · Stress · Heart rate · Recovery · Chance of rain · Humidity · UV index · None
 

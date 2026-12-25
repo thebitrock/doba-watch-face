@@ -8,7 +8,7 @@ Doba is a data-dense, deeply configurable watch face for Garmin watches with an 
 
 *Doba* (доба) is Ukrainian for a full day and night, which is what the top arc draws.
 
-- **51 settings** in nine groups, in English, Russian and Ukrainian
+- **52 settings** in nine groups, in English, Russian and Ukrainian
 - **9 layouts**, from a single row under a big time to nine fields with two charts
 - **33 data fields** and **13 chart metrics**, with three favourite charts you switch by press-and-hold
 - **5 always-on modes**, a red **night mode**, a battery saver and presets
@@ -173,7 +173,7 @@ Each slot shows one of these, with its own icon:
 </tr>
 </table>
 
-Two switches apply to all slots: **Show units** hides the small unit labels, and **Colour values by state** paints a value in the colour of its heart rate zone, stress level, Body Battery level, SpO2 range or battery level. Units follow the watch's own settings (metric or statute).
+**Field size** draws the numbers in all slots smaller, or larger where the layout has room. Two switches apply to all slots too: **Show units** hides the small unit labels, and **Colour values by state** paints a value in the colour of its heart rate zone, stress level, Body Battery level, SpO2 range or battery level. Units follow the watch's own settings (metric or statute).
 
 A field shows `--` while the watch has no value for it yet, for example weather before the first sync with the phone.
 

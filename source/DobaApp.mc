@@ -44,6 +44,7 @@ class DobaDelegate extends WatchUi.WatchFaceDelegate {
         mView = view;
     }
 
+    (:menu)
     function onPress(clickEvent) {
         var xy = clickEvent.getCoordinates();
         return mView.handlePress(xy[0], xy[1]);

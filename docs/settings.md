@@ -198,57 +198,63 @@ What each field shows. Fields are numbered left to right, row by row; a layout u
 
 #### Field 1: row 1, left
 
-The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+The metric this field shows. Fields 4–6 need a layout with two or three rows, fields 7–9 one with three: «Three rows», «Three rows and a chart» or «Three rows and two charts».
 
 Values: any of the [data fields](#data-fields); default **Heart rate**
 
 #### Field 2: row 1, centre
 
-The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+The metric this field shows. Fields 4–6 need a layout with two or three rows, fields 7–9 one with three: «Three rows», «Three rows and a chart» or «Three rows and two charts».
 
 Values: any of the [data fields](#data-fields); default **Body Battery**
 
 #### Field 3: row 1, right
 
-The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+The metric this field shows. Fields 4–6 need a layout with two or three rows, fields 7–9 one with three: «Three rows», «Three rows and a chart» or «Three rows and two charts».
 
 Values: any of the [data fields](#data-fields); default **Stress**
 
 #### Field 4: row 2, left
 
-The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+The metric this field shows. Fields 4–6 need a layout with two or three rows, fields 7–9 one with three: «Three rows», «Three rows and a chart» or «Three rows and two charts».
 
 Values: any of the [data fields](#data-fields); default **Distance**
 
 #### Field 5: row 2, centre
 
-The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+The metric this field shows. Fields 4–6 need a layout with two or three rows, fields 7–9 one with three: «Three rows», «Three rows and a chart» or «Three rows and two charts».
 
 Values: any of the [data fields](#data-fields); default **Steps**
 
 #### Field 6: row 2, right
 
-The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+The metric this field shows. Fields 4–6 need a layout with two or three rows, fields 7–9 one with three: «Three rows», «Three rows and a chart» or «Three rows and two charts».
 
 Values: any of the [data fields](#data-fields); default **Calories**
 
 #### Field 7: row 3, left
 
-The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+The metric this field shows. Fields 4–6 need a layout with two or three rows, fields 7–9 one with three: «Three rows», «Three rows and a chart» or «Three rows and two charts».
 
 Values: any of the [data fields](#data-fields); default **Floors**
 
 #### Field 8: row 3, centre
 
-The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+The metric this field shows. Fields 4–6 need a layout with two or three rows, fields 7–9 one with three: «Three rows», «Three rows and a chart» or «Three rows and two charts».
 
 Values: any of the [data fields](#data-fields); default **Intensity minutes**
 
 #### Field 9: row 3, right
 
-The metric this field shows. Fields 4–6 need a layout with two rows, fields 7–9 the «Three rows» layout.
+The metric this field shows. Fields 4–6 need a layout with two or three rows, fields 7–9 one with three: «Three rows», «Three rows and a chart» or «Three rows and two charts».
 
 Values: any of the [data fields](#data-fields); default **Altitude**
+
+#### Field size
+
+The size of the numbers in all fields. «Larger» changes nothing in «Large fields» and «Minimal» (the largest size already), in «Three rows and two charts» (no room), and beside charts on watches with little memory. A value too long for its row, such as 12480 steps in «Full», brings all rows back to a smaller size.
+
+Values: Smaller · **Normal** · Larger
 
 #### Show units (km, min, %)
 
@@ -284,15 +290,15 @@ The two arcs at the edge of the screen and the rows next to them.
 
 #### Top arc shows
 
-«Daylight» draws the 24-hour day: the bright part is from sunrise to sunset, the dot is now. The other choices fill up as a level.
+«Daylight» draws the 24-hour day: the bright part is from sunrise to sunset, the dot is now. The other choices fill up as a level. A full arc means: the daily goal of floors, a full move bar, the top of heart rate zone 5, 96 hours of recovery, a 100 % chance of rain, 100 % humidity, UV index 11.
 
-Values: **Daylight** · Battery · Body Battery · Stress · Steps · Intensity minutes · None
+Values: **Daylight** · Battery · Body Battery · Stress · Heart rate · Recovery · Steps · Floors · Intensity minutes · Time to move · Chance of rain · Humidity · UV index · None
 
 #### Bottom arc shows
 
-Progress to a daily or weekly goal, or a level.
+Progress to a daily or weekly goal, or a level. A full arc means: the daily goal of floors, a full move bar, the top of heart rate zone 5, 96 hours of recovery, a 100 % chance of rain, 100 % humidity, UV index 11.
 
-Values: **Steps** · Floors · Intensity minutes · Battery · Body Battery · Stress · Time to move · None
+Values: **Steps** · Floors · Intensity minutes · Time to move · Battery · Body Battery · Stress · Heart rate · Recovery · Chance of rain · Humidity · UV index · None
 
 #### Arc style
 

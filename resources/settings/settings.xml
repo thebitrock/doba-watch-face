@@ -441,6 +441,13 @@
             <listEntry value="32">@Strings.L_fields_32</listEntry>
         </settingConfig>
     </setting>
+    <setting propertyKey="@Properties.fieldSize" title="@Strings.T_fieldSize" prompt="@Strings.P_fieldSize">
+        <settingConfig type="list">
+            <listEntry value="1">@Strings.V_timeSize_1</listEntry>
+            <listEntry value="0">@Strings.V_timeSize_0</listEntry>
+            <listEntry value="2">@Strings.V_timeSize_2</listEntry>
+        </settingConfig>
+    </setting>
     <setting propertyKey="@Properties.showUnits" title="@Strings.T_showUnits">
         <settingConfig type="boolean" />
     </setting>
@@ -484,8 +491,15 @@
             <listEntry value="1">@Strings.L_fields_13</listEntry>
             <listEntry value="2">@Strings.L_fields_1</listEntry>
             <listEntry value="4">@Strings.L_fields_2</listEntry>
+            <listEntry value="9">@Strings.L_fields_0</listEntry>
+            <listEntry value="10">@Strings.L_fields_8</listEntry>
             <listEntry value="5">@Strings.L_fields_3</listEntry>
+            <listEntry value="7">@Strings.L_fields_6</listEntry>
             <listEntry value="6">@Strings.L_fields_7</listEntry>
+            <listEntry value="8">@Strings.V_topArc_8</listEntry>
+            <listEntry value="11">@Strings.L_fields_11</listEntry>
+            <listEntry value="12">@Strings.L_fields_23</listEntry>
+            <listEntry value="13">@Strings.L_fields_24</listEntry>
             <listEntry value="3">@Strings.L_charts_13</listEntry>
         </settingConfig>
     </setting>
@@ -494,10 +508,15 @@
             <listEntry value="0">@Strings.L_fields_3</listEntry>
             <listEntry value="1">@Strings.L_fields_6</listEntry>
             <listEntry value="2">@Strings.L_fields_7</listEntry>
+            <listEntry value="7">@Strings.V_topArc_8</listEntry>
             <listEntry value="3">@Strings.L_fields_13</listEntry>
             <listEntry value="5">@Strings.L_fields_1</listEntry>
             <listEntry value="6">@Strings.L_fields_2</listEntry>
-            <listEntry value="7">@Strings.V_bottomArc_7</listEntry>
+            <listEntry value="8">@Strings.L_fields_0</listEntry>
+            <listEntry value="9">@Strings.L_fields_8</listEntry>
+            <listEntry value="10">@Strings.L_fields_11</listEntry>
+            <listEntry value="11">@Strings.L_fields_23</listEntry>
+            <listEntry value="12">@Strings.L_fields_24</listEntry>
             <listEntry value="4">@Strings.L_charts_13</listEntry>
         </settingConfig>
     </setting>
@@ -641,7 +660,7 @@
     <setting propertyKey="@Properties.stAlarm" title="@Strings.T_stAlarm">
         <settingConfig type="boolean" />
     </setting>
-    <setting propertyKey="@Properties.stMove" title="@Strings.V_bottomArc_7">
+    <setting propertyKey="@Properties.stMove" title="@Strings.V_topArc_8">
         <settingConfig type="boolean" />
     </setting>
     <setting propertyKey="@Properties.stCharging" title="@Strings.T_stCharging">

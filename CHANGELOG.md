@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.1
+
+- The battery row keeps its full distance from the bottom arc on ordinary days too ("78% 9d" and 3 notifications). Where it runs straight it goes up by one pixel at its widest, on screens from 320 px; it stood up to 0.6 px too near.
+- On watches without antialiasing (Approach S62, fēnix 5, Forerunner 645 and 935, vívoactive 3 and others) the staircase icon is no longer a pixel taller than elsewhere: in Three rows with thick arcs it came too near the end of the bottom arc on the Approach S62 and the fēnix 5S.
+- Venu Sq and Venu Sq Music: the always-on face moves by up to 5 px against burn-in instead of 6, which was much for their 240 px.
+
 ## 1.8.0 (2026-12-25)
 
 - More to show on the arcs: heart rate, recovery, chance of rain, humidity and UV index on both, and floors and time to move on the top one too. A full arc is the top of heart rate zone 5, 96 hours of recovery, 100 % for rain and humidity, UV index 11. Your arcs stay as they are until you choose another measure.

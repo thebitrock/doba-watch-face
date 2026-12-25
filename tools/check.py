@@ -403,12 +403,20 @@ def ensure_simulator(lang='eng'):
             f.write('\n'.join([l for l in lines if not l.startswith('Language=')] + [want]) + '\n')
     if simulator_runs():
         return
-    # openbox: without a window manager the simulator's menus and dialogs do not paint
-    subprocess.Popen(BOX + ['bash', '-c',
-                            'Xvfb :99 -screen 0 1500x1400x24 -nolisten tcp & sleep 1; DISPLAY=:99 openbox & '
-                            f"env -u WAYLAND_DISPLAY DISPLAY=:99 GDK_BACKEND=x11 '{SDK}/bin/simulator'"],
-                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
-    time.sleep(8)
+    for _ in range(3):
+        # openbox: without a window manager the simulator's menus and dialogs do not paint
+        subprocess.Popen(BOX + ['bash', '-c',
+                                'Xvfb :99 -screen 0 1500x1400x24 -nolisten tcp & sleep 1; DISPLAY=:99 openbox & '
+                                f"env -u WAYLAND_DISPLAY DISPLAY=:99 GDK_BACKEND=x11 '{SDK}/bin/simulator'"],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        time.sleep(8)
+        for _ in range(40):
+            if re.search(r':04D2 \S+ 0A ', open('/proc/net/tcp').read()):
+                return                         # it listens on port 1234, where monkeydo looks for it
+            time.sleep(0.5)
+        # once in a while it does not come up, and the run would wait two minutes for the app
+        print('the simulator did not come up: once more', flush=True)
+        stop_simulator()
 
 
 HOLD = 600          # ms a case stays on screen after the app reported it
@@ -645,14 +653,10 @@ def start_test(dev, out_dir, settings):
         stop_simulator()
         ensure_simulator()
         log_path = os.path.join(out_dir, f'start-{k}-{dev}.log')
-        for _ in range(5):                     # under load the simulator listens later than it runs
-            with open(log_path, 'w') as log:
-                subprocess.Popen([f'{SDK}/bin/monkeydo', prg, device_id(dev)], stdout=log,
-                                 stderr=subprocess.STDOUT, start_new_session=True)
-            time.sleep(6)
-            if 'Unable to connect' not in open(log_path).read():
-                break
-        time.sleep(16)                         # a chart is read in a later frame than the first
+        with open(log_path, 'w') as log:
+            subprocess.Popen([f'{SDK}/bin/monkeydo', prg, device_id(dev)], stdout=log,
+                             stderr=subprocess.STDOUT, start_new_session=True)
+        time.sleep(22)                         # a chart is read in a later frame than the first
         park_window()
         xwd = os.path.join(TMP, 'start.xwd')
         toolbox(f"DISPLAY=:99 xwd -root -silent -out '{xwd}'")

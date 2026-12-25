@@ -253,7 +253,7 @@ CASES = [
     # Epix --compare would count its changes.
     {'name': 'charts-sensors', 'config': {'layout': 3, 'chart': 4, 'chart2': 5}, 'live': True, 'devices': []},
     {'name': 'charts-daily', 'config': {'layout': 3, 'chart': 6, 'chart2': 8}, 'live': True, 'devices': []},
-    # the large font beside two charts of history: the most the 96 KB watches have to hold
+    # the large font beside two charts of history (the 96 and 112 KB watches keep the normal size there)
     {'name': 'charts-larger', 'config': {'layout': 3, 'fieldSize': 2, 'chart': 0, 'chart2': 1}, 'live': True,
      'devices': []},
     # A MIP watch in low power: the whole face, but no seconds. (On AMOLED this is the always-on

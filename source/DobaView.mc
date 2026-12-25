@@ -354,11 +354,14 @@ class DobaView extends WatchUi.WatchFace {
             mPairX = 0.152;    // together, they keep 18 px from it even with thick arcs
         }
 
-        // The size picked for the fields: a step down from the layout's own, or the largest. The rows of
-        // three rows and two charts are too close together for that: under 6 px (at 416) would stay between them.
+        // The size picked for the fields: a step down from the layout's own, or the largest. Not the
+        // largest in three rows and two charts, where under 6 px (at 416) would stay between the rows,
+        // and not beside charts on a watch with 96 or 112 KB: with 24 hours of history a third font
+        // stopped the face (FR945, Enduro).
         if (mFieldSize == 1) {
             mTier++;
-        } else if (mFieldSize == 2 && mPreset != 8) {
+        } else if (mFieldSize == 2 && mPreset != 8
+                && (mChartCount == 0 || System.getSystemStats().totalMemory > 120000)) {
             mTier = 0;
             if (mPreset == 5) {
                 mRowY = [0.57, 0.65, 0.73];   // higher, where the last row is wide enough for them

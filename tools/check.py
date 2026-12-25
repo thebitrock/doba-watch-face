@@ -8,11 +8,11 @@ usage: tools/check.py OUT_DIR [--devices 47,42,51] [--only NAME[,NAME*]] [--comp
 --devices takes the Epix sizes (42, 47, 51), the classes in CLASSES (one watch per kind of
 screen and set of typefaces, e.g. mip260) or any device id of the SDK that the manifest lists.
 
-The cases are built into one test app per watch size and language, several on the 96 KB watches
-(monkey.demo.jungle, fixed data, see source/Demo.mc), which walks through them by itself while this script grabs each
-frame; the pictures are measured in parallel. Two runs of the same code give identical
-pictures; --compare DIR counts differing pixels against an earlier run. --where adds the
-picture coordinates of the point that is closest to an arc.
+The cases are built into one test app per watch size and language, several on the watches with
+96 or 112 KB (monkey.demo.jungle, fixed data, see source/Demo.mc), which walks through them by
+itself while this script grabs each frame; the pictures are measured in parallel. Two runs of
+the same code give identical pictures; --compare DIR counts differing pixels against an earlier
+run. --where adds the picture coordinates of the point that is closest to an arc.
 The simulator runs inside the 'garmin' toolbox on a hidden display; stop it with:
     pkill -x simulator; pkill -x openbox; pkill -x Xvfb
 """
@@ -346,10 +346,10 @@ def runs_on(case, dev, only, mip):
 
 def parts(batch, dev):
     """The cases of one test app. It keeps a table of them in the memory of the watch, about 35 bytes
-    each, which the watch build has not: on the 96 KB watches a hundred cases took the room of the
-    face itself, so there they go into apps of a few."""
+    each, which the watch build has not: on the watches with 96 and 112 KB a hundred cases took the
+    room of the face itself, so there they go into apps of a few."""
     limit = next(a['memoryLimit'] for a in device_file(dev, 'compiler.json')['appTypes'] if a['type'] == 'watchFace')
-    size = 32 if limit <= 96 * 1024 else len(batch) or 1
+    size = 32 if limit <= 112 * 1024 else len(batch) or 1
     return [batch[i:i + size] for i in range(0, len(batch), size)]
 
 

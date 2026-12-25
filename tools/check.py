@@ -411,8 +411,10 @@ def ensure_simulator(lang='eng'):
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
         time.sleep(8)
         for _ in range(40):
-            if re.search(r':04D2 \S+ 0A ', open('/proc/net/tcp').read()):
-                return                         # it listens on port 1234, where monkeydo looks for it
+            # it listens, where monkeydo looks for it: on port 1234, or on one of the next while the
+            # connection to the simulator before it still holds that (for a minute after a restart)
+            if re.search(r':04D[2-9A-F] \S+ 0A ', open('/proc/net/tcp').read()):
+                return
             time.sleep(0.5)
         # once in a while it does not come up, and the run would wait two minutes for the app
         print('the simulator did not come up: once more', flush=True)

@@ -3,7 +3,8 @@
 sizes, and measures every frame: how close content comes to the arcs and to the screen edge,
 the luminance of always-on frames, and the memory in use.
 
-usage: tools/check.py OUT_DIR [--devices 47,42,51] [--only NAME[,NAME*]] [--compare DIR] [--where]
+usage: tools/check.py OUT_DIR [--devices 47,42,51] [--only NAME[,NAME*]] [--compare DIR] [--where] [--jobs N]
+       tools/check.py OUT_DIR [--devices 47,42,51] --start KEY=VALUE[,KEY=VALUE] [--jobs N]
 
 --devices takes the Epix sizes (42, 47, 51), the classes in CLASSES (one watch per kind of
 screen and set of typefaces, e.g. mip260) or any device id of the SDK that the manifest lists.
@@ -13,17 +14,27 @@ The cases are built into one test app per watch size and language, several on th
 itself while this script grabs each frame; the pictures are measured in parallel. Two runs of
 the same code give identical pictures; --compare DIR counts differing pixels against an earlier
 run. --where adds the picture coordinates of the point that is closest to an arc.
-The simulator runs inside the 'garmin' toolbox on a hidden display; stop it with:
+
+--jobs N checks up to N watches at a time, each with a simulator of its own that nobody else sees.
+--start runs no cases: it starts the watch build itself (monkey.jungle, live data) with these settings
+(the keys and values of tools/options.json) and says whether the face stops.
+
+The simulator runs inside the 'garmin' toolbox (without the toolbox command: directly) on a hidden
+display. Without --jobs it stays there after the run; stop it with:
     pkill -x simulator; pkill -x openbox; pkill -x Xvfb
 """
 import argparse
 import concurrent.futures
+import fcntl
 import json
 import math
+import multiprocessing
 import os
+import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,6 +42,8 @@ CIQ = os.path.expanduser('~/.Garmin/ConnectIQ')
 SDK = open(os.path.join(CIQ, 'current-sdk.cfg')).read().strip().rstrip('/')
 KEY = os.path.join(CIQ, 'developer_key.der')
 TMP = os.path.join(ROOT, 'build', 'check')          # under $HOME, so the toolbox sees it too
+# the simulator needs libraries of Ubuntu 22.04; in the toolbox already (--jobs) or without one: directly
+BOX = ['toolbox', 'run', '-c', 'garmin'] if shutil.which('toolbox') and not os.path.exists('/run/.toolboxenv') else []
 DEVICES = {'42': 'epix2pro42mm', '47': 'epix2pro47mm', '51': 'epix2pro51mm'}
 ALL = ['47', '42', '51']
 # One watch for each kind of screen and set of typefaces the face supports; the others of a
@@ -360,14 +373,21 @@ def parts(batch, dev):
 
 
 def toolbox(cmd):
-    return subprocess.run(['toolbox', 'run', '-c', 'garmin', 'bash', '-c', cmd],
-                          capture_output=True, text=True)
+    return subprocess.run(BOX + ['bash', '-c', cmd], capture_output=True, text=True)
+
+
+def simulator_runs():
+    return subprocess.run(['pgrep', '-x', 'simulator'], capture_output=True).returncode == 0
 
 
 def stop_simulator():
     for name in ('simulator', 'openbox', 'Xvfb'):
         subprocess.run(['pkill', '-x', name])
     time.sleep(3)
+    for _ in range(60):                        # under load it takes longer, and would pass for a running one
+        if not simulator_runs():
+            break
+        time.sleep(0.5)
 
 
 def ensure_simulator(lang='eng'):
@@ -379,12 +399,12 @@ def ensure_simulator(lang='eng'):
         stop_simulator()
         with open(ini, 'w') as f:
             f.write('\n'.join([l for l in lines if not l.startswith('Language=')] + [want]) + '\n')
-    if subprocess.run(['pgrep', '-x', 'simulator'], capture_output=True).returncode == 0:
+    if simulator_runs():
         return
     # openbox: without a window manager the simulator's menus and dialogs do not paint
-    subprocess.Popen(['toolbox', 'run', '-c', 'garmin', 'bash', '-c',
-                      'Xvfb :99 -screen 0 1500x1400x24 -nolisten tcp & sleep 1; DISPLAY=:99 openbox & '
-                      f"env -u WAYLAND_DISPLAY DISPLAY=:99 GDK_BACKEND=x11 '{SDK}/bin/simulator'"],
+    subprocess.Popen(BOX + ['bash', '-c',
+                            'Xvfb :99 -screen 0 1500x1400x24 -nolisten tcp & sleep 1; DISPLAY=:99 openbox & '
+                            f"env -u WAYLAND_DISPLAY DISPLAY=:99 GDK_BACKEND=x11 '{SDK}/bin/simulator'"],
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
     time.sleep(8)
 
@@ -425,7 +445,7 @@ class Grabber:
 
     def __init__(self):
         self.proc = subprocess.Popen(
-            ['toolbox', 'run', '-c', 'garmin', 'bash', '-c',
+            BOX + ['bash', '-c',
              'export DISPLAY=:99; while read -r f; do xwd -root -silent -out "$f"; echo ok; done'],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
 
@@ -437,6 +457,26 @@ class Grabber:
     def close(self):
         self.proc.stdin.close()
         self.proc.wait(timeout=10)
+
+
+def compile_app(jungle, device, prg, root=ROOT):
+    """Builds a release version; returns the errors, or None. One monkeyc at a time on the whole
+    computer: several in parallel failed now and then with a false "critical error"."""
+    lock = os.open(os.path.dirname(CIQ), os.O_RDONLY)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        build = subprocess.run(['nice', f'{SDK}/bin/monkeyc', '-f', jungle, '-d', device, '-o', prg,
+                                '-y', KEY, '-w', '-r', '-O', '3z'], cwd=root, capture_output=True, text=True)
+    finally:
+        os.close(lock)
+    out = build.stdout + build.stderr
+    if 'BUILD SUCCESSFUL' not in out:
+        return '\n'.join(l for l in out.splitlines() if 'ERROR' in l) or out[-500:]
+
+
+def park_window():
+    toolbox("export DISPLAY=:99; xdotool windowmove $(xdotool search --name 'CIQ Simulator' | tail -1) "
+            "2 40; sleep 0.7")
 
 
 def finish(xwd, png, loc, arc_scale):
@@ -458,11 +498,9 @@ def run_batch(batch, dev, out_dir, pool, retry=True):
     ensure_simulator(batch[0].get('lang', 'eng'))
     write_preset(batch, ids)
     prg = os.path.join(TMP, 'demo.prg')
-    build = subprocess.run([f'{SDK}/bin/monkeyc', '-f', 'monkey.demo.jungle', '-d', device, '-o', prg,
-                            '-y', KEY, '-w', '-r', '-O', '3z'], cwd=ROOT, capture_output=True, text=True)
-    if 'BUILD SUCCESSFUL' not in build.stdout + build.stderr:
-        sys.exit(f'{ids[0]}: build failed\n' + '\n'.join(
-            l for l in (build.stdout + build.stderr).splitlines() if 'ERROR' in l))
+    errors = compile_app('monkey.demo.jungle', device, prg)
+    if errors is not None:
+        sys.exit(f'{ids[0]}: build failed\n{errors}')
 
     subprocess.run(['pkill', '-f', 'monkeydodeux.MonkeyDoDeux'])
     log_path = os.path.join(TMP, 'run.log')
@@ -499,8 +537,7 @@ def run_batch(batch, dev, out_dir, pool, retry=True):
                 break                          # hung, or a crash without details: once more below
             continue
         if k == 0:
-            toolbox("export DISPLAY=:99; xdotool windowmove $(xdotool search --name 'CIQ Simulator' | tail -1) "
-                    "2 40; sleep 0.7")
+            park_window()
         xwd = os.path.join(TMP, f'{ids[k]}.xwd')
         grab.shot(xwd)
         time.sleep(0.1)                        # the app's lines reach the log a moment late
@@ -571,6 +608,155 @@ def measure(png, size, arc_scale=1.0, height=None):
     return min_arc, min_edge, 100 * luma / (math.pi * (radius - 6) ** 2), at
 
 
+def start_settings(text):
+    """layout=3,chart=0 -> {'layout': 3, 'chart': 0}, the keys and values of tools/options.json"""
+    spec = json.load(open(os.path.join(ROOT, 'tools', 'options.json'), encoding='utf-8'))
+    keys = {o['key'] for group in spec['groups'] for o in group['options']}
+    settings = {k: json.loads(v) for k, v in (pair.split('=') for pair in text.split(','))}
+    if settings.keys() - keys:
+        raise argparse.ArgumentTypeError(f"no such setting: {', '.join(settings.keys() - keys)}")
+    return settings
+
+
+def start_test(dev, out_dir, settings):
+    """Starts the watch build twice with these settings, made the defaults in a copy of the checkout, and
+    the simulator's own history. The test app cannot show this: it has other memory to spare, so it
+    hides a face that stops there or stops itself. True when the face stopped or did not start."""
+    copy = os.path.join(TMP, 'start')
+    shutil.rmtree(copy, ignore_errors=True)
+    shutil.copytree(ROOT, copy, ignore=lambda folder, names: [n for n in names if folder == ROOT and n in (
+        '.git', '.claude', 'bin', 'build', 'demo', 'docs', 'store')])
+    path = os.path.join(copy, 'tools', 'options.json')
+    spec = json.load(open(path, encoding='utf-8'))
+    for option in (o for group in spec['groups'] for o in group['options']):
+        option['default'] = settings.get(option['key'], option['default'])
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(spec, f, ensure_ascii=False)
+    subprocess.run([sys.executable, 'tools/gen.py'], cwd=copy, check=True, stdout=subprocess.DEVNULL)
+    prg = os.path.join(TMP, 'start.prg')
+    errors = compile_app('monkey.jungle', device_id(dev), prg, copy)
+    if errors is not None:
+        sys.exit(f'{dev}: build failed\n{errors}')
+
+    failed = False
+    for k in (1, 2):                           # the second one finds what the first one stored
+        stop_simulator()
+        ensure_simulator()
+        log_path = os.path.join(out_dir, f'start-{k}-{dev}.log')
+        for _ in range(5):                     # under load the simulator listens later than it runs
+            with open(log_path, 'w') as log:
+                subprocess.Popen([f'{SDK}/bin/monkeydo', prg, device_id(dev)], stdout=log,
+                                 stderr=subprocess.STDOUT, start_new_session=True)
+            time.sleep(6)
+            if 'Unable to connect' not in open(log_path).read():
+                break
+        time.sleep(16)                         # a chart is read in a later frame than the first
+        park_window()
+        xwd = os.path.join(TMP, 'start.xwd')
+        toolbox(f"DISPLAY=:99 xwd -root -silent -out '{xwd}'")
+        luma = finish(xwd, os.path.join(out_dir, f'start-{k}-{dev}.png'),
+                      device_file(dev, 'simulator.json')['display']['location'], 1.0)[2]
+        text = ' '.join(open(log_path).read().split())
+        if 'Error' in text or 'app crash' in text:
+            result = 'STOPPED ' + text[:200]
+        elif 'Unable to connect' in text or luma < 0.5:
+            result = 'NOT STARTED: the simulator did not answer, run it again'
+        else:
+            result = 'runs'
+        failed |= result != 'runs'
+        print(f"{f'start-{k}-{dev}':<18} {result}", flush=True)
+    return failed
+
+
+# One watch, as the root of namespaces of its own: network (the simulator's port), processes
+# (stop_simulator() goes by name), /tmp (the display), the simulator's settings, and the two folders of
+# the checkout that run_batch() writes to. Java and ImageMagick are the host's, through /run/host.
+# The end of the standard input ends it all: when the run is stopped, no simulator stays behind.
+JOB = r'''
+set -e
+job=$1; root=$2; ciq=$3; out=$4; old=$5; shift 5
+ip link set lo up
+mkdir -p "$job"/{demo,check,tmp} "$root/demo"
+mount -t tmpfs tmpfs "$job/tmp"
+mkdir "$job"/tmp/{.X11-unix,ciq,ciq-work}
+for d in "$out" "$old"; do             # these two are the caller's, in /tmp as well
+    case $d in /tmp/*) mkdir -p "$job$d"; mount --bind "$d" "$job$d";; esac
+done
+mount --rbind "$job/tmp" /tmp
+mount --bind "$job/demo" "$root/demo"
+mount --bind "$job/check" "$root/build/check"
+mount -t overlay overlay -o "lowerdir=$ciq,upperdir=/tmp/ciq,workdir=/tmp/ciq-work" "$ciq"
+if [ -d "$job/../host" ]; then
+    for d in /proc /tmp /home; do mount --rbind $d /run/host$d; done
+    PATH=$job/../host:$PATH
+fi
+export JAVA_TOOL_OPTIONS="-Duser.home=$HOME"
+exec 3<&0
+python3 "$root/tools/check.py" "$out" --compare "$old" "$@" < /dev/null & check=$!
+{ cat <&3 > /dev/null; kill $check; } &
+wait $check
+'''
+
+
+def busy():
+    """The share of the last ten seconds in which something waited for a processor, in percent."""
+    try:
+        return float(re.search(r'some avg10=([\d.]+)', open('/proc/pressure/cpu').read())[1])
+    except OSError:
+        return 0.0
+
+
+def run_jobs(devices, jobs, out_dir, compare, options):
+    """Checks each watch with a check.py of its own, several at a time; True when one failed."""
+    free = int(re.search(r'MemAvailable: +(\d+)', open('/proc/meminfo').read())[1]) / 1048576
+    fits = max(1, int((free - 3.5) / 0.6))     # GB: a job takes 0.6, the compiler and the others 3.5
+    if fits < min(jobs, len(devices)):
+        print(f'{free:.1f} GB of memory available: {fits} at a time', flush=True)
+    jobs = min(jobs, fits)
+    work = tempfile.mkdtemp(prefix='jobs-', dir=os.path.dirname(TMP))
+    if BOX:
+        os.mkdir(f'{work}/host')
+        for tool in ('java', 'magick'):
+            with open(f'{work}/host/{tool}', 'w') as f:
+                f.write('#!/bin/sh\nexec chroot /run/host /bin/sh -c \'cd "$0" && exec "$@"\' "$PWD" '
+                        f'{shutil.which(tool)} "$@"\n')
+            os.chmod(f.name, 0o755)
+    begin = time.time()
+    waiting, running, bad = list(devices), {}, []
+    try:
+        while waiting or running:
+            # A picture that comes late is taken again, with a build of its own, so too many jobs are
+            # slower than few: one more only while the processors have room.
+            if waiting and len(running) < jobs and (not running or busy() < 25):
+                dev = waiting.pop(0)
+                os.mkdir(f'{work}/{dev}')
+                log = open(f'{work}/{dev}/log', 'w+')
+                running[dev] = log, time.time(), subprocess.Popen(
+                    BOX + ['unshare', '-rnmpf', '--mount-proc', '--kill-child',
+                           'env', '--default-signal=INT,TERM', 'bash', '-c', JOB, 'job',
+                           f'{work}/{dev}', ROOT, CIQ, out_dir, compare, '--devices', dev, *options],
+                    stdin=subprocess.PIPE, stdout=log, stderr=subprocess.STDOUT)
+                time.sleep(6)                  # what it adds has to show first
+            for dev, (log, since, proc) in list(running.items()):
+                if proc.poll() is None:
+                    continue
+                del running[dev]
+                log.seek(0)
+                print(log.read() + f'{dev}: {"FAILED" if proc.returncode else "passed"}, '
+                      f'{time.time() - since:.0f} s, {len(waiting)} waiting', flush=True)
+                if proc.returncode:
+                    bad.append(dev)
+            time.sleep(0.5)
+    finally:
+        for log, since, proc in running.values():
+            proc.stdin.close()
+            proc.wait()
+        shutil.rmtree(work, ignore_errors=True)
+    print(f'{len(devices)} watches, up to {jobs} at a time, {time.time() - begin:.0f} s: '
+          + (f'FAILED {",".join(bad)}' if bad else 'all passed'))
+    return bool(bad)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('out_dir')
@@ -578,15 +764,27 @@ def main():
     ap.add_argument('--only', default='')
     ap.add_argument('--compare', default='')
     ap.add_argument('--where', action='store_true')
+    ap.add_argument('--jobs', type=int, default=0)
+    ap.add_argument('--start', type=start_settings)
     args = ap.parse_args()
     out_dir = os.path.abspath(args.out_dir)
     os.makedirs(out_dir, exist_ok=True)
     os.makedirs(TMP, exist_ok=True)
     only = [n for n in args.only.split(',') if n]
+    devices = list(dict.fromkeys(args.devices.split(',')))
+
+    if args.jobs:
+        options = ['--only', args.only] + ['--where'] * args.where
+        if args.start:
+            options += ['--start', ','.join(f'{k}={json.dumps(v)}' for k, v in args.start.items())]
+        sys.exit(run_jobs(devices, args.jobs, out_dir, os.path.abspath(args.compare) if args.compare else '', options))
+    if args.start:
+        sys.exit(any([start_test(dev, out_dir, args.start) for dev in devices]))
 
     failed = False
-    pool = concurrent.futures.ProcessPoolExecutor()
-    for dev in args.devices.split(','):       # grouped by size: switching devices is slow
+    # three keep up with one simulator, and give way to it
+    pool = concurrent.futures.ProcessPoolExecutor(3, multiprocessing.get_context('forkserver'), os.nice, (10,))
+    for dev in devices:                       # grouped by size: switching devices is slow
         # MIP and LCD: no burn-in, so no always-on frame
         mip = device_file(dev, 'compiler.json')['displayType'] != 'amoled'
         cases = [c for c in CASES if runs_on(c, dev, only, mip) and selected(c['name'], only)]
@@ -608,11 +806,16 @@ def main():
                 notes = []
                 if res['aod']:
                     notes.append(f"luma {luma:.1f}%")
-                    failed |= luma > 8.0
+                    if luma > 8.0:
+                        notes.append(f'FAILED: luma {luma:.2f} of 8')
+                        failed = True
                 else:
                     notes.append(f"arc {arc:.0f}px edge {edge:.0f}px" + (f" at {at}" if args.where else ''))
                     # 18 px and 12 px on the 416 px screen, the same share of the others
-                    failed |= arc < round(18 * size / 416) or edge < round(12 * size / 416)
+                    arc_min, edge_min = round(18 * size / 416), round(12 * size / 416)
+                    if arc < arc_min or edge < edge_min:
+                        notes.append(f'FAILED: arc {arc:.2f} of {arc_min}, edge {edge:.2f} of {edge_min}')
+                        failed = True
                 if args.compare:
                     old = os.path.join(args.compare, os.path.basename(res['png']))
                     if os.path.exists(old):
@@ -635,6 +838,7 @@ def main():
                 print(f"{case['name'] + '-' + dev:<18} MISSING", flush=True)
                 failed = True
     subprocess.run(['pkill', '-f', 'monkeydodeux.MonkeyDoDeux'])
+    pool.shutdown()
     sys.exit(1 if failed else 0)
 
 

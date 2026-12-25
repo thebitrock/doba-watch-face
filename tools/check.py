@@ -467,7 +467,7 @@ def compile_app(jungle, device, prg, root=ROOT):
     lock = os.open(os.path.dirname(CIQ), os.O_RDONLY)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        build = subprocess.run(['nice', f'{SDK}/bin/monkeyc', '-f', jungle, '-d', device, '-o', prg,
+        build = subprocess.run([f'{SDK}/bin/monkeyc', '-f', jungle, '-d', device, '-o', prg,
                                 '-y', KEY, '-w', '-r', '-O', '3z'], cwd=root, capture_output=True, text=True)
     finally:
         os.close(lock)
@@ -784,8 +784,8 @@ def main():
         sys.exit(any([start_test(dev, out_dir, args.start) for dev in devices]))
 
     failed = False
-    # three keep up with one simulator, and give way to it
-    pool = concurrent.futures.ProcessPoolExecutor(3, multiprocessing.get_context('forkserver'), os.nice, (10,))
+    # three keep up with one simulator; the default of Python 3.10, fork, would hold the Grabber's pipe open
+    pool = concurrent.futures.ProcessPoolExecutor(3, multiprocessing.get_context('forkserver'))
     for dev in devices:                       # grouped by size: switching devices is slow
         # MIP and LCD: no burn-in, so no always-on frame
         mip = device_file(dev, 'compiler.json')['displayType'] != 'amoled'

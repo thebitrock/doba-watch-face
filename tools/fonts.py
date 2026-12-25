@@ -37,7 +37,8 @@ TIME = [0.47, 0.43, 0.39, 0.36, 0.33, 0.31, 0.28, 0.25, 0.22]
 
 def draw(path, weight, height, chars, advance_of, mono):
     """A BMFont pair: lineHeight = the font's ascent and descent = height, as a vector font's.
-    advance_of rounds the advances; mono draws without antialiasing, hinted to whole pixels.
+    advance_of(character, exact advance) rounds the advances; mono draws without antialiasing,
+    hinted to whole pixels.
     Returns the advance of each character."""
     ttf = os.path.join(FONTS, f'RobotoCondensed-{weight}.ttf')
     asc, desc = ImageFont.truetype(ttf, 1000).getmetrics()
@@ -50,7 +51,7 @@ def draw(path, weight, height, chars, advance_of, mono):
         w, h = max(right - left, 0), max(bottom - top, 0)
         if x + w + 1 > side:
             x, y, row = 0, y + row + 1, 0
-        glyphs.append((ch, x, y, w, h, left, base + top, advance_of(font.getlength(ch))))
+        glyphs.append((ch, x, y, w, h, left, base + top, advance_of(ch, font.getlength(ch))))
         x, row = x + w + 1, max(row, h)
     sheet = Image.new('L', (side, y + row + 1), 0)
     pen = ImageDraw.Draw(sheet)
@@ -89,8 +90,12 @@ def main():
             mono = lite or (width <= 260 and name in ('Text', 'Tiny'))
             if lite and chars != '0123456789:':
                 chars = {'Text': SHORT_TEXT, 'Tiny': SHORT_TINY}.get(name, NUMBERS)
+            down = name in ('Value', 'Compact', 'Large')
+            # but the digits of Compact at 240 px fill their 6.89 px: at 6 they touched, and the last one
+            # lost its right column
+            filled = '0123456789' if (width, name) == (240, 'Compact') else ''
             advances = draw(os.path.join(out, file), weight, height, chars,
-                            int if name in ('Value', 'Compact', 'Large') else round, mono)
+                            lambda ch, advance: int(advance) if down and ch not in filled else round(advance), mono)
             if name.startswith('Time'):
                 widths.append(sum(advances[ch] for ch in '00:00'))
             smooth = 'false' if lite else 'true'

@@ -192,6 +192,30 @@ CASES = [
     {'name': 'worst-night-aod', 'config': {'night': 3, 'aod': 3}, 'worst': True, 'aod': True},
     {'name': 'worst-status', 'config': {'stMove': 1, 'stPhone': 0, 'holdFields': 0}, 'worst': True},
     {'name': 'worst-no-status', 'config': {'stPhone': 0, 'stDnd': 0, 'stSleep': 0, 'stAlarm': 0}, 'worst': True},
+    # every measure added to the arcs in 1.8.0, on each arc it was added to; then the longest values,
+    # and the empty track of a watch without the reading. The battery is full because the straight
+    # battery row of a nice day ("78% 9d", 3 notifications) stands 0.1 px inside the limit on bitmap360,
+    # bitmap390, bitmap416, rect320, old390 and oldnobb, whatever the arcs show: so it did in 1.7.0.
+    {'name': 'arcs-floors-heart', 'config': {'topArc': 7, 'bottomArc': 8, 'battery': 100.0},
+     'nice': True, 'devices': ALL},
+    {'name': 'arcs-move-recovery', 'config': {'topArc': 8, 'bottomArc': 9, 'battery': 100.0, 'status': 1}, 'nice': True,
+     'devices': ALL},
+    {'name': 'arcs-heart-rain', 'config': {'topArc': 9, 'bottomArc': 10, 'battery': 100.0},
+     'nice': True, 'devices': ALL},
+    {'name': 'arcs-recovery-humidity', 'config': {'topArc': 10, 'bottomArc': 11, 'battery': 100.0},
+     'nice': True, 'devices': ALL},
+    {'name': 'arcs-rain-uv', 'config': {'topArc': 11, 'bottomArc': 12, 'battery': 100.0}, 'nice': True, 'devices': ALL},
+    {'name': 'arcs-humidity', 'config': {'topArc': 12, 'bottomArc': 4, 'battery': 100.0}, 'nice': True, 'devices': ALL},
+    {'name': 'arcs-uv', 'config': {'topArc': 13, 'bottomArc': 4, 'battery': 100.0}, 'nice': True, 'devices': ALL},
+    {'name': 'arcs-missing-a', 'config': {'topArc': 9, 'bottomArc': 9, 'battery': 100.0, 'missing': 1},
+     'nice': True, 'devices': ALL},
+    {'name': 'arcs-missing-b', 'config': {'topArc': 11, 'bottomArc': 11, 'battery': 100.0, 'missing': 1}, 'nice': True,
+     'devices': ALL},
+    {'name': 'arcs-missing-c', 'config': {'topArc': 13, 'bottomArc': 8, 'battery': 100.0, 'missing': 1},
+     'nice': True, 'devices': ALL},
+    {'name': 'worst-arcs-a', 'config': {'topArc': 9, 'bottomArc': 9}, 'worst': True, 'devices': ALL},
+    {'name': 'worst-arcs-b', 'config': {'topArc': 13, 'bottomArc': 11, 'arcWidth': 2, 'arcStyle': 1}, 'worst': True,
+     'devices': ALL},
     # What the watch lacks must not crash the face (fr70 has no floors, vivoactive6 no barometer).
     # Every watch but the Epix sizes runs them: the simulator's history is not fixed, so on the
     # Epix --compare would count its changes.

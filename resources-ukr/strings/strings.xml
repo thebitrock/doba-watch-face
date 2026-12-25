@@ -180,11 +180,11 @@
     <string id="G_arcs">Дуги</string>
     <string id="D_arcs" scope="settings">Дві дуги біля краю екрана та рядки поруч із ними.</string>
     <string id="T_topArc">Верхня дуга показує</string>
-    <string id="P_topArc" scope="settings">«Світловий день» малює добу: яскрава частина — від сходу до заходу, точка — зараз. Решта варіантів заповнюються як рівень.</string>
+    <string id="P_topArc" scope="settings">«Світловий день» малює добу: яскрава частина — від сходу до заходу, точка — зараз. Решта варіантів заповнюються як рівень. Повна дуга — це денна ціль за поверхами, повна шкала руху, верх 5-ї зони пульсу, 96 годин відновлення, 100 % імовірності опадів, 100 % вологості, УФ-індекс 11.</string>
     <string id="V_topArc_0">Світловий день</string>
+    <string id="V_topArc_8">Час порухатися</string>
     <string id="T_bottomArc">Нижня дуга показує</string>
-    <string id="P_bottomArc" scope="settings">Поступ до денної чи тижневої цілі або рівень.</string>
-    <string id="V_bottomArc_7">Час порухатися</string>
+    <string id="P_bottomArc" scope="settings">Поступ до денної чи тижневої цілі або рівень. Повна дуга — це верх 5-ї зони пульсу, 96 годин відновлення, 100 % імовірності опадів, 100 % вологості, УФ-індекс 11.</string>
     <string id="T_arcStyle">Стиль дуг</string>
     <string id="P_arcStyle" scope="settings">Суцільні лінії або дванадцять сегментів.</string>
     <string id="V_arcStyle_0">Суцільні</string>

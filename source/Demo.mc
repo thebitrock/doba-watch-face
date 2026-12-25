@@ -167,7 +167,14 @@ module Demo {
             d.phoneConnected = true;
             d.doNotDisturb = false;
         }
-        // single values a case may set: the charge, the hour, every status at once
+        // single values a case may set: no readings at all, the charge, the hour, every status at once
+        if (current()[2].get("missing") != null) {
+            d.heartRate = null;
+            d.recovery = null;
+            d.precip = null;
+            d.humidity = null;
+            d.uv = null;
+        }
         var battery = current()[2].get("battery");
         if (battery != null) {
             d.battery = battery;

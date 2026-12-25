@@ -6,13 +6,20 @@ What the `milestone` plugin has to know about this repository. How to build, che
 
 - The computer has what «What you need» in `docs/building.md` lists: `cat ~/.Garmin/ConnectIQ/current-sdk.cfg` names an SDK, `ls ~/.Garmin/ConnectIQ/developer_key.der` finds the key (or `CIQ_KEY` points to it), and `toolbox run -c garmin true` works. A cloud session has none of these.
 - `python3 tools/gen.py && git status --short` prints no changed file: the generated files on `main` are up to date.
-- `pgrep -x simulator` finds nothing: `tools/check.py` stops and starts the simulator, and would take it from whoever uses it.
-- A full run of the checks on `main` is kept outside the repository, for `--compare`.
+- `pgrep -x simulator` finds nothing: `tools/check.py` without `--jobs` stops and starts the simulator, and would take it from whoever uses it.
+- **A reference run of `main` exists before the first task starts**, made from the very commit the milestone's branch starts from, and kept outside the repository and outside `/tmp`: the three Epix sizes, and the class run with every case but `charts-*` (together about a quarter of an hour). Every task compares with it, and the run of 1.8.0 lost time because it was made only when the first task was done. The lines with `FAILED` in it are the frames that `main` itself fails: keep the output beside the pictures.
+
+```bash
+mkdir -p ~/doba-reference
+tools/check.py ~/doba-reference/epix --jobs 3 | tee ~/doba-reference/epix.txt
+tools/check.py ~/doba-reference/classes --jobs 5 --devices <the classes of docs/building.md> --only 'worst*,aod*,sleep,default,straight-day' | tee ~/doba-reference/classes.txt
+```
 
 ### Not proven yet
 
-- No run has been carried out here. How much memory and disk three workers need is not measured.
-- Whether two worktrees can build at the same time. Several `monkeyc` in parallel have failed with a false "critical error".
+- How much memory and disk three workers need is not measured. (A check with `--jobs` takes about 0.6 GB for each watch at a time, and by itself runs fewer when memory is short.)
+
+Proven on 2026-12-25: a run has been carried out (1.8.0, [thebitrock/doba-watch-face#8](https://github.com/thebitrock/doba-watch-face/pull/8)). Several watches can be built and checked at once, from several worktrees too, with one `monkeyc` at a time: `tools/check.py` sees to that with a lock. Several `monkeyc` in parallel have failed with a false "critical error".
 
 ## Set up
 
@@ -22,9 +29,12 @@ Nothing to install in a worktree: the generated files are committed, and the SDK
 
 There are no checks on GitHub, and `main` is not protected: GitHub refuses no merge. What passes is decided on this computer.
 
-- **One at a time on the whole computer:** `tools/check.py` and `build.sh`. The checks share one simulator and one display (`:99`), and a second run ends the first. Before you start, `pgrep -f tools/check.py; pgrep -f monkeyc` must find nothing; else wait.
-- While you work: `tools/check.py <out> --devices 47 --only <cases>`, with `--where` to find the point that is too close.
-- Once, when you are done: `tools/check.py <out> --compare <run of main>` (three Epix sizes, about 110 frames, five minutes), then the class run with the command in «The layout rule and its checks» of `docs/building.md` (about 1,000 frames, an hour). Both end with exit code 0.
+- **Always with `--jobs`**, for one watch too (`--jobs 1`): the simulators are the run's own then, and two sessions can check at the same time. They share the processors, so two long runs at once take longer.
+- **One at a time on the whole computer:** `tools/check.py` without `--jobs`, `tools/sim-shot.sh`, `tools/menu-shots.sh` and `build.sh`. The first three share one simulator and one display (`:99`), and end every other run, those with `--jobs` too; `build.sh` does not know the lock of `monkeyc`. Before you start one, `pgrep -f tools/check.py; pgrep -f monkeyc` must find nothing; else wait.
+- While you work: `tools/check.py <out> --jobs 1 --devices 47 --only <cases>`, with `--where` to find the point that is too close.
+- Once, when you are done: `tools/check.py <out> --jobs 3 --compare <reference of main>` (three Epix sizes, about 290 frames, three to five minutes), then the class run with the command in «The layout rule and its checks» of `docs/building.md` (about 1,690 frames, ten minutes). For the comparison with `main`, run the classes with the cases of the reference and `--compare` instead, and `charts-*` by themselves: the history of the simulator is another one in every run.
+- Both end with exit code 0, but for the frames that fail in the reference too: such a frame has to say `0 px differ` beside its `FAILED`. A picture that the task changes on purpose is looked at.
+- Memory, fonts, charts or new code: also the start test in the same section, on the 96 and 112 KB watches. The test app can hide a watch build that stops.
 - A change in `source/Config.mc`, `source/Data.mc` or `source/DobaView.mc`: also the unit tests, `monkeyc -t` and `monkeydo <prg> <device> -t`.
 - More code or fonts: look at the memory that `check.py` prints for the 96 KB classes (`mid*`), and open the settings menu on a 112 KB watch (`enduro`).
 

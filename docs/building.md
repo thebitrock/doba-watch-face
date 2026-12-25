@@ -122,7 +122,7 @@ The rule of the face is that nothing touches the arcs, the edge of the screen or
 
 ```bash
 tools/check.py /tmp/doba-check                      # everything, three sizes
-tools/check.py /tmp/doba-classes --devices amoled360,amoled390,amoled416,amoled454,amoled454nobionic,amoled466,mip240,mip260,mip260nobionic,mip280,mip280nobionic,bitmap218,bitmap260,bitmap360,bitmap390,bitmap416,bitmap454,rect320,rect448,old218,old240,old260,old390,oldnobb,lite260,lite280,lite280tight,litenoweather,mid240,mid240nw,mid218,midlcd,midnoburn --only 'worst*,aod*,sleep,charts-*,default'
+tools/check.py /tmp/doba-classes --devices amoled360,amoled390,amoled416,amoled454,amoled454nobionic,amoled466,mip240,mip260,mip260nobionic,mip280,mip280nobionic,bitmap218,bitmap260,bitmap360,bitmap390,bitmap416,bitmap454,rect320,rect448,old218,old240,old260,old390,oldnobb,lite260,lite280,lite280tight,litenoweather,mid240,mid240nw,mid218,midlcd,midnoburn --only 'worst*,aod*,sleep,charts-*,default,straight-day'
 tools/check.py /tmp/doba-check --devices 47 --only worst,worst-large --where
 tools/check.py /tmp/doba-new --compare /tmp/doba-check   # count differing pixels against an earlier run
 ```

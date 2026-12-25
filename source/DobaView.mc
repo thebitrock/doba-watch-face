@@ -701,6 +701,9 @@ class DobaView extends WatchUi.WatchFace {
     // dimmed (mAodGain), and everything is nudged every minute against burn-in.
     function drawAlwaysOn(dc, timeStr, dateStr, shown, first) {
         var shift = (mD.min % 5 - 2) * 3;
+        if (mS < 320) {
+            shift = shift * 5 / 6;   // Venu Sq, 240 px: 6 px brought the battery row 0.4 px too low
+        }
         if (mAod == 3) {
             // The whole face but the arcs: at the edge they cannot be nudged, and a line that
             // stays put is what burns in.
@@ -1460,6 +1463,13 @@ class DobaView extends WatchUi.WatchFace {
             } else {
                 daysStr = null;
             }
+        }
+
+        // safeHalf() keeps CLEAR from the arc, less than the 18 px (at 416) of tools/check.py: at its widest
+        // ("78% 9d", 3 notifications) the row stood up to 0.6 px too near, so there it goes up a pixel.
+        // Below 320 px it has that pixel to spare.
+        if (mS >= 320 && total > 2 * safeHalf(y, r * 1.1) - mS * 0.008) {
+            y -= 1;
         }
 
         var x = mCx - total / 2;

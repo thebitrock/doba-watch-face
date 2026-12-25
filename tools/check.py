@@ -159,6 +159,8 @@ CASES = [
     {'name': 'straight-b', 'config': {'arcText': 0, 'layout': 3, 'topRow': 1, 'theme': 1}},
     {'name': 'straight-c', 'config': {'arcText': 0, 'layout': 5, 'topRow': 2, 'tzOffset': 20, 'arcWidth': 2}},
     {'name': 'straight-d', 'config': {'arcText': 0, 'layout': 1, 'topRow': 3, 'arcStyle': 1}},
+    # the battery row of an ordinary day ("78% 9d", 3 notifications), which the full battery of the others never shows
+    {'name': 'straight-day', 'config': {'arcText': 0}, 'nice': True, 'devices': ALL},
     {'name': 'worst-straight', 'config': {'arcText': 0}, 'worst': True, 'devices': ALL},
     {'name': 'worst-straight-b', 'config': {'arcText': 0, 'layout': 4, 'topRow': 1, 'arcWidth': 2, 'chart': 5},
      'worst': True, 'devices': ALL},

@@ -622,9 +622,22 @@ class DobaView extends WatchUi.WatchFace {
             var minute = now.value() / 60;
             for (var k = 0; k < shown; k++) {
                 var at = (first + k) % favs;
-                if (mCharts[at].stale(minute) && mCharts[at].load(mFav[at], mSpan, mChartColor == 1, d, minute)) {
+                var chart = mCharts[at];
+                if (!chart.stale(minute)) {
+                    continue;
+                }
+                chart.type = mFav[at];
+                // The watch copies the whole period into the face's memory at once: 9 KB for a day of Body
+                // Battery or stress. Where that is not to spare, the fonts make room for it (FR945, 96 KB).
+                if (mSpan > 28800 && chart.sensor() && System.getSystemStats().freeMemory < 20000) {
+                    releaseFonts();
+                }
+                if (chart.load(mFav[at], mSpan, mChartColor == 1, d, minute)) {
                     break;   // walking sensor history is the costly part: one chart per frame
                 }
+            }
+            if (mFontText == null) {
+                layout(dc);   // the fonts again
             }
         }
 

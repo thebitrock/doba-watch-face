@@ -256,6 +256,12 @@ CASES = [
     # the large font beside two charts of history (the 96 and 112 KB watches keep the normal size there)
     {'name': 'charts-larger', 'config': {'layout': 3, 'fieldSize': 2, 'chart': 0, 'chart2': 1}, 'live': True,
      'devices': []},
+    # A day of history, in each layout with two charts: the watch hands over all of it in one piece,
+    # and for Body Battery and stress that is more than a 96 KB watch has beside the face's fonts.
+    *[{'name': f'charts-day-{name}-{pair}', 'config': {'layout': layout, 'chartSpan': 3, 'chart': a, 'chart2': b},
+       'live': True, 'devices': []}
+      for layout, name in ((3, 'two'), (7, 'pair-rows'), (8, 'rows-pair'))
+      for pair, a, b in (('heart', 0, 1), ('stress', 2, 4), ('body', 1, 2))],
     # A MIP watch in low power: the whole face, but no seconds. (On AMOLED this is the always-on
     # frame, which the aod cases cover on the Epix.)
     {'name': 'sleep', 'config': {}, 'sleep': True, 'devices': []},

@@ -8,8 +8,8 @@ usage: tools/check.py OUT_DIR [--devices 47,42,51] [--only NAME[,NAME*]] [--comp
 --devices takes the Epix sizes (42, 47, 51), the classes in CLASSES (one watch per kind of
 screen and set of typefaces, e.g. mip260) or any device id of the SDK that the manifest lists.
 
-The cases are built into one test app per watch size and language (monkey.demo.jungle, fixed
-data, see source/Demo.mc), which walks through them by itself while this script grabs each
+The cases are built into one test app per watch size and language, several on the 96 KB watches
+(monkey.demo.jungle, fixed data, see source/Demo.mc), which walks through them by itself while this script grabs each
 frame; the pictures are measured in parallel. Two runs of the same code give identical
 pictures; --compare DIR counts differing pixels against an earlier run. --where adds the
 picture coordinates of the point that is closest to an arc.
@@ -253,6 +253,9 @@ CASES = [
     # Epix --compare would count its changes.
     {'name': 'charts-sensors', 'config': {'layout': 3, 'chart': 4, 'chart2': 5}, 'live': True, 'devices': []},
     {'name': 'charts-daily', 'config': {'layout': 3, 'chart': 6, 'chart2': 8}, 'live': True, 'devices': []},
+    # the large font beside two charts of history: the most the 96 KB watches have to hold
+    {'name': 'charts-larger', 'config': {'layout': 3, 'fieldSize': 2, 'chart': 0, 'chart2': 1}, 'live': True,
+     'devices': []},
     # A MIP watch in low power: the whole face, but no seconds. (On AMOLED this is the always-on
     # frame, which the aod cases cover on the Epix.)
     {'name': 'sleep', 'config': {}, 'sleep': True, 'devices': []},

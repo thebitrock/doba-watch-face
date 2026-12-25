@@ -118,7 +118,7 @@ The rule of the face is that nothing touches the arcs, the edge of the screen or
 - A row that does not fit goes down a size tier (`rowFit`, `rowTier`), moves its side columns inwards, and at last drops its units.
 - Rows give up their least important part first: the chance of rain, the days of battery, the week number.
 
-`tools/check.py` verifies the result instead of trusting the arithmetic. It builds the test variant of the face (`monkey.demo.jungle`), in which `source/Demo.mc` replaces the watch's data with fixed values. One test app per watch size holds all the cases and walks through them by itself in the simulator, on a hidden display; the script grabs each frame and measures the pictures in parallel. The whole matrix, about 110 frames on the three Epix sizes, takes five minutes:
+`tools/check.py` verifies the result instead of trusting the arithmetic. It builds the test variant of the face (`monkey.demo.jungle`), in which `source/Demo.mc` replaces the watch's data with fixed values. One test app per watch size (several on the 96 KB watches) holds the cases and walks through them by itself in the simulator, on a hidden display; the script grabs each frame and measures the pictures in parallel. The whole matrix, about 110 frames on the three Epix sizes, takes five minutes:
 
 ```bash
 tools/check.py /tmp/doba-check                      # everything, three sizes
